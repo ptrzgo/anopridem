@@ -24,25 +24,24 @@ export function landingPage(app) {
     </div>
 
     <section class="lp-section" id="temy">
-      <p class="lp-eyebrow">Témy</p>
-      <h2>Zvoľte si tému pozvánky</h2>
-      <div class="lp-themes">
+      <div class="th-head">
+        <div>
+          <p class="lp-eyebrow">Témy</p>
+          <h2>Zvoľte si tému pozvánky</h2>
+        </div>
+        <p class="th-count">${String(Object.keys(THEMES).length).padStart(2, '0')} motívov · každý si otvoríte ako ukážku</p>
+      </div>
+      <div class="th-grid">
         ${Object.entries(THEMES)
           .map(
-            ([key, t]) => `
-          <a class="lp-theme lp-theme-${key}" href="/demo/${key}" data-link>
-            <div class="lp-theme-preview theme-${key}" aria-hidden="true">
-              <div class="lp-theme-mini">
-                <span class="mini-kicker">Svadba</span>
-                <span class="mini-names">Jana <em>&amp;</em> Marek</span>
-                <span class="mini-date">12. septembra</span>
-              </div>
-            </div>
-            <div class="lp-theme-meta">
-              <h3>${esc(t.name)}</h3>
-              <p>${esc(t.tagline)}</p>
-              <span class="lp-theme-link">Otvoriť ukážku →</span>
-            </div>
+            ([key, t], i) => `
+          <a class="th" href="/demo/${key}" data-link>
+            <figure class="th-img">
+              <img src="/img/temy/${key}.webp" alt="Ukážka motívu ${esc(t.name)}" loading="lazy" width="485" height="800">
+              <span class="th-cta">Pozrieť ukážku</span>
+            </figure>
+            <div class="th-cap"><span class="th-no">${String(i + 1).padStart(2, '0')}</span><h3>${esc(t.name)}</h3></div>
+            <p class="th-desc">${esc(t.tagline)}</p>
           </a>`
           )
           .join('')}
