@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jozef a Ivana Terakota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet editorial minimalism: two colours, wide letter spacing, lots of paper
+   IDEA printed stationery cards lying in a sunny room, a leaf shadow from the window drifting across them
+   PICTURE a paper card with a line-drawn iris, corner letters L O V E, stacked date digits, swaying leaf shadow over everything
+   COLOUR warm grey paper #ebe6e1, terracotta #a44f3a for ink and full panels
+   TYPE Playfair Display spaced capitals + Montserrat light
+   LAYOUT stacked panels alternating paper and terracotta; one centred column */
+:root{color-scheme:light;--pa:#ebe6e1;--pa2:#f3efeb;--tc:#a44f3a;--tc2:#8e412f;--ink:#7d3a2a;--soft:#8a6a60}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pa);color:var(--ink);font:300 16px/1.8 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pf{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.15;text-transform:uppercase;letter-spacing:.22em;text-wrap:balance}
+p{margin:0}
+.sp{font:400 11px/2 Montserrat,sans-serif;letter-spacing:.6em;text-transform:uppercase}
+.col{max-width:520px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
+.panel{position:relative;padding:96px 0;overflow:hidden}
+.pa{background:var(--pa)}
+.tc{background:var(--tc);color:var(--pa2)}
+.tc h2,.tc h3{color:var(--pa2)}
+.c{text-align:center}
+h2{font-size:clamp(24px,7vw,32px);letter-spacing:.3em}
+.lead{margin-top:18px;color:var(--soft)}
+.tc .lead{color:#f1dcd3}
+.slash{width:1px;height:44px;background:currentColor;margin:26px auto;transform:rotate(35deg);opacity:.8}
+
+/* moving leaf shadow */
+.shade{position:fixed;inset:-25%;z-index:30;pointer-events:none;mix-blend-mode:multiply;opacity:.22;will-change:transform;animation:breeze 11s ease-in-out infinite alternate}
+.shade svg{width:100%;height:100%;filter:blur(9px)}
+@keyframes breeze{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(1.5%,-1%) rotate(1.4deg)}100%{transform:translate(-1%,1.5%) rotate(-1.2deg)}}
+.shade .lf{transform-box:fill-box;transform-origin:0 50%;animation:flutter 3.4s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:rotate(9deg) scale(.94)}}
+
+/* line art */
+.art{display:block;margin:0 auto;overflow:visible}
+.art path,.art circle,.art ellipse{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.js .draw path,.js .draw circle,.js .draw ellipse{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.45,.05,.25,1);transition-delay:calc(var(--i,0) * 70ms + var(--d,0ms))}
+.js .draw.in path,.js .draw.in circle,.js .draw.in ellipse{stroke-dashoffset:0}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(2deg)}}
+
+/* hero card */
+.hero{min-height:100svh;display:grid;place-items:center;padding:28px 14px;background:var(--tc)}
+.hcard{position:relative;width:min(100%,440px);min-height:calc(100svh - 56px);background:var(--pa2);color:var(--ink);padding:64px 26px 54px;display:grid;align-content:space-between;justify-items:center;text-align:center;box-shadow:0 30px 60px -30px #3b120888}
+.corner{position:absolute;font:400 14px "Playfair Display",serif}
+.corner.a{top:16px;left:18px}.corner.b{top:16px;right:18px}.corner.c2{bottom:16px;left:18px}.corner.d{bottom:16px;right:18px}
+.hcard .art{width:90px;height:150px;color:var(--tc)}
+.hcard .sp{color:var(--ink);line-height:3}
+.hcard h1{font-size:clamp(34px,10vw,48px);letter-spacing:.2em;line-height:1.1;margin:10px 0 0;color:var(--tc)}
+.stack{display:grid;grid-template-columns:1fr 1fr;width:100%;align-items:end;margin-top:20px}
+.stack .dg{font:400 22px/1.05 "Playfair Display",serif;letter-spacing:.2em}
+.stack .l{text-align:left;padding-left:20%}
+.stack .r{text-align:right;padding-right:16%}
+.stack .mid{grid-column:1/-1;height:46px;position:relative}
+.stack .mid i{position:absolute;left:50%;top:0;width:1px;height:46px;background:var(--ink);transform:rotate(35deg)}
+.js .hcard>*{opacity:0;transform:translateY(14px);animation:up 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hcard>*:nth-child(6){animation-delay:.2s}.js .hcard>*:nth-child(7){animation-delay:.45s}.js .hcard>*:nth-child(8){animation-delay:.7s}.js .hcard>*:nth-child(9){animation-delay:.95s}
+.js .hcard>.corner{animation-delay:1.3s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* menu */
+.mbtn{position:fixed;z-index:40;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--tc);background:var(--pa2);cursor:pointer;display:grid;place-items:center;font:400 11px Montserrat,sans-serif;letter-spacing:.2em;color:var(--tc)}
+.mbtn i,.mbtn i::before{display:block;width:16px;height:1px;background:var(--tc);position:relative;transition:.3s}
+.mbtn i::before{content:"";position:absolute;left:0;top:5px}
+.mbtn i{top:-2px}
+.mbtn[aria-expanded=true] i{transform:rotate(45deg);top:0}
+.mbtn[aria-expanded=true] i::before{transform:rotate(-90deg);top:0}
+.mbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.menu{position:fixed;inset:0;z-index:39;background:var(--tc);display:grid;place-content:center;text-align:center;gap:6px;transform:translateY(-100%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.menu.on{transform:none}
+.menu a{font:400 clamp(15px,4.4vw,19px)/2.1 "Playfair Display",serif;letter-spacing:.36em;text-transform:uppercase;color:var(--pa2);text-decoration:none;opacity:0;transition:opacity .5s}
+.menu.on a{opacity:1}
+.menu a:hover,.menu a:focus-visible{text-decoration:underline;text-underline-offset:6px}
+
+/* we're getting married */
+.big{font-size:clamp(32px,9.5vw,44px);letter-spacing:.24em;line-height:1.25}
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-block:1px solid #a44f3a55}
+.info3 div{padding:16px 6px}
+.info3 div+div{border-left:1px solid #a44f3a55}
+.info3 b{display:block;font:400 22px "Playfair Display",serif;letter-spacing:.1em}
+.info3 span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+
+/* story */
+.story{margin-top:46px;display:grid;gap:40px}
+.mile{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;text-align:left;align-items:start}
+.mile .yr{font:400 20px/1.05 "Playfair Display",serif;letter-spacing:.2em;color:var(--pa2);border-top:1px solid #f3efeb88;padding-top:10px}
+.mile p{color:#f1dcd3}
+.js .mile.rv{transform:translateY(30px)}
+
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+.cd div{text-align:center;padding:4px 0}
+.cd div+div{border-left:1px solid #a44f3a55}
+.cd b{display:block;font:400 clamp(44px,13vw,62px)/1 "Playfair Display",serif;letter-spacing:.04em;font-variant-numeric:lining-nums tabular-nums}
+.cd span{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
+
+/* rsvp */
+.fcard{background:var(--pa2);padding:46px 24px 34px;margin-top:36px;position:relative;text-align:left;box-shadow:0 24px 50px -34px #3b120888}
+.fcard .corner{font-size:12px}
+.fcard h3{font-size:18px;text-align:center;letter-spacing:.3em}
+.fcard .lead{text-align:center;margin:10px 0 26px}
+.fld{display:block;margin-bottom:18px}
+.fld span{display:block;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
+.inp{width:100%;font:300 16px Montserrat,sans-serif;padding:10px 2px;border:0;border-bottom:1px solid #a44f3a66;background:transparent;color:var(--ink);border-radius:0}
+.inp:focus{outline:none;border-bottom-color:var(--tc)}
+textarea.inp{resize:vertical;min-height:64px}
+.choice{display:grid;gap:10px;margin:4px 0 20px}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:block;text-align:center;padding:13px 8px;border:1px solid var(--tc);font:400 11px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;transition:.35s}
+.choice input:checked+span{background:var(--tc);color:var(--pa2)}
+.choice input:focus-visible+span,.send:focus-visible,.inp:focus-visible,.gnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.send{width:100%;min-height:54px;border:0;background:var(--tc);color:var(--pa2);font:400 12px Montserrat,sans-serif;letter-spacing:.5em;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:background .3s,letter-spacing .4s}
+.send:hover{background:var(--tc2);letter-spacing:.6em}
+.msg{min-height:22px;font-size:14px;margin-top:8px;color:#9b2c1f;text-align:center}
+.thanks{display:none;text-align:center;padding:10px 0}
+.thanks.on{display:block;animation:fade .9s ease}
+.thanks h3{font-size:24px;margin:16px 0 10px}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+
+/* schedule: menu-card layout with a vertical strip */
+.sch{display:grid;grid-template-columns:52px minmax(0,1fr);margin-top:40px;background:var(--pa2);box-shadow:0 24px 50px -34px #3b120888}
+.strip{background:var(--tc);position:relative;overflow:hidden}
+.strip span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:400 10px Montserrat,sans-serif;letter-spacing:.5em;text-transform:uppercase;color:var(--pa2)}
+.js .strip{clip-path:inset(0 0 100% 0)}
+.js .sch.in .strip{clip-path:inset(0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.evs{position:relative;padding:34px 22px 20px 26px}
+.evs .line{position:absolute;left:26px;top:40px;bottom:40px;width:1px;background:#a44f3a33}
+.evs .fill{position:absolute;left:0;top:0;width:1px;height:0;background:var(--tc)}
+.ev{position:relative;padding:0 0 30px 34px}
+.ev .tm{display:block}
+.ev .tm b{font:400 30px/1 "Playfair Display",serif;letter-spacing:.08em;color:var(--tc)}
+.ev .tm small{display:block;margin-top:0;line-height:1.6;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
+.ev h3{font-size:13px;letter-spacing:.3em;margin-top:8px;color:var(--ink);line-height:1.6}
+.ev .dot{position:absolute;left:-4px;top:12px;width:9px;height:9px;border-radius:50%;border:1px solid var(--tc);background:var(--pa2);transition:background .4s,transform .4s}
+.ev.on .dot{background:var(--tc);transform:scale(1.3)}
+.js .ev .tx{opacity:0;transform:translateX(50px);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .ev:nth-child(odd) .tx{transform:translateX(-30px)}
+.js .ev.on .tx{opacity:1;transform:none}
+.note{text-align:center;color:#f1dcd3;margin-top:22px}
+
+/* info cards */
+.cards{display:grid;gap:18px;margin-top:34px}
+.card{background:var(--pa2);padding:30px 24px;text-align:center;position:relative;box-shadow:0 20px 40px -30px #3b120888}
+.tc .card{color:var(--ink)}
+.card h3{font-size:15px;letter-spacing:.34em;color:var(--tc)}
+.card .k{font:400 italic 17px "Playfair Display",serif;color:var(--ink);margin-top:8px}
+.card p{color:var(--soft);font-size:15px;margin-top:8px}
+.card .slash{height:24px;margin:12px auto;color:var(--tc)}
+.sw{display:flex;justify-content:center;gap:16px;margin-top:26px}
+.sw i{width:34px;height:52px;box-shadow:0 0 0 1px #f3efeb88}
+
+/* gallery */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -26px 0;padding:6px 26px 14px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ga{scroll-snap-align:center;aspect-ratio:9/14;position:relative;background:var(--pa2);padding:10px 10px 38px;box-shadow:0 20px 40px -28px #3b120888}
+.ga .ph{position:relative;height:100%;overflow:hidden}
+.ga svg{position:absolute;inset:0;width:100%;height:100%}
+.ga span{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 10px Montserrat,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--ink)}
+.gnav{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--tc);background:transparent;color:var(--tc);font-size:16px;cursor:pointer}
+
+/* footer */
+.foot .art{width:120px;height:170px;color:var(--pa2)}
+.foot p{margin-top:20px;color:#f1dcd3}
+.foot small{display:block;margin-top:26px;font-size:11px;letter-spacing:.2em;color:#e4c3b8}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.15s}.js .d2{transition-delay:.3s}
+.js .sp.rv{letter-spacing:1.2em;transition:opacity 1.2s,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .sp.rv.in{letter-spacing:.6em}
+@media(prefers-reduced-motion:reduce){.shade,.shade .lf,.sway{animation:none}.js .rv,.js .ev .tx,.js .strip{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.js .draw path,.js .draw circle,.js .draw ellipse{stroke-dashoffset:0;transition:none}.js .hcard>*{animation:none;opacity:1;transform:none}.js .sp.rv{letter-spacing:.6em}}
+</style>
+</head>
+<body>
+<div class="shade" id="shade" aria-hidden="true"><svg id="leaves" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"></svg></div>
+
+<button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+<nav class="menu" id="menu" aria-label="Sekcie">
+<a href="#pozvanka">Pozvánka</a><a href="#pribeh">Náš príbeh</a><a href="#rsvp">Potvrdenie účasti</a><a href="#program">Harmonogram</a><a href="#cesta">Cesta a ubytovanie</a><a href="#dress">Dress code</a><a href="#dary">Dary</a><a href="#fotky">Fotky</a><a href="#kontakt">Kontakt</a>
+</nav>
+
+<header class="hero">
+<div class="hcard">
+<span class="corner a">L</span><span class="corner b">O</span><span class="corner c2">V</span><span class="corner d">E</span>
+<svg class="art draw" id="iris" viewBox="0 0 90 150" aria-hidden="true"></svg>
+<div><div class="sp">Príďte</div><div class="sp">osláviť</div><div class="sp">našu svadbu</div></div>
+<h1>Jozef<br>&amp; Ivana</h1>
+<div class="stack"><div class="dg l">18<br>09</div><div></div><div class="mid"><i></i></div><div></div><div class="dg r">14<br>00</div></div>
+</div>
+</header>
+
+<section class="panel pa c" id="pozvanka">
+<div class="col">
+<svg class="art draw rv sway" id="sprig1" viewBox="0 0 80 120" style="width:70px;height:110px;color:var(--tc)" aria-hidden="true"></svg>
+<h2 class="big rv d1" style="margin-top:26px">Budeme<br>sa<br>brať</h2>
+<p class="sp rv d2" style="margin-top:22px">Jozef &amp; Ivana</p>
+<div class="info3 rv"><div><b>18</b><span>Sept</span></div><div><b>SOB</b><span>2027</span></div><div><b>14:00</b><span>Sobáš</span></div></div>
+<p class="lead rv">Obrad v kostole Sv. Martina, oslava na Sundecku v Bratislave.</p>
+</div>
+</section>
+
+<section class="panel tc" id="pribeh">
+<div class="col">
+<h2 class="c rv">Náš príbeh</h2>
+<p class="sp c rv d1" style="margin-top:10px;color:#f1dcd3">Ako to začalo</p>
+<div class="slash rv"></div>
+<p class="lead c rv">Spoznali sme sa na jednej streche v Bratislave, pri západe slnka a príliš silnej káve. O pár rokov neskôr sa na strechu vraciame, tentoraz s Vami a s prsteňmi.</p>
+<div class="story" id="story"></div>
+</div>
+</section>
+
+<section class="panel pa c">
+<div class="col">
+<p class="sp rv">Save the date</p>
+<h2 class="rv d1" style="margin-top:12px">Do svadby zostáva</h2>
+<div class="cd rv d2" id="cd"></div>
+</div>
+</section>
+
+<section class="panel pa" id="rsvp" style="padding-top:20px">
+<div class="col">
+<h2 class="c rv">Prídete?</h2>
+<p class="lead c rv d1">Prosíme o potvrdenie účasti do 15. mája 2027.</p>
+<div class="fcard rv d2">
+<span class="corner a">J</span><span class="corner b">&amp;</span><span class="corner c2">I</span><span class="corner d">27</span>
+<form id="f" novalidate>
+<h3>Zúčastníte sa?</h3>
+<p class="lead">Sobota 18. septembra 2027</p>
+<label class="fld"><span>Vaše meno</span><input class="inp" id="nm" autocomplete="name"></label>
+<div class="choice" role="radiogroup" aria-label="Účasť">
+<label><input type="radio" name="c" value="ano"><span>S radosťou prídem</span></label>
+<label><input type="radio" name="c" value="nie"><span>Žiaľ, nebudem môcť</span></label>
+</div>
+<div id="more">
+<div class="two">
+<label class="fld"><span>Počet osôb</span><select class="inp" id="pc"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option></select></label>
+<label class="fld"><span>Menu</span><select class="inp" id="mn"><option>Klasické menu</option><option>Vegetariánske</option><option>Bezlepkové</option><option>Detské</option></select></label>
+</div>
+<label class="fld"><span>Alergie, odkaz, pesnička</span><textarea class="inp" id="tx"></textarea></label>
+</div>
+<button class="send" type="submit">Odoslať</button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+<div class="thanks" id="ok" role="status"></div>
+</div>
+</div>
+</section>
+
+<section class="panel tc" id="program">
+<div class="col">
+<h2 class="c rv">Harmonogram</h2>
+<p class="sp c rv d1" style="margin-top:10px;color:#f1dcd3">Wedding time</p>
+<div class="sch rv" id="sch">
+<div class="strip"><span>Svadba · zábava · dobré jedlo</span></div>
+<div class="evs" id="evs"><div class="line"><div class="fill" id="fill"></div></div></div>
+</div>
+<p class="note rv">Po prvom tanci pokračuje zábava s DJ-om do rána, o polnoci krájame tortu.</p>
+</div>
+</section>
+
+<section class="panel pa c" id="cesta">
+<div class="col">
+<svg class="art draw rv" id="lily" viewBox="0 0 140 160" style="width:120px;height:140px;color:var(--tc)" aria-hidden="true"></svg>
+<h2 class="rv" style="margin-top:20px">Cesta a ubytovanie</h2>
+<p class="lead rv d1">Sobáš a oslava sú v Bratislave, presun z kostola na Sundeck zabezpečíme.</p>
+<div class="cards" id="travel"></div>
+</div>
+</section>
+
+<section class="panel tc c" id="dress">
+<div class="col">
+<h2 class="rv">Dress code</h2>
+<p class="lead rv d1">Čierna a biela. Páni tmavý oblek, dámy šaty v čiernej, sivej alebo béžovej. Prosíme, nie celobielu, tá patrí neveste.</p>
+<div class="sw rv d2" aria-label="Farby: čierna, sivá, béžová"><i style="background:#1c1513"></i><i style="background:#9a928e"></i><i style="background:#dccab2"></i></div>
+<div class="cards" id="dresscards"></div>
+</div>
+</section>
+
+<section class="panel pa c" id="dary">
+<div class="col">
+<svg class="art draw rv sway" id="sprig2" viewBox="0 0 80 120" style="width:70px;height:110px;color:var(--tc)" aria-hidden="true"></svg>
+<h2 class="rv" style="margin-top:22px">Dary</h2>
+<p class="lead rv d1">Najväčším darom je pre nás Vaša prítomnosť. Ak nás chcete potešiť, prispejte nám na svadobnú cestu. Obálku môžete vložiť do truhlice pri vstupe.</p>
+<div class="cards" id="gifts"></div>
+</div>
+</section>
+
+<section class="panel pa c" id="fotky" style="padding-top:10px">
+<div class="col">
+<h2 class="rv">Fotky</h2>
+<p class="lead rv d1">Zo zásnubného fotenia. Po svadbe tu nájdete odkaz na súkromnú galériu so všetkými fotografiami z celého dňa.</p>
+<div class="gal" id="gal" tabindex="0" aria-label="Galéria, posúvajte do strán"></div>
+<div class="gnav"><button type="button" id="gp" aria-label="Predchádzajúca fotka">&#8592;</button><button type="button" id="gn" aria-label="Ďalšia fotka">&#8594;</button></div>
+</div>
+</section>
+
+<footer class="panel tc c foot" id="kontakt">
+<div class="col">
+<svg class="art draw rv sway" id="iris2" viewBox="0 0 90 150" aria-hidden="true"></svg>
+<h2 class="rv" style="margin-top:18px">Tešíme sa na Vás</h2>
+<p class="rv d1">Otázky? Napíšte nám na jozef.ivana@example.sk alebo volajte 0900 555 123.<br>Svedkovia: Peter 0900 555 456, Zuzana 0900 555 789.</p>
+<small class="rv d2">Ukážka motívu Terakota · texty a kontakty sú vzorové</small>
+</div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.getElementById(s);
+const rng=seed=>{let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647};
+const P=(d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`;
+
+/* iris line drawing */
+function iris(){let i=0,s='';
+s+=P('M45 150 C44 120 47 95 45 70',i++);
+s+=P('M45 150 C30 125 26 100 34 80 C36 96 40 120 45 150',i++);
+s+=P('M46 140 C60 118 64 100 58 86 C55 104 50 122 46 140',i++);
+s+=P('M45 70 C40 64 40 56 45 52 C50 56 50 64 45 70',i++);
+s+=P('M45 52 C36 40 30 22 42 8 C46 20 48 36 45 52',i++);
+s+=P('M45 52 C56 42 66 30 58 14 C52 26 48 40 45 52',i++);
+s+=P('M44 54 C30 52 14 58 10 72 C22 72 34 64 44 54',i++);
+s+=P('M46 54 C60 50 76 56 80 70 C68 72 56 64 46 54',i++);
+s+=P('M20 66 C26 64 32 62 38 58',i++)+P('M70 64 C64 62 58 60 52 57',i++);
+s+=P('M43 34 C42 28 42 20 42 14',i++);
+return s}
+/* lily line drawing */
+function lily(){let i=0,s='';
+s+=P('M70 160 C68 130 74 110 70 86',i++);
+s+=P('M70 150 C50 140 30 124 22 104 C40 112 56 126 70 150',i++);
+for(let k=0;k<6;k++){const a=-Math.PI/2+(k-2.5)*0.5,L=k%2?48:56,ex=70+Math.cos(a)*L,ey=80+Math.sin(a)*L*.85,w=k%2?10:13;
+const nx=-Math.sin(a)*w,ny=Math.cos(a)*w,mx=70+Math.cos(a)*L*.5,my=80+Math.sin(a)*L*.42;
+s+=P(`M70 82 Q${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)} 70 82`,i++);
+s+=P(`M70 82 Q${(mx+nx*.2).toFixed(1)} ${(my+ny*.2).toFixed(1)} ${(70+Math.cos(a)*L*.8).toFixed(1)} ${(80+Math.sin(a)*L*.68).toFixed(1)}`,i++)}
+for(let k=0;k<5;k++){const a=-Math.PI/2+(k-2)*0.3,ex=70+Math.cos(a)*30,ey=80+Math.sin(a)*30;s+=P(`M70 80 L${ex.toFixed(1)} ${ey.toFixed(1)}`,i++)+`<ellipse pathLength="1" style="--i:${i++}" cx="${ex.toFixed(1)}" cy="${(ey-2).toFixed(1)}" rx="1.6" ry="3"/>`}
+return s}
+/* small sprig */
+function sprig(seed){const r=rng(seed);let i=0,s=P('M40 120 C38 90 44 60 40 10',i++);
+for(let k=0;k<7;k++){const y=100-k*13,side=k%2?1:-1,L=16-k*1.2,ex=40+side*L,ey=y-L*.9;
+s+=P(`M${40+side*.5} ${y} Q${(40+side*L*.9).toFixed(1)} ${(y-2).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(40+side*L*.2).toFixed(1)} ${(y-L*.8).toFixed(1)} ${40+side*.5} ${y}`,i++)}
+return s}
+$('iris').innerHTML=iris();$('iris2').innerHTML=iris();$('lily').innerHTML=lily();$('sprig1').innerHTML=sprig(3);$('sprig2').innerHTML=sprig(8);
+
+/* leaf shadow: a branch silhouette in the top-left, another in the bottom-right */
+(()=>{const r=rng(12);let g='';
+const branch=(x,y,ang,len,sc)=>{let s='';const a=ang*Math.PI/180;
+s+=`<path d="M${x} ${y} q${Math.cos(a)*len*.5} ${Math.sin(a)*len*.5-40} ${Math.cos(a)*len} ${Math.sin(a)*len}" stroke="#3a1a10" stroke-width="${6*sc}" fill="none"/>`;
+for(let k=0;k<18;k++){const t=k/18,px=x+Math.cos(a)*len*t,py=y+Math.sin(a)*len*t-40*Math.sin(Math.PI*t),side=k%2?1:-1,la=a+side*(.7+r()*.5),L=(50+r()*50)*sc;
+s+=`<g class="lf" style="animation-delay:${(-r()*3).toFixed(2)}s"><ellipse cx="${(px+Math.cos(la)*L/2).toFixed(0)}" cy="${(py+Math.sin(la)*L/2).toFixed(0)}" rx="${(L/2).toFixed(0)}" ry="${(L/5.5).toFixed(0)}" transform="rotate(${(la*180/Math.PI).toFixed(0)} ${(px+Math.cos(la)*L/2).toFixed(0)} ${(py+Math.sin(la)*L/2).toFixed(0)})" fill="#3a1a10"/></g>`}
+return s};
+g+=branch(-40,120,18,620,1.2)+branch(-60,330,-8,420,.9)+branch(1060,820,200,560,1.1)+branch(1040,980,215,380,.8);
+$('leaves').innerHTML=g})();
+
+/* story */
+const ST=[["20<br>20","Prvé stretnutie na strešnej terase, rozhovor do polnoci."],["20<br>22","Prvý spoločný byt a prvá spoločná cesta do Lisabonu."],["20<br>26","Jozef požiadal Ivanu o ruku pri západe slnka nad Dunajom."],["20<br>27","A teraz to chceme osláviť s Vami."]];
+$('story').innerHTML=ST.map(s=>`<div class="mile rv"><div class="yr">${s[0]}</div><p>${s[1]}</p></div>`).join('');
+
+/* schedule */
+const SC=[["14:00","Sobáš","V kostole Sv. Martina"],["15:00","Odobierka","Rozlúčka s rodičmi"],["15:30","Hostina","Slávnostná večera"],["17:00","Prvý tanec","A potom zábava"]];
+const evsBox=$('evs');
+evsBox.insertAdjacentHTML('beforeend',SC.map(s=>`<div class="ev"><span class="dot"></span><div class="tx"><div class="tm"><b>${s[0]}</b></div><h3>${s[1]}</h3><div class="tm"><small>${s[2]}</small></div></div></div>`).join(''));
+const evs=[...evsBox.querySelectorAll('.ev')],fill=$('fill');
+
+/* cards */
+const card=c=>`<div class="card rv"><h3>${c[0]}</h3>${c[1]?`<p class="k">${c[1]}</p>`:''}<div class="slash"></div><p>${c[2]}</p></div>`;
+$('travel').innerHTML=[["Sobáš","Kostol Sv. Martina, Bratislava","Príďte, prosím, o 13:40, aby sme začali presne."],["Oslava","Sundeck, Bratislava","Po obrade Vás z kostola odvezie pristavený autobus."],["Autom","","Parkovanie v okolí kostola je obmedzené. Odporúčame podzemné garáže v centre alebo taxi."],["Pre hostí zďaleka","","Hlavná stanica aj letisko sú asi 15 minút taxíkom. V hoteli v centre máme pre Vás blokované izby, pri rezervácii uveďte heslo Jozef a Ivana."]].map(card).join('');
+$('dresscards').innerHTML=[["Počasie","","V polovici septembra býva cez deň príjemne, večer na streche však fúka. Vezmite si sako alebo šál."],["Topánky","","Terasa má drevenú podlahu. Tenké podpätky sa medzi doskami zasekávajú, odporúčame širší podpätok."],["Tradície","","O 15:00 je odobierka, pri ktorej sa so ženíchom a nevestou lúčia rodičia. Pri polnočnom čepčení sa môže zapojiť každý, kto chce."]].map(card).join('');
+$('gifts').innerHTML=[["Svadobná cesta","","Japonsko, jar 2028. Každý príspevok premeníme na spoločný zážitok a pošleme Vám z neho pohľadnicu."],["Zoznam darov","","Ak dávate prednosť vecnému daru, zoznam vecí do domácnosti Vám pošleme na požiadanie."]].map(card).join('');
+
+/* gallery */
+const GA=["Strecha","Pri Dunaji","Staré mesto","Prsteň","Západ slnka","Spolu"];
+$('gal').innerHTML=GA.map((g,i)=>`<div class="ga"><div class="ph"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${i%2?'#e7d5cc':'#d9b8a8'}"/><stop offset="1" stop-color="${i%2?'#b9705a':'#a44f3a'}"/></linearGradient></defs><rect width="300" height="440" fill="url(#gg${i})"/><circle cx="${110+i*16}" cy="160" r="50" fill="#fff" opacity=".3"/><path d="M95 440 V330 q0-34 24-44 q-10-24 6-38 q22-16 36 4 q10 18-4 34 q28 10 28 44 V440Z M175 440 V340 q2-36 28-46 q-8-26 8-38 q20-12 32 6 q8 18-4 32 q26 12 26 46 V440Z" fill="#4a1f14" opacity=".65"/></svg></div><span>${g}</span></div>`).join('');
+const gal=$('gal');const gs=d=>gal.scrollBy({left:d*gal.clientWidth*.62,behavior:reduce?'auto':'smooth'});
+$('gp').onclick=()=>gs(-1);$('gn').onclick=()=>gs(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gs(1);if(e.key==='ArrowLeft')gs(-1)});
+
+/* countdown */
+const wed=new Date(2027,8,18,14,0),cd=$('cd');const pl=(n,a,b,c)=>n===1?a:(n>1&&n<5?b:c);
+const tick=()=>{let t=Math.max(0,wed-Date.now());const D=Math.floor(t/864e5);t-=D*864e5;const H=Math.floor(t/36e5);t-=H*36e5;const M=Math.floor(t/6e4);
+cd.innerHTML=`<div><b>${D}</b><span>${pl(D,'deň','dni','dní')}</span></div><div><b>${H}</b><span>${pl(H,'hod.','hod.','hod.')}</span></div><div><b>${M}</b><span>min.</span></div>`};
+tick();setInterval(tick,20000);
+
+/* reveal */
+setTimeout(()=>$('iris').classList.add('in'),300);
+const els=document.querySelectorAll('.rv');
+if(reduce||!('IntersectionObserver' in window))els.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}
+
+/* scroll: shadow drifts with the page, schedule line */
+const shade=$('shade');let tk=false;
+const frame=()=>{tk=false;const y=scrollY,vh=innerHeight;
+if(!reduce)shade.style.translate=`${Math.sin(y/900)*30}px ${-(y*.06)%120}px`;
+const b=evsBox.getBoundingClientRect();fill.style.height=(Math.min(1,Math.max(0,(vh*.62-b.top)/b.height))*100)+'%';
+evs.forEach(e=>e.classList.toggle('on',reduce||e.getBoundingClientRect().top+20<vh*.62))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+
+/* menu */
+const mb=$('mbtn'),menu=$('menu');
+const setM=o=>{menu.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>setM(!menu.classList.contains('on'));
+menu.querySelectorAll('a').forEach((a,i)=>{a.style.transitionDelay=(.35+i*.05)+'s';a.onclick=()=>setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+/* rsvp */
+const f=$('f'),more=$('more'),msg=$('msg'),ok=$('ok');
+f.addEventListener('change',e=>{if(e.target.name==='c')more.style.display=e.target.value==='nie'?'none':''});
+const esc=t=>t.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+f.addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),c=f.querySelector('input[name=c]:checked');
+if(!n){msg.textContent='Prosíme, napíšte svoje meno.';$('nm').focus();return}
+if(!c){msg.textContent='Vyberte jednu z možností.';return}
+msg.textContent='';const first=esc(n.split(' ')[0]),yes=c.value==='ano',p=+$('pc').value;
+ok.innerHTML=`<svg class="art draw" id="okart" viewBox="0 0 80 120" style="width:56px;height:84px;color:var(--tc)" aria-hidden="true">${sprig(5)}</svg>`+(yes?`<h3>Ďakujeme, ${first}</h3><p class="lead">Počítame s Vami${p>1?` (${p} ${pl(p,'osoba','osoby','osôb')})`:''}. Tešíme sa na Vás 18. septembra.</p>`:`<h3>Škoda, ${first}</h3><p class="lead">Budete nám chýbať. Ďakujeme za odpoveď.</p>`);
+f.style.display='none';ok.classList.add('on');setTimeout(()=>$('okart').classList.add('in'),60)});
+}
+</script>
+</body>
+</html>

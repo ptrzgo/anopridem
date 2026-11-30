@@ -1,0 +1,411 @@
+// Administrácia: prihlásenie, úprava obsahu, prehľad hostí, zdieľanie odkazu.
+{
+  const $ = s => document.querySelector(s);
+  const st = SV.store;
+  const MON = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+  let W = { id: null, slug: '', data: null };
+  let dirty = false, rsvps = [], fid = 0, openKeys = new Set(['zaklad']);
+
+  const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const linkFor = slug => new URL('index.html?w=' + encodeURIComponent(slug), location.href).href;
+  const autoSlug = () => slugify(`${W.data.names.a}-${W.data.names.b}`) || 'svadba';
+
+  function h(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+      else if (k === 'class') e.className = v;
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+    return e;
+  }
+
+  /* ---------- stav a náhľad ---------- */
+  function setSt(t, cls = '') { const s = $('#st'); s.textContent = t; s.className = 'st ' + cls; }
+  const pv = $('#pv');
+  const post = () => { if (!W.data) return; try { pv.contentWindow.postMessage({ type: 'sv-data', data: W.data }, '*'); } catch (e) { } };
+  addEventListener('message', e => { if (e.data && e.data.type === 'sv-ready') post(); });
+  let pt;
+  function changed() { dirty = true; setSt('Neuložené zmeny', 'warn'); clearTimeout(pt); pt = setTimeout(post, 250); }
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- polia formulára ---------- */
+  function field(obj, key, label, type = 'text', extra = {}) {
+    const id = 'f' + (++fid);
+    if (type === 'checkbox') {
+      const i = h('input', { type: 'checkbox', id, checked: !!obj[key] });
+      i.addEventListener('change', () => { obj[key] = i.checked; if (extra.after) extra.after(); changed(); });
+      return h('label', { class: 'chk', for: id }, i, label);
+    }
+    if (type === 'photo') return photoField(obj, key, label);
+    const i = type === 'textarea' ? h('textarea', { id, rows: extra.rows || 3 }) : h('input', { id, type, ...(extra.attrs || {}) });
+    i.value = obj[key] ?? '';
+    i.addEventListener('input', () => { obj[key] = type === 'number' ? (parseInt(i.value, 10) || 0) : i.value; if (extra.after) extra.after(i.value); changed(); });
+    return h('label', { class: 'fld', for: id }, h('span', {}, label), i);
+  }
+
+  function photoField(obj, key, label) {
+    const wrap = h('div', { class: 'fld photo' });
+    const draw = () => {
+      wrap.innerHTML = ''; const id = 'f' + (++fid);
+      const note = h('small', { class: 'note' });
+      const file = h('input', { type: 'file', accept: 'image/*', id, class: 'vh' });
+      file.addEventListener('change', async () => {
+        const f = file.files[0]; if (!f) return; note.textContent = 'Nahrávam a zmenšujem fotku…';
+        try { obj[key] = await st.uploadPhoto(f); changed(); draw(); } catch (e) { note.textContent = e.message; }
+      });
+      const th = h('div', { class: 'thumb' }, obj[key] ? '' : 'Bez fotky');
+      if (obj[key]) th.style.backgroundImage = `url("${obj[key]}")`;
+      wrap.append(h('span', {}, label), h('div', { class: 'ph-row' }, th, h('div', { class: 'btns' },
+        h('label', { class: 'btn small', for: id }, obj[key] ? 'Zmeniť fotku' : 'Nahrať fotku'), file,
+        obj[key] ? h('button', { type: 'button', class: 'btn small ghost', onclick: () => { obj[key] = ''; changed(); draw(); } }, 'Odstrániť') : null)), note);
+    };
+    draw(); return wrap;
+  }
+
+  // zoznam položiek s pridaním, mazaním a posunom
+  function list(arr, fields, addLabel, blank) {
+    const box = h('div', { class: 'list' });
+    const draw = () => {
+      box.innerHTML = '';
+      arr.forEach((it, i) => {
+        const tools = h('div', { class: 'tools' },
+          h('button', { type: 'button', class: 'ic', title: 'Posunúť vyššie', 'aria-label': 'Posunúť vyššie', disabled: i === 0, onclick: () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; changed(); draw(); } }, '↑'),
+          h('button', { type: 'button', class: 'ic', title: 'Posunúť nižšie', 'aria-label': 'Posunúť nižšie', disabled: i === arr.length - 1, onclick: () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; changed(); draw(); } }, '↓'),
+          h('button', { type: 'button', class: 'ic del', title: 'Zmazať', 'aria-label': 'Zmazať', onclick: () => { arr.splice(i, 1); changed(); draw(); } }, '✕'));
+        box.append(h('div', { class: 'item' }, h('div', { class: 'ihead' }, h('b', {}, `${i + 1}.`), tools), ...fields.map(f => field(it, f[0], f[1], f[2] || 'text', f[3] || {}))));
+      });
+      box.append(h('button', { type: 'button', class: 'btn add', onclick: () => {
+        arr.push(structuredClone(blank)); changed(); draw();
+        const last = box.querySelectorAll('.item'); last[last.length - 1]?.querySelector('input:not([type=file]),textarea')?.focus();
+      } }, '+ ' + addLabel));
+    };
+    draw(); return box;
+  }
+
+  // tlačidlo, ktoré vyžaduje druhé kliknutie
+  function confirmBtn(label, sure, cls, action) {
+    const b = h('button', { type: 'button', class: cls }, label); let t;
+    b.addEventListener('click', () => {
+      if (b.dataset.arm) { clearTimeout(t); action(); return; }
+      b.dataset.arm = 1; b.textContent = sure; t = setTimeout(() => { delete b.dataset.arm; b.textContent = label; }, 3000);
+    });
+    return b;
+  }
+
+  /* ---------- formuláre obsahu ---------- */
+  function buildForms() {
+    const d = W.data, F = $('#forms');
+    F.querySelectorAll('details').forEach(x => { if (x.open) openKeys.add(x.dataset.k); else openKeys.delete(x.dataset.k); });
+    F.innerHTML = '';
+    const P = (k, title, ...c) => {
+      const el = h('details', { 'data-k': k, open: openKeys.has(k) }, h('summary', {}, title), h('div', { class: 'pbody' }, ...c));
+      el.addEventListener('toggle', () => el.open ? openKeys.add(k) : openKeys.delete(k));
+      return el;
+    };
+
+    const datePreview = h('p', { class: 'hint2' });
+    const updDate = () => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date || '');
+      datePreview.textContent = m ? `Na stránke: ${+m[3]}. ${MON[+m[2] - 1]} ${m[1]}, ${d.time || ''}. Odpočet sa nastaví podľa tohto dátumu a času.` : 'Zadajte dátum, podľa neho sa nastaví odpočet.';
+    };
+    updDate();
+
+    F.append(
+      P('zaklad', 'Základné údaje',
+        h('div', { class: 'row2' }, field(d.names, 'a', 'Prvé meno'), field(d.names, 'b', 'Druhé meno')),
+        field(d, 'invite', 'Text pod menami', 'textarea', { rows: 2 }),
+        h('div', { class: 'row2' }, field(d, 'date', 'Dátum svadby', 'date', { after: updDate }), field(d, 'time', 'Čas obradu', 'time', { after: updDate })),
+        datePreview,
+        h('div', { class: 'row2' }, field(d, 'placeLabel', 'Nadpis nad miestom'), field(d, 'place', 'Miesto')),
+        field(d, 'heroPhoto', 'Úvodná fotka (ideálne na výšku)', 'photo'),
+        field(d, 'bw', 'Zobrazovať fotky čiernobielo', 'checkbox')),
+
+      P('pribeh', 'Náš príbeh',
+        field(d.story, 'hidden', 'Skryť túto sekciu', 'checkbox'),
+        field(d.story, 'title', 'Nadpis'),
+        field(d.story, 'text', 'Úvodný text', 'textarea', { rows: 4 }),
+        h('h4', {}, 'Míľniky'),
+        list(d.story.items, [['year', 'Rok alebo dátum'], ['text', 'Text', 'textarea', { rows: 2 }]], 'Pridať míľnik', { year: '', text: '' })),
+
+      P('rsvp', 'Potvrdenie účasti',
+        field(d.rsvp, 'deadline', 'Potvrdiť do', 'date'),
+        field(d.rsvp, 'question', 'Otázka'),
+        h('div', { class: 'row2' }, field(d.rsvp, 'yes', 'Text tlačidla Áno'), field(d.rsvp, 'no', 'Text tlačidla Nie')),
+        field(d.rsvp, 'maxGuests', 'Najviac osôb v jednej odpovedi', 'number', { attrs: { min: 1, max: 20 } }),
+        h('h4', {}, 'Možnosti menu'),
+        h('p', { class: 'hint2' }, 'Ak zoznam vymažete, výber menu sa vo formulári nezobrazí.'),
+        list(d.rsvp.menus, [['name', 'Názov menu']], 'Pridať menu', { name: '' })),
+
+      P('program', 'Harmonogram',
+        field(d.schedule, 'hidden', 'Skryť túto sekciu', 'checkbox'),
+        field(d.schedule, 'title', 'Nadpis'),
+        h('p', { class: 'hint2' }, 'Na stránke sa položky zoradia podľa času a striedavo prídu zľava a sprava.'),
+        list(d.schedule.items, [['time', 'Čas', 'time'], ['title', 'Názov']], 'Pridať položku', { time: '18:00', title: '' }),
+        field(d.schedule, 'note', 'Poznámka pod harmonogramom', 'textarea', { rows: 2 })),
+
+      P('sekcie', 'Sekcie s kartami',
+        h('p', { class: 'hint2' }, 'Napríklad Cesta a ubytovanie, Dress code alebo Dary. Každá sekcia môže mať ľubovoľný počet kariet.'),
+        ...d.sections.map(sectionEditor),
+        h('button', { type: 'button', class: 'btn add', onclick: () => {
+          d.sections.push({ title: 'Nová sekcia', hidden: false, text: '', cards: [{ title: 'Nová položka', subtitle: '', text: '' }] });
+          openKeys.add('sekcie'); openKeys.add('sek-' + (d.sections.length - 1)); changed(); buildForms();
+          $(`details[data-k="sek-${d.sections.length - 1}"] input`)?.focus();
+        } }, '+ Pridať novú sekciu')),
+
+      P('fotky', 'Fotky',
+        field(d.gallery, 'hidden', 'Skryť túto sekciu', 'checkbox'),
+        field(d.gallery, 'title', 'Nadpis'),
+        field(d.gallery, 'text', 'Text', 'textarea', { rows: 2 }),
+        list(d.gallery.photos, [['src', 'Fotka', 'photo'], ['caption', 'Popis']], 'Pridať fotku', { src: '', caption: '' })),
+
+      P('kontakt', 'Kontakt a päta',
+        field(d.contact, 'title', 'Nadpis'),
+        field(d.contact, 'text', 'Text (e-mail, telefón, svedkovia)', 'textarea', { rows: 4 }),
+        field(d.contact, 'footnote', 'Malý text úplne na konci', 'textarea', { rows: 2 })),
+
+      P('adresa', 'Adresa stránky', slugField())
+    );
+  }
+
+  function sectionEditor(s, i) {
+    const d = W.data, k = 'sek-' + i;
+    const sum = h('summary', {}, h('span', {}, s.title || 'Bez názvu'), s.hidden ? h('small', {}, 'skrytá') : null);
+    const el = h('details', { class: 'sub', 'data-k': k, open: openKeys.has(k) }, sum, h('div', { class: 'pbody' },
+      h('div', { class: 'tools right' },
+        h('button', { type: 'button', class: 'btn small ghost', disabled: i === 0, onclick: () => { [d.sections[i - 1], d.sections[i]] = [d.sections[i], d.sections[i - 1]]; changed(); buildForms(); } }, '↑ Vyššie'),
+        h('button', { type: 'button', class: 'btn small ghost', disabled: i === d.sections.length - 1, onclick: () => { [d.sections[i + 1], d.sections[i]] = [d.sections[i], d.sections[i + 1]]; changed(); buildForms(); } }, '↓ Nižšie'),
+        confirmBtn('Zmazať sekciu', 'Naozaj zmazať?', 'btn small danger', () => { d.sections.splice(i, 1); openKeys.delete(k); changed(); buildForms(); })),
+      field(s, 'title', 'Nadpis sekcie', 'text', { after: v => { sum.firstChild.textContent = v || 'Bez názvu'; } }),
+      field(s, 'hidden', 'Skryť túto sekciu', 'checkbox'),
+      field(s, 'text', 'Úvodný text', 'textarea', { rows: 3 }),
+      h('h4', {}, 'Karty'),
+      list(s.cards, [['title', 'Nadpis karty'], ['subtitle', 'Zvýraznený riadok (napr. adresa)'], ['text', 'Text', 'textarea', { rows: 2 }]], 'Pridať kartu', { title: '', subtitle: '', text: '' })));
+    el.addEventListener('toggle', () => el.open ? openKeys.add(k) : openKeys.delete(k));
+    return el;
+  }
+
+  function slugField() {
+    const id = 'f' + (++fid);
+    const base = linkFor('').replace(/=$/, '=');
+    const inp = h('input', { id, value: W.slug || autoSlug(), autocomplete: 'off', spellcheck: 'false' });
+    const note = h('p', { class: 'hint2' }, 'Iba malé písmená bez diakritiky, číslice a pomlčky. Po zmene adresy prestane fungovať starý odkaz.');
+    inp.addEventListener('input', () => { W.slugDraft = inp.value; changed(); });
+    inp.addEventListener('blur', () => { inp.value = slugify(inp.value) || autoSlug(); W.slugDraft = inp.value; });
+    return h('div', { class: 'fld' }, h('label', { for: id }, 'Adresa'), h('div', { class: 'slugrow' }, h('span', {}, base.length > 40 ? '…' + base.slice(-28) : base), inp), note);
+  }
+
+  /* ---------- ukladanie ---------- */
+  async function save() {
+    const btn = $('#save');
+    let slug = slugify(W.slugDraft ?? W.slug) || autoSlug();
+    if (slug.length < 3) slug = slug + '-svadba';
+    btn.disabled = true; setSt('Ukladám…');
+    try {
+      const r = await st.save({ id: W.id, slug, data: W.data });
+      const first = !W.id;
+      W.id = r.id; W.slug = r.slug; W.slugDraft = undefined; dirty = false;
+      setSt('Uložené', 'ok');
+      buildShare(); loadGuests();
+      showModal(first || true);
+    } catch (e) { setSt(e.message, 'err'); }
+    finally { btn.disabled = false; }
+  }
+
+  function showModal() {
+    const m = $('#modal'); $('#mlink').value = linkFor(W.slug); m.hidden = false; $('#mcopy').focus();
+  }
+  const closeModal = () => { $('#modal').hidden = true; };
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const t = h('textarea', {}, text); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const o = btn.textContent; btn.textContent = 'Skopírované'; setTimeout(() => btn.textContent = o, 1600);
+  }
+
+  /* ---------- zdieľanie ---------- */
+  function buildShare() {
+    const T = $('#tab-zdielat'); T.innerHTML = '';
+    const wrap = h('div', { class: 'wrapc' }, h('h2', {}, 'Zdieľať stránku'));
+    if (!W.id) { wrap.append(h('div', { class: 'empty' }, 'Najprv stránku uložte. Potom sa tu objaví odkaz, ktorý môžete poslať hosťom.')); T.append(wrap); return; }
+    const link = linkFor(W.slug), d = W.data;
+    const msg = `${d.names.a} a ${d.names.b} Vás pozývajú na svadbu. Všetky informácie a potvrdenie účasti nájdete tu: ${link}`;
+    const inp = h('input', { readonly: true, value: link, 'aria-label': 'Odkaz na stránku' });
+    const cbtn = h('button', { type: 'button', class: 'btn main' }, 'Kopírovať odkaz'); cbtn.onclick = () => copy(link, cbtn);
+    const tbtn = h('button', { type: 'button', class: 'btn ghost' }, 'Kopírovať správu pre hostí'); tbtn.onclick = () => copy(msg, tbtn);
+    const qr = h('div', { id: 'qrc' });
+    const dl = h('button', { type: 'button', class: 'btn small' }, 'Stiahnuť QR kód');
+    dl.onclick = () => { const src = qr.querySelector('canvas')?.toDataURL('image/png') || qr.querySelector('img')?.src; if (!src) return; const a = h('a', { href: src, download: `qr-${W.slug}.png` }); document.body.append(a); a.click(); a.remove(); };
+    wrap.append(h('div', { class: 'share' },
+      h('div', { class: 'panel' },
+        h('h3', {}, 'Odkaz na Vašu stránku'),
+        h('div', { class: 'linkrow' }, inp, cbtn),
+        h('div', { class: 'sbtns' },
+          h('a', { class: 'btn', href: link, target: '_blank', rel: 'noopener' }, 'Otvoriť stránku'),
+          h('a', { class: 'btn', href: 'https://wa.me/?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'Poslať cez WhatsApp'),
+          h('a', { class: 'btn', href: `mailto:?subject=${encodeURIComponent('Pozvánka na svadbu ' + d.names.a + ' a ' + d.names.b)}&body=${encodeURIComponent(msg)}` }, 'Poslať e-mailom'),
+          tbtn),
+        st.mode === 'local' ? h('p', { class: 'hint2' }, 'Ukážkový režim: odkaz zatiaľ funguje iba v tomto prehliadači. Po napojení Supabase bude fungovať pre všetkých hostí.') : null),
+      h('div', { class: 'qr' }, h('h3', {}, 'QR kód na pozvánky'), qr, dl)));
+    T.append(wrap);
+    if (window.QRCode) new QRCode(qr, { text: link, width: 400, height: 400, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M });
+    else qr.replaceWith(h('p', { class: 'hint2' }, 'QR kód sa nepodarilo vytvoriť, chýba pripojenie na internet.'));
+  }
+
+  /* ---------- hostia ---------- */
+  let gFilter = 'all', gSearch = '';
+  async function loadGuests() {
+    if (!W.id) { rsvps = []; drawGuests(); return; }
+    try { rsvps = await st.listRsvps(W.id); } catch (e) { rsvps = []; setSt('Odpovede sa nepodarilo načítať: ' + e.message, 'err'); }
+    drawGuests();
+  }
+
+  function drawGuests() {
+    const T = $('#tab-hostia'); T.innerHTML = '';
+    const badge = $('#gcount'); badge.hidden = !rsvps.length; badge.textContent = rsvps.length;
+    const wrap = h('div', { class: 'wrapc' }, h('h2', {}, 'Hostia'));
+    T.append(wrap);
+    if (!W.id) { wrap.append(h('div', { class: 'empty' }, 'Po uložení stránky sa tu budú zobrazovať odpovede hostí.')); return; }
+
+    const yes = rsvps.filter(r => r.attending), no = rsvps.filter(r => !r.attending);
+    const people = yes.reduce((a, r) => a + (+r.guests || 0), 0);
+    wrap.append(h('div', { class: 'stats' },
+      h('div', { class: 'stat dark' }, h('b', {}, String(people)), h('span', {}, 'osôb príde spolu')),
+      h('div', { class: 'stat' }, h('b', {}, String(yes.length)), h('span', {}, 'odpovedí áno')),
+      h('div', { class: 'stat' }, h('b', {}, String(no.length)), h('span', {}, 'odpovedí nie')),
+      h('div', { class: 'stat' }, h('b', {}, String(rsvps.length)), h('span', {}, 'odpovedí celkom'))));
+
+    const menus = {};
+    yes.forEach(r => { const k = r.menu || 'Neuvedené'; menus[k] = (menus[k] || 0) + (+r.guests || 0); });
+    const mk = Object.entries(menus).sort((a, b) => b[1] - a[1]), mmax = Math.max(1, ...mk.map(m => m[1]));
+    if (mk.length) wrap.append(h('div', { class: 'panel' }, h('h3', {}, 'Menu pre catering'),
+      ...mk.map(([n, c]) => { const t = h('div', { class: 'trk' }, h('i', {})); t.firstChild.style.width = (c / mmax * 100) + '%';
+        return h('div', { class: 'mrow' }, h('span', {}, n), t, h('b', {}, `${c} os.`)); })));
+
+    // ručné pridanie hosťa
+    const nf = { name: '', att: 'ano', guests: 1, menu: (W.data.rsvp.menus[0] || {}).name || '' };
+    const add = h('div', { class: 'panel' }, h('h3', {}, 'Pridať odpoveď ručne'), h('p', { class: 'hint2' }, 'Keď sa niekto ozve telefonicky.'));
+    const nIn = h('input', { id: 'ag-n', placeholder: 'Meno a priezvisko' }); nIn.oninput = () => nf.name = nIn.value;
+    const aSel = h('select', { id: 'ag-a' }, h('option', { value: 'ano' }, 'Príde'), h('option', { value: 'nie' }, 'Nepríde')); aSel.onchange = () => nf.att = aSel.value;
+    const gIn = h('input', { id: 'ag-g', type: 'number', min: 1, max: 20, value: 1 }); gIn.oninput = () => nf.guests = parseInt(gIn.value, 10) || 1;
+    const mSel = h('select', { id: 'ag-m' }, ...W.data.rsvp.menus.map(m => h('option', {}, m.name)), h('option', { value: '' }, 'Neuvedené')); mSel.onchange = () => nf.menu = mSel.value;
+    const aBtn = h('button', { type: 'button', class: 'btn main' }, 'Pridať');
+    aBtn.onclick = async () => {
+      if (!nf.name.trim()) { nIn.focus(); return; }
+      aBtn.disabled = true;
+      try { await st.addRsvp(W.id, { name: nf.name.trim(), attending: nf.att === 'ano', guests: nf.att === 'ano' ? nf.guests : 0, menu: nf.att === 'ano' ? nf.menu : '', note: 'Pridané ručne' }); await loadGuests(); }
+      catch (e) { setSt(e.message, 'err'); aBtn.disabled = false; }
+    };
+    add.append(h('div', { class: 'addg' },
+      h('label', { class: 'fld', for: 'ag-n' }, 'Meno', nIn), h('label', { class: 'fld', for: 'ag-a' }, 'Účasť', aSel),
+      h('label', { class: 'fld', for: 'ag-g' }, 'Počet osôb', gIn), h('label', { class: 'fld', for: 'ag-m' }, 'Menu', mSel), aBtn));
+
+    // tabuľka
+    const search = h('input', { id: 'gs', type: 'search', placeholder: 'Hľadať meno alebo poznámku', value: gSearch });
+    const filt = h('select', { id: 'gf' }, h('option', { value: 'all' }, 'Všetci'), h('option', { value: 'yes' }, 'Prídu'), h('option', { value: 'no' }, 'Neprídu'));
+    filt.value = gFilter;
+    const body = h('tbody');
+    const drawRows = () => {
+      const s = gSearch.toLowerCase();
+      const rows = rsvps.filter(r => (gFilter === 'all' || (gFilter === 'yes') === !!r.attending) && (!s || (r.name + ' ' + (r.note || '')).toLowerCase().includes(s)));
+      body.innerHTML = '';
+      if (!rows.length) { body.append(h('tr', {}, h('td', { colspan: 7, class: 'full' }, rsvps.length ? 'Nič sa nenašlo.' : 'Zatiaľ žiadne odpovede. Pošlite hosťom odkaz z karty Zdieľať.'))); return; }
+      rows.forEach(r => body.append(h('tr', {},
+        h('td', { class: 'nm' }, r.name),
+        h('td', { 'data-l': 'Účasť' }, h('span', { class: r.attending ? 'yes' : 'no' }, r.attending ? 'Príde' : 'Nepríde')),
+        h('td', { class: 'num', 'data-l': 'Osoby' }, String(r.attending ? r.guests : 0)),
+        h('td', { 'data-l': 'Menu' }, r.menu || '–'),
+        h('td', { class: 'full', 'data-l': 'Poznámka' }, r.note || '–'),
+        h('td', { class: 'nowrap', 'data-l': 'Prijaté' }, new Date(r.created_at).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })),
+        h('td', { class: 'act' }, confirmBtn('Zmazať', 'Naozaj?', 'btn small ghost', async () => {
+          try { await st.deleteRsvp(W.id, r.id); rsvps = rsvps.filter(x => x.id !== r.id); drawGuests(); } catch (e) { setSt(e.message, 'err'); }
+        })))));
+    };
+    search.oninput = () => { gSearch = search.value; drawRows(); };
+    filt.onchange = () => { gFilter = filt.value; drawRows(); };
+    const csv = h('button', { type: 'button', class: 'btn' }, 'Stiahnuť do Excelu (CSV)');
+    csv.onclick = () => {
+      const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [['Meno', 'Účasť', 'Počet osôb', 'Menu', 'Poznámka', 'Prijaté'].map(q).join(';'),
+        ...rsvps.map(r => [r.name, r.attending ? 'Príde' : 'Nepríde', r.attending ? r.guests : 0, r.menu, r.note, new Date(r.created_at).toLocaleString('sk-SK')].map(q).join(';'))];
+      const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      const a = h('a', { href: url, download: `hostia-${W.slug}.csv` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    const refresh = h('button', { type: 'button', class: 'btn ghost', onclick: loadGuests }, 'Obnoviť');
+    wrap.append(h('div', { class: 'panel' }, h('h3', {}, 'Zoznam odpovedí'),
+      h('div', { class: 'tbar' }, h('label', { class: 'fld', for: 'gs' }, 'Hľadať', search), h('label', { class: 'fld', for: 'gf' }, 'Zobraziť', filt), refresh, csv),
+      h('div', { class: 'tbl' }, h('table', {}, h('thead', {}, h('tr', {}, ...['Meno', 'Účasť', 'Osoby', 'Menu', 'Poznámka', 'Prijaté', ''].map(t => h('th', {}, t)))), body))), add);
+    drawRows();
+  }
+
+  /* ---------- karty ---------- */
+  function tab(name) {
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + name));
+    if (name === 'hostia') loadGuests();
+    scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
+
+  /* ---------- prihlásenie ---------- */
+  function showLogin() {
+    $('#adm').hidden = true; $('#login').hidden = false;
+    const box = $('#lfields'); box.innerHTML = '';
+    const msg = $('#lmsg');
+    if (st.mode === 'local') {
+      box.append(h('label', { class: 'fld', for: 'lp' }, 'Heslo', h('input', { id: 'lp', type: 'password', autocomplete: 'current-password' })),
+        h('p', { class: 'hint2' }, `Ukážkový režim, heslo je „${(window.SV_CONFIG || {}).DEMO_PASSWORD || 'demo'}“. Všetko sa ukladá iba v tomto prehliadači.`));
+    } else {
+      box.append(h('label', { class: 'fld', for: 'le' }, 'E-mail', h('input', { id: 'le', type: 'email', autocomplete: 'email' })),
+        h('p', { class: 'hint2' }, 'Pošleme Vám odkaz, cez ktorý sa prihlásite bez hesla.'));
+    }
+    $('#lf').onsubmit = async e => {
+      e.preventDefault(); msg.className = 'lmsg'; msg.textContent = '';
+      const btn = $('#lbtn'); btn.disabled = true;
+      try {
+        if (st.mode === 'local') { await st.login({ password: $('#lp').value }); await openEditor(); }
+        else {
+          const email = $('#le').value.trim(); if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Zadajte platný e-mail.');
+          await st.login({ email }); msg.className = 'lmsg ok'; msg.textContent = 'Hotovo. Skontrolujte e-mail a kliknite na odkaz na prihlásenie.';
+        }
+      } catch (err) { msg.className = 'lmsg err'; msg.textContent = err.message; }
+      finally { btn.disabled = false; }
+    };
+    ($('#lp') || $('#le')).focus();
+  }
+
+  async function openEditor() {
+    const mine = await st.loadMine();
+    W = mine ? { id: mine.id, slug: mine.slug, data: SV.fill(mine.data, SV.defaults()) } : { id: null, slug: '', data: SV.defaults() };
+    $('#login').hidden = true; $('#adm').hidden = false;
+    const mn = $('#modeNote');
+    mn.hidden = st.mode !== 'local';
+    mn.textContent = 'Ukážkový režim: obsah aj odpovede hostí sa ukladajú iba v tomto prehliadači. Ostrý režim zapnete vyplnením údajov Supabase v súbore config.js.';
+    buildForms(); buildShare(); drawGuests(); post();
+    setSt(mine ? 'Uložené' : 'Nová stránka, zatiaľ neuložená', mine ? 'ok' : 'warn');
+    dirty = false;
+    if (mine) loadGuests();
+  }
+
+  $('#save').addEventListener('click', save);
+  $('#out').addEventListener('click', async () => {
+    if (dirty) { setSt('Najprv uložte zmeny, alebo kliknite znova na Odhlásiť.', 'warn'); dirty = false; return; }
+    await st.logout(); showLogin();
+  });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (!$('#adm').hidden) save(); }
+    if (e.key === 'Escape') { closeModal(); document.body.classList.remove('showpv'); }
+  });
+  $('#mcopy').addEventListener('click', e => copy($('#mlink').value, e.currentTarget));
+  $('#mclose').addEventListener('click', closeModal);
+  $('#mshare').addEventListener('click', () => { closeModal(); tab('zdielat'); });
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  $('#pvbtn').addEventListener('click', () => { document.body.classList.add('showpv'); post(); });
+  $('#pvclose').addEventListener('click', () => document.body.classList.remove('showpv'));
+
+  (async () => {
+    try { (await st.session()) ? await openEditor() : showLogin(); }
+    catch (e) { showLogin(); $('#lmsg').textContent = e.message; }
+  })();
+}

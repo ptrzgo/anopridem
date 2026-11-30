@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jozef a Ivana Riviéra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, sunny and joyful but refined
+   IDEA a Mediterranean summer: majolica tiles, a white arch onto the sea, lemon branches, a postcard to send back
+   PICTURE cobalt tile wall with an arched window to the sea and swaying lemon branches, names set in the arch
+   COLOUR white ground, cobalt #1c3fc4 dominant, navy ink, lemon #f6c21c accent, leaf green for the branches
+   TYPE DM Serif Display + Outfit
+   LAYOUT one phone-width column, tile bands full width; same composition on desktop, centred */
+:root{color-scheme:light;--w:#fff;--sky:#eaf1ff;--co:#1c3fc4;--co2:#2f5be0;--ink:#0f1c4d;--soft:#4a5683;--le:#f6c21c;--leaf:#3f7a3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+.col{max-width:540px;margin:0 auto;padding:0 22px}
+.band{padding:76px 0}
+.c{text-align:center}
+h2{font-size:clamp(38px,10vw,52px);color:var(--co)}
+h2 em{font-style:italic;color:var(--ink)}
+.sub{color:var(--soft);margin-top:10px}
+
+/* tile pattern, reused as background */
+.tiles{background-color:var(--co);background-image:var(--tile);background-size:84px 84px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:40px 16px 90px}
+.arch{position:relative;z-index:2;width:min(88vw,400px);aspect-ratio:3/4.4;background:var(--w);border-radius:999px 999px 18px 18px;padding:12px;box-shadow:0 0 0 6px var(--w),0 0 0 9px var(--le),0 30px 60px -20px #0009}
+.win{position:relative;height:100%;border-radius:999px 999px 10px 10px;overflow:hidden}
+.win svg{position:absolute;inset:0;width:100%;height:100%}
+.names{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 18px 22%;z-index:2}
+.names small{font:600 13px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.names h1{font-size:clamp(54px,16vw,76px);color:var(--ink);margin-top:8px}
+.names h1 i{display:block;font-size:.55em;color:var(--co);margin:2px 0}
+.names p{margin-top:10px;font-size:17px;color:var(--ink)}
+.branch{position:absolute;z-index:3;width:min(46vw,230px);pointer-events:none;transform-origin:var(--o);animation:sway 6s ease-in-out infinite alternate}
+.branch.a{top:-10px;left:-14px;--o:0 0}
+.branch.b{bottom:30px;right:-18px;--o:100% 100%;animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.scroll{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);color:var(--w);font-size:14px;display:grid;justify-items:center;gap:6px}
+.scroll b{width:26px;height:40px;border:2px solid var(--w);border-radius:20px;position:relative}
+.scroll b::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--le);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+.mbtn{position:fixed;z-index:20;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--le);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0003}
+.mbtn i,.mbtn i::before,.mbtn i::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;position:relative}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0}
+.mbtn i::before{top:-6px}.mbtn i::after{top:6px}
+.mbtn[aria-expanded=true] i{background:transparent}
+.mbtn[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.mbtn[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:19;display:grid;place-content:center;text-align:center;gap:4px;clip-path:circle(0 at calc(100% - 38px) 38px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.on{clip-path:circle(150% at calc(100% - 38px) 38px);visibility:visible}
+.menu a{font:400 clamp(30px,8vw,40px)/1.3 "DM Serif Display",serif;color:var(--w);text-decoration:none;opacity:0;transform:translateY(16px);transition:.5s}
+.menu.on a{opacity:1;transform:none}
+.menu a:hover,.menu a:focus-visible{color:var(--le)}
+.mbtn:focus-visible,.menu a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* date tiles */
+.dtiles{display:flex;justify-content:center;gap:10px;margin:26px 0 8px}
+.tile{width:clamp(78px,24vw,104px);aspect-ratio:1;background:var(--co);color:var(--w);border-radius:10px;display:grid;place-content:center;text-align:center;position:relative;box-shadow:inset 0 0 0 4px var(--co),inset 0 0 0 6px #ffffff55}
+.tile b{font:400 clamp(34px,10vw,44px)/1 "DM Serif Display",serif}
+.tile span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.tile.wide{width:clamp(110px,32vw,140px)}
+.place{margin-top:22px}
+.place b{display:block;font:400 30px "DM Serif Display",serif;color:var(--co)}
+
+/* story polaroids */
+.pols{display:grid;gap:22px;margin-top:34px}
+.pol{background:var(--w);padding:12px 12px 16px;box-shadow:0 10px 30px -12px #0f1c4d55,0 0 0 1px #0f1c4d14;text-align:left;max-width:340px}
+.pol:nth-child(odd){justify-self:start;--r:-3deg}
+.pol:nth-child(even){justify-self:end;--r:2.5deg}
+.pol .pic{aspect-ratio:4/3;border-radius:2px;position:relative;overflow:hidden}
+.pol .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pol b{display:block;font:400 26px "DM Serif Display",serif;color:var(--co);margin-top:10px}
+.pol p{color:var(--soft);font-size:15px}
+
+/* countdown */
+.cdband{color:var(--w);position:relative}
+.cdcard{background:var(--w);color:var(--ink);border-radius:24px;padding:30px 18px;text-align:center;box-shadow:0 20px 40px -18px #000a}
+.cdcard .lab{font:600 13px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.cd div{background:var(--sky);border-radius:14px;padding:14px 4px;perspective:400px}
+.cd b{display:block;font:400 clamp(36px,11vw,52px)/1 "DM Serif Display",serif;color:var(--co);font-variant-numeric:tabular-nums}
+.cd b.flip{animation:flip .6s ease}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.cd span{font-size:14px;color:var(--soft)}
+
+/* rsvp postcard */
+.card{position:relative;background:var(--w);border-radius:6px;padding:28px 22px 24px;box-shadow:0 14px 36px -16px #0f1c4d66,0 0 0 1px #0f1c4d1a;margin-top:30px;text-align:left}
+.card::before{content:"";position:absolute;inset:8px;border:2px dashed #1c3fc433;border-radius:4px;pointer-events:none}
+.stamp{position:absolute;top:-18px;right:16px;width:74px;height:88px;background:var(--le);padding:6px;transform:rotate(6deg);box-shadow:0 6px 14px -6px #0006;border-radius:3px;outline:3px dotted #fff;outline-offset:-3px}
+.stamp svg{width:100%;height:100%;display:block}
+.card h3{font-size:28px;color:var(--co);padding-right:76px}
+.card .when{color:var(--soft);margin:6px 0 18px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.inp{width:100%;font:16px Outfit,sans-serif;padding:12px 14px;border:0;border-bottom:2px solid #1c3fc455;background:var(--sky);border-radius:8px 8px 0 0;color:var(--ink)}
+.inp:focus{outline:none;border-bottom-color:var(--co)}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 14px}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px 10px;border:2px solid var(--co);border-radius:12px;font-weight:500;color:var(--co);transition:.25s;line-height:1.25}
+.choice input:checked+span{background:var(--co);color:var(--w)}
+.choice input:focus-visible+span,.send:focus-visible,.inp:focus-visible{outline:2px solid var(--le);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+textarea.inp{resize:vertical;min-height:76px}
+.send{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--le);color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s}
+.send:active{transform:scale(.97)}
+.send svg{width:20px;height:20px;transition:transform .5s}
+.send.fly svg{transform:translate(220px,-120px) rotate(-20deg)}
+.msg{min-height:22px;font-size:14px;margin-top:8px;color:#b3261e}
+.thanks{display:none;text-align:center;padding:10px 0}
+.thanks.on{display:block;animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+.thanks h3{padding:0}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+
+/* schedule as coastal route */
+.route{position:relative;margin-top:36px}
+.route svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:130px;align-items:center}
+.stop .bub{background:var(--w);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 12px 28px -14px #000c;position:relative;z-index:1}
+.stop .bub b{display:block;font:400 30px/1 "DM Serif Display",serif;color:var(--co)}
+.stop .bub span{display:block;margin-top:4px;font-weight:500;line-height:1.3}
+.stop.l .bub{grid-column:1;margin-right:16px}
+.stop.r .bub{grid-column:2;margin-left:16px}
+.stop .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--co);border:4px solid var(--w);z-index:2;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .4s}
+.stop.on .pin{background:var(--le);transform:scale(1.25)}
+.note{color:#ffffffd9;text-align:center;margin-top:10px}
+
+/* info cards */
+.cards{display:grid;gap:14px;margin-top:28px}
+.ic{background:var(--sky);border-radius:20px;padding:20px 20px 20px 74px;position:relative;text-align:left}
+.ic .ico{position:absolute;left:18px;top:20px;width:40px;height:40px;border-radius:10px;background:var(--co);display:grid;place-items:center}
+.ic .ico svg{width:24px;height:24px}
+.ic h3{font-size:24px;color:var(--co)}
+.ic .k{font-weight:600;margin-top:2px}
+.ic p{color:var(--soft);font-size:15px}
+.bluebg .ic{background:#ffffff14;border:1px solid #ffffff30}
+.bluebg .ic h3{color:var(--le)}
+.bluebg .ic p,.bluebg .ic .k{color:var(--w)}
+.bluebg .ic .ico{background:var(--le)}
+.bluebg{background:var(--co);color:var(--w)}
+.bluebg h2{color:var(--w)}
+.bluebg h2 em{color:var(--le)}
+.bluebg .sub{color:#ffffffcc}
+
+/* dress swatches */
+.sw{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.sw i{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px var(--w),0 0 0 4px #0f1c4d22}
+
+/* gallery arches */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:64%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -22px 0;padding:10px 22px 14px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ga{scroll-snap-align:center;aspect-ratio:3/4.2;border-radius:999px 999px 14px 14px;overflow:hidden;position:relative;border:6px solid var(--w);box-shadow:0 0 0 2px var(--co)}
+.ga svg{position:absolute;inset:0;width:100%;height:100%}
+.ga span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 20px "DM Serif Display",serif;color:var(--w);text-shadow:0 1px 8px #0007}
+.gnav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--co);background:var(--w);color:var(--co);font-size:18px;cursor:pointer}
+.gnav button:focus-visible{outline:2px solid var(--le);outline-offset:2px}
+
+/* footer */
+.foot{padding:70px 0 60px;color:var(--w);text-align:center}
+.foot .box{background:var(--w);color:var(--ink);border-radius:999px 999px 20px 20px;padding:70px 24px 34px;max-width:420px;margin:0 auto}
+.foot h2{font-size:42px}
+.foot p{margin-top:14px;color:var(--soft)}
+.foot a{color:var(--co)}
+.foot small{display:block;margin-top:24px;font-size:13px;color:var(--soft)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.12s}.js .d2{transition-delay:.24s}
+.js .tile.rv{transform:rotateY(90deg)}.js .tile.rv.in{transform:none}
+.js .tile.rv:nth-child(2){transition-delay:.15s}.js .tile.rv:nth-child(3){transition-delay:.3s}
+.js .pol.rv{transform:translateY(60px) rotate(calc(var(--r) * -3))}
+.js .pol.rv.in{transform:rotate(var(--r))}
+.pol{transform:rotate(var(--r))}
+.js .stop .bub{opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .stop.l .bub{transform:translateX(-90px) rotate(-6deg)}
+.js .stop.r .bub{transform:translateX(90px) rotate(6deg)}
+.js .stop.on .bub{opacity:1;transform:none}
+.js .ic.rv{transform:translateY(30px) scale(.96)}.js .ic.rv.in{transform:none}
+.js .card.rv{transform:translateY(60px) rotate(-4deg)}.js .card.rv.in{transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .stop .bub{opacity:1!important;transform:none!important;transition:none!important}.pol{transform:none}.branch,.scroll b::after{animation:none}}
+@media(min-width:900px){.hero{padding:60px 16px 100px}.gal{grid-auto-columns:46%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="lemon"><ellipse cx="0" cy="0" rx="17" ry="13" fill="#f6c21c"/><ellipse cx="-4" cy="-4" rx="8" ry="4" fill="#ffe27a" opacity=".8"/><circle cx="17" cy="0" r="3" fill="#e0a800"/></g>
+<g id="leaf"><path d="M0 0 Q18 -12 38 0 Q18 12 0 0Z" fill="#3f7a3a"/><path d="M2 0 H34" stroke="#2c5a28" stroke-width="1.2"/></g>
+</defs>
+</svg>
+
+<button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+<nav class="menu tiles" id="menu" aria-label="Sekcie">
+<a href="#pribeh">Náš príbeh</a><a href="#rsvp">Potvrdenie účasti</a><a href="#program">Harmonogram</a><a href="#cesta">Cesta a ubytovanie</a><a href="#dress">Dress code</a><a href="#dary">Dary</a><a href="#fotky">Fotky</a><a href="#kontakt">Kontakt</a>
+</nav>
+
+<header class="hero tiles" id="hero">
+<svg class="branch a" id="ba" viewBox="0 0 230 200" aria-hidden="true"></svg>
+<div class="arch" id="arch">
+<div class="win">
+<svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#dfe9ff"/><stop offset="1" stop-color="#b9ceff"/></linearGradient></defs>
+<rect width="300" height="440" fill="url(#sk)"/>
+<circle id="sun" cx="150" cy="330" r="46" fill="#f6c21c" opacity=".9"/>
+<rect y="330" width="300" height="110" fill="#2f5be0"/>
+<g id="waves" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"></g>
+<path d="M0 330 Q40 300 80 318 T160 312 L160 330Z" fill="#9fb4ec"/>
+<path d="M210 330 Q240 296 300 306 V330Z" fill="#9fb4ec"/>
+</svg>
+<div class="names">
+<small>Svadba</small>
+<h1>Jozef<i>&amp;</i>Ivana</h1>
+<p>Pozývame ťa na našu svadbu</p>
+</div>
+</div>
+</div>
+<svg class="branch b" id="bb" viewBox="0 0 230 200" aria-hidden="true"></svg>
+<div class="scroll" aria-hidden="true"><b></b>Posuňte nižšie</div>
+</header>
+
+<section class="band c">
+<div class="col">
+<h2 class="rv">Zachráňte si <em>dátum</em></h2>
+<div class="dtiles">
+<div class="tile rv"><b>18</b><span>deň</span></div>
+<div class="tile rv"><b>09</b><span>septembra</span></div>
+<div class="tile wide rv"><b>2027</b><span>sobota</span></div>
+</div>
+<div class="place rv d1"><span class="sub">Bude sa konať</span><b>Sundeck / BA</b></div>
+</div>
+</section>
+
+<section class="band c" id="pribeh" style="padding-top:20px">
+<div class="col">
+<h2 class="rv">Náš <em>príbeh</em></h2>
+<p class="sub rv d1">Spoznali sme sa na jednej streche v Bratislave, pri západe slnka a príliš silnej káve. O pár rokov neskôr sa na strechu vraciame, tentoraz s Vami a s prsteňmi.</p>
+<div class="pols" id="pols"></div>
+</div>
+</section>
+
+<section class="band tiles cdband">
+<div class="col">
+<div class="cdcard rv">
+<div class="lab">Do svadby zostáva</div>
+<div class="cd" id="cd"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="rsvp">
+<div class="col">
+<h2 class="rv c">Príde<em>te?</em></h2>
+<p class="sub rv d1 c">Prosíme o potvrdenie účasti do 15. mája 2027.</p>
+<div class="card rv">
+<div class="stamp" aria-hidden="true"><svg viewBox="0 0 60 74"><rect width="60" height="74" fill="#1c3fc4"/><circle cx="30" cy="40" r="14" fill="#f6c21c"/><path d="M0 52 Q15 46 30 52 T60 52 V74 H0Z" fill="#2f5be0"/><path d="M0 58 Q15 52 30 58 T60 58" stroke="#fff" fill="none" stroke-width="1.5"/><text x="30" y="16" text-anchor="middle" fill="#fff" font-size="9" font-family="Outfit">BA 2027</text></svg></div>
+<form id="f" novalidate>
+<h3>Zúčastníte sa našej svadby?</h3>
+<p class="when">Sobota 18. septembra 2027, Sundeck / BA</p>
+<label class="fld"><span>Vaše meno</span><input class="inp" id="nm" autocomplete="name"></label>
+<div class="choice" role="radiogroup" aria-label="Účasť">
+<label><input type="radio" name="c" value="ano"><span>S radosťou sa zúčastním</span></label>
+<label><input type="radio" name="c" value="nie"><span>Žiaľ, nebudem môcť</span></label>
+</div>
+<div id="more">
+<div class="two">
+<label class="fld"><span>Počet osôb</span><select class="inp" id="pc"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option></select></label>
+<label class="fld"><span>Menu</span><select class="inp" id="mn"><option>Klasické menu</option><option>Vegetariánske</option><option>Bezlepkové</option><option>Detské</option></select></label>
+</div>
+<label class="fld"><span>Alergie, odkaz alebo pesnička</span><textarea class="inp" id="tx"></textarea></label>
+</div>
+<button class="send" type="submit" id="send">Odoslať pohľadnicu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+<div class="thanks" id="ok" role="status"></div>
+</div>
+</div>
+</section>
+
+<section class="band bluebg" id="program">
+<div class="col">
+<h2 class="rv c">Harmono<em>gram</em></h2>
+<div class="route" id="route">
+<svg class="path" id="rpath" aria-hidden="true"></svg>
+</div>
+<p class="note rv">Po prvom tanci pokračuje zábava s DJ-om do rána, o polnoci krájame tortu.</p>
+</div>
+</section>
+
+<section class="band c" id="cesta">
+<div class="col">
+<h2 class="rv">Cesta a <em>ubytovanie</em></h2>
+<p class="sub rv d1">Sobáš a oslava sú v Bratislave, presun z kostola na Sundeck zabezpečíme.</p>
+<div class="cards" id="travel"></div>
+</div>
+</section>
+
+<section class="band c bluebg" id="dress">
+<div class="col">
+<h2 class="rv">Dress <em>code</em></h2>
+<p class="sub rv d1">Čierna a biela. Páni tmavý oblek, dámy šaty v čiernej, sivej alebo béžovej. Prosíme, nie celobielu, tá patrí neveste.</p>
+<div class="sw rv d2" aria-label="Farby: čierna, sivá, béžová"><i style="background:#111"></i><i style="background:#9a9a9a"></i><i style="background:#d9c7a7"></i></div>
+<div class="cards" id="dresscards"></div>
+</div>
+</section>
+
+<section class="band c" id="dary">
+<div class="col">
+<h2 class="rv"><em>Dary</em></h2>
+<p class="sub rv d1">Najväčším darom je pre nás Vaša prítomnosť. Ak nás chcete potešiť, prispejte nám na svadobnú cestu. Obálku môžete vložiť do truhlice pri vstupe.</p>
+<div class="cards" id="gifts"></div>
+</div>
+</section>
+
+<section class="band c" id="fotky" style="padding-top:20px">
+<div class="col">
+<h2 class="rv"><em>Fotky</em></h2>
+<p class="sub rv d1">Zo zásnubného fotenia. Po svadbe tu nájdete odkaz na súkromnú galériu so všetkými fotografiami z celého dňa.</p>
+<div class="gal" id="gal" tabindex="0" aria-label="Galéria, posúvajte do strán"></div>
+<div class="gnav"><button type="button" id="gp" aria-label="Predchádzajúca fotka">&#8592;</button><button type="button" id="gn" aria-label="Ďalšia fotka">&#8594;</button></div>
+</div>
+</section>
+
+<footer class="foot tiles" id="kontakt">
+<div class="col">
+<div class="box rv">
+<h2>Tešíme sa na <em>Vás</em></h2>
+<p>Otázky? Napíšte nám na jozef.ivana@example.sk alebo volajte 0900 555 123.<br>Svedkovia: Peter 0900 555 456, Zuzana 0900 555 789.</p>
+<small>Ukážka motívu Riviéra. Texty a kontakty sú vzorové.</small>
+</div>
+</div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.getElementById(s);
+
+/* majolica tile drawn once, used as CSS background */
+const tile=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'><rect width='84' height='84' fill='#1c3fc4'/><rect x='1' y='1' width='82' height='82' fill='none' stroke='#fff' stroke-opacity='.25'/><path d='M42 10 C52 26 58 32 74 42 C58 52 52 58 42 74 C32 58 26 52 10 42 C26 32 32 26 42 10Z' fill='#fff' fill-opacity='.92'/><path d='M42 22 C48 32 52 36 62 42 C52 48 48 52 42 62 C36 52 32 48 22 42 C32 36 36 32 42 22Z' fill='#1c3fc4'/><circle cx='42' cy='42' r='7' fill='#f6c21c'/><path d='M0 0 Q12 4 14 14 Q4 12 0 0Z M84 0 Q72 4 70 14 Q80 12 84 0Z M0 84 Q12 80 14 70 Q4 72 0 84Z M84 84 Q72 80 70 70 Q80 72 84 84Z' fill='#fff' fill-opacity='.85'/></svg>`;
+document.documentElement.style.setProperty('--tile',`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
+
+/* lemon branches */
+const branch=()=>{let s='<path d="M0 10 Q80 30 150 90 T220 190" fill="none" stroke="#5a4a2a" stroke-width="5" stroke-linecap="round"/>';
+const lv=[[30,16,20],[58,26,-30],[85,44,40],[110,60,-20],[140,86,50],[160,110,-10],[185,140,60],[200,165,10]];
+lv.forEach(([x,y,a],i)=>s+=`<use href="#leaf" transform="translate(${x} ${y}) rotate(${a+(i%2?-60:20)}) scale(${1.1+(i%3)*.15})"/>`);
+[[96,72],[150,112],[64,44],[192,170]].forEach(([x,y],i)=>s+=`<use href="#lemon" transform="translate(${x} ${y+16}) rotate(${70+i*12}) scale(${1.15-(i%2)*.15})"/>`);
+return s};
+$('ba').innerHTML=branch();$('bb').innerHTML=`<g transform="translate(230 200) scale(-1 -1)">${branch()}</g>`;
+let w='';for(let i=0;i<6;i++){const y=346+i*15,o=i%2?18:0;let d=`M${-20+o} ${y}`;for(let x=-20+o;x<320;x+=36)d+=` q9 -5 18 0 q9 5 18 0`;w+=`<path d="${d}" opacity="${.9-i*.12}"/>`}
+$('waves').innerHTML=w;
+
+/* story */
+const ST=[["2020","Prvé stretnutie na strešnej terase, rozhovor do polnoci.","city"],["2022","Prvý spoločný byt a prvá spoločná cesta do Lisabonu.","tram"],["2026","Jozef požiadal Ivanu o ruku pri západe slnka nad Dunajom.","ring"],["2027","A teraz to chceme osláviť s Vami.","heart"]];
+const pic=k=>{const bg={city:'#dfe9ff',tram:'#ffe9a8',ring:'#2f5be0',heart:'#f6c21c'}[k];let g='';
+if(k==='city'){for(let i=0;i<8;i++){const h=30+((i*37)%50);g+=`<rect x="${i*40}" y="${150-h}" width="34" height="${h}" fill="#1c3fc4" opacity="${.5+(i%3)*.2}"/>`}g+='<circle cx="240" cy="60" r="24" fill="#f6c21c"/>'}
+if(k==='tram')g='<rect x="70" y="70" width="160" height="70" rx="10" fill="#f6c21c" stroke="#0f1c4d" stroke-width="3"/><rect x="88" y="84" width="34" height="28" fill="#fff"/><rect x="134" y="84" width="34" height="28" fill="#fff"/><rect x="180" y="84" width="34" height="28" fill="#fff"/><path d="M150 70 L150 30 L200 20" stroke="#0f1c4d" stroke-width="3" fill="none"/><path d="M0 150 H300" stroke="#0f1c4d" stroke-width="4"/>';
+if(k==='ring')g='<rect y="110" width="300" height="60" fill="#1c3fc4"/><circle cx="150" cy="110" r="40" fill="#f6c21c"/><circle cx="150" cy="78" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M140 52 L150 40 L160 52 L150 58Z" fill="#fff"/>';
+if(k==='heart')g='<path d="M150 140 C90 100 80 60 115 50 C135 45 148 60 150 70 C152 60 165 45 185 50 C220 60 210 100 150 140Z" fill="#1c3fc4"/>';
+return `<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="${bg}"/>${g}</svg>`};
+$('pols').innerHTML=ST.map(s=>`<div class="pol rv"><div class="pic">${pic(s[2])}</div><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+
+/* schedule route */
+const SC=[["14:00","Sobáš v kostole Sv. Martina"],["15:00","Odobierka"],["15:30","Slávnostná hostina"],["17:00","Prvý tanec"]];
+const route=$('route');
+route.insertAdjacentHTML('beforeend',SC.map((s,i)=>`<div class="stop ${i%2?'r':'l'}"><span class="pin"></span><div class="bub"><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join(''));
+const stops=[...route.querySelectorAll('.stop')];
+const rp=$('rpath');let plen=0,pdraw=null;
+const drawPath=()=>{const W=route.clientWidth,H=route.clientHeight;const cx=W/2;let d=`M${cx} 0`;
+stops.forEach((s,i)=>{const y=s.offsetTop+s.offsetHeight/2,py=i?stops[i-1].offsetTop+stops[i-1].offsetHeight/2:0,amp=(i%2?-1:1)*W*.18;d+=` C${cx+amp} ${py+(y-py)*.35}, ${cx-amp} ${py+(y-py)*.65}, ${cx} ${y}`});
+d+=` L${cx} ${H}`;
+rp.setAttribute('viewBox',`0 0 ${W} ${H}`);
+rp.innerHTML=`<path d="${d}" fill="none" stroke="#ffffff38" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path id="pd" d="${d}" fill="none" stroke="#f6c21c" stroke-width="4" stroke-linecap="round"/>`;
+pdraw=$('pd');plen=pdraw.getTotalLength();pdraw.style.strokeDasharray=plen;pdraw.style.strokeDashoffset=plen};
+const ro=new ResizeObserver(drawPath);ro.observe(route);
+
+/* cards with icons */
+const IC={pin:'<path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',glass:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>',bed:'<path d="M3 18V7M3 13h18v5M21 13a4 4 0 0 0-4-4h-6v4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',shoe:'<path d="M3 17h18v-2l-7-3-3-5H6l-3 7z"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',plane:'<path d="M22 12 3 4l4 8-4 8z M7 12h8"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C10 4 6 5 7 8c1 2 5 1 5 1zm0 0c2-5 6-4 5-1-1 2-5 1-5 1z"/>'};
+const card=c=>`<div class="ic rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="${c[4]||'#fff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3>${c[2]?`<p class="k">${c[2]}</p>`:''}<p>${c[3]}</p></div>`;
+$('travel').innerHTML=[["pin","Sobáš","Kostol Sv. Martina, Bratislava","Príďte, prosím, o 13:40, aby sme začali presne."],["glass","Oslava","Sundeck, Bratislava","Po obrade Vás z kostola odvezie pristavený autobus."],["car","Autom","","Parkovanie v okolí kostola je obmedzené. Odporúčame podzemné garáže v centre alebo taxi."],["bed","Pre hostí zďaleka","","Hlavná stanica aj letisko sú asi 15 minút taxíkom. V hoteli v centre máme pre Vás blokované izby, pri rezervácii uveďte heslo Jozef a Ivana."]].map(card).join('');
+$('dresscards').innerHTML=[["sun","Počasie","","V polovici septembra býva cez deň príjemne, večer na streche však fúka. Vezmite si sako alebo šál.","#0f1c4d"],["shoe","Topánky","","Terasa má drevenú podlahu. Tenké podpätky sa medzi doskami zasekávajú, odporúčame širší podpätok.","#0f1c4d"],["star","Tradície","","O 15:00 je odobierka, pri ktorej sa so ženíchom a nevestou lúčia rodičia. Pri polnočnom čepčení sa môže zapojiť každý, kto chce.","#0f1c4d"]].map(card).join('');
+$('gifts').innerHTML=[["plane","Svadobná cesta","","Japonsko, jar 2028. Každý príspevok premeníme na spoločný zážitok a pošleme Vám z neho pohľadnicu."],["gift","Zoznam darov","","Ak dávate prednosť vecnému daru, zoznam vecí do domácnosti Vám pošleme na požiadanie."]].map(card).join('');
+
+/* gallery */
+const GA=[["Strecha","#1c3fc4","#9fb4ec"],["Pri Dunaji","#2f5be0","#dfe9ff"],["Staré mesto","#f6c21c","#fff2c2"],["Prsteň","#0f1c4d","#2f5be0"],["Západ slnka","#f6c21c","#1c3fc4"],["Spolu","#3f7a3a","#dfe9ff"]];
+$('gal').innerHTML=GA.map((g,i)=>`<div class="ga"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[2]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><rect width="300" height="420" fill="url(#gg${i})"/><circle cx="${90+i*25}" cy="150" r="46" fill="#fff" opacity=".35"/><path d="M95 420 V310 q0-34 24-44 q-10-24 6-38 q22-16 36 4 q10 18-4 34 q28 10 28 44 V420Z M175 420 V320 q2-36 28-46 q-8-26 8-38 q20-12 32 6 q8 18-4 32 q26 12 26 46 V420Z" fill="#0f1c4d" opacity=".8"/></svg><span>${g[0]}</span></div>`).join('');
+const gal=$('gal');const gs=d=>gal.scrollBy({left:d*gal.clientWidth*.64,behavior:reduce?'auto':'smooth'});
+$('gp').onclick=()=>gs(-1);$('gn').onclick=()=>gs(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gs(1);if(e.key==='ArrowLeft')gs(-1)});
+
+/* countdown with flipping numbers */
+const wed=new Date(2027,8,18,14,0),cd=$('cd');
+const pl=(n,a,b,c)=>n===1?a:(n>1&&n<5?b:c);
+cd.innerHTML=['d','h','m'].map(k=>`<div><b id="cd${k}">0</b><span id="cl${k}"></span></div>`).join('');
+const tick=()=>{let t=Math.max(0,wed-Date.now());const D=Math.floor(t/864e5);t-=D*864e5;const H=Math.floor(t/36e5);t-=H*36e5;const M=Math.floor(t/6e4);
+[['d',D,'deň','dni','dní'],['h',H,'hodina','hodiny','hodín'],['m',M,'minúta','minúty','minút']].forEach(([k,v,a,b,c])=>{const el=$('cd'+k);if(el.textContent!==String(v)){el.textContent=v;if(!reduce){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}}$('cl'+k).textContent=pl(v,a,b,c)})};
+tick();setInterval(tick,15000);
+
+/* reveal */
+const els=document.querySelectorAll('.rv');
+if(reduce||!('IntersectionObserver' in window))els.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}
+
+/* scroll driven: hero parallax, sun, route */
+const arch=$('arch'),sun=$('sun'),ba=$('ba'),bb=$('bb');let tk=false;
+const frame=()=>{tk=false;const y=scrollY,vh=innerHeight;
+if(!reduce&&y<vh*1.2){const p=y/vh;arch.style.transform=`translateY(${y*.25}px) scale(${1-p*.08})`;sun.setAttribute('cy',330-p*120);ba.style.translate=`${-p*80}px ${-p*60}px`;bb.style.translate=`${p*80}px ${p*40}px`}
+if(pdraw){const b=route.getBoundingClientRect(),pr=Math.min(1,Math.max(0,(vh*.62-b.top)/b.height));pdraw.style.strokeDashoffset=plen*(1-pr)}
+stops.forEach(s=>s.classList.toggle('on',reduce||s.getBoundingClientRect().top+s.offsetHeight/2<vh*.62))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);requestAnimationFrame(frame);
+
+/* menu */
+const mb=$('mbtn'),menu=$('menu');
+const setM=o=>{menu.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>setM(!menu.classList.contains('on'));
+menu.querySelectorAll('a').forEach((a,i)=>{a.style.transitionDelay=(.15+i*.05)+'s';a.onclick=()=>setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+/* rsvp */
+const f=$('f'),more=$('more'),msg=$('msg'),ok=$('ok'),send=$('send');
+f.addEventListener('change',e=>{if(e.target.name==='c')more.style.display=e.target.value==='nie'?'none':''});
+const esc=t=>t.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+f.addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),c=f.querySelector('input[name=c]:checked');
+if(!n){msg.textContent='Prosíme, napíšte svoje meno.';$('nm').focus();return}
+if(!c){msg.textContent='Vyberte jednu z možností.';return}
+msg.textContent='';send.classList.add('fly');
+setTimeout(()=>{const first=esc(n.split(' ')[0]),yes=c.value==='ano',p=+$('pc').value;
+ok.innerHTML=yes?`<h3>Ďakujeme, ${first}</h3><p class="when">Pohľadnica dorazila. Počítame s Vami${p>1?` (${p} ${pl(p,'osoba','osoby','osôb')})`:''}, tešíme sa 18. septembra.</p>`:`<h3>Škoda, ${first}</h3><p class="when">Budete nám chýbať. Ďakujeme za odpoveď.</p>`;
+f.style.display='none';ok.classList.add('on')},reduce?0:550)});
+}
+</script>
+</body>
+</html>

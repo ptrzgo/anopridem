@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrácia svadobnej stránky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form id="lf" class="lbox" novalidate>
+    <h1>Svadobná stránka</h1>
+    <p class="sub">Prihláste sa a upravte svoju stránku.</p>
+    <div id="lfields"></div>
+    <button class="btn main wide" type="submit" id="lbtn">Prihlásiť sa</button>
+    <p class="lmsg" id="lmsg" role="alert"></p>
+  </form>
+</div>
+
+<div id="adm" hidden>
+  <header class="top">
+    <b class="brand">Svadobná stránka</b>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="obsah" aria-selected="true">Obsah</button>
+      <button type="button" role="tab" data-tab="hostia" aria-selected="false">Hostia <span id="gcount" class="badge" hidden></span></button>
+      <button type="button" role="tab" data-tab="zdielat" aria-selected="false">Zdieľať</button>
+    </nav>
+    <div class="acts">
+      <span id="st" class="st"></span>
+      <button type="button" id="save" class="btn main">Uložiť</button>
+      <button type="button" id="out" class="btn ghost">Odhlásiť</button>
+    </div>
+  </header>
+  <p id="modeNote" class="modenote" hidden></p>
+
+  <main>
+    <section id="tab-obsah" class="tab on">
+      <div class="split">
+        <div id="forms" class="forms"></div>
+        <div class="prev" id="prev">
+          <div class="prevbar"><span>Náhľad</span><button type="button" class="btn small ghost" id="pvclose">Zavrieť</button></div>
+          <div class="phone"><iframe id="pv" src="index.html?preview=1" title="Náhľad stránky"></iframe></div>
+        </div>
+      </div>
+      <button type="button" id="pvbtn" class="pvbtn btn main">Náhľad</button>
+    </section>
+    <section id="tab-hostia" class="tab" aria-live="polite"></section>
+    <section id="tab-zdielat" class="tab"></section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <h2 id="mt">Stránka je uložená</h2>
+    <p>Tento odkaz môžete poslať hosťom:</p>
+    <div class="linkrow"><input id="mlink" readonly aria-label="Odkaz na stránku"><button type="button" class="btn main" id="mcopy">Kopírovať</button></div>
+    <div class="mact"><button type="button" class="btn ghost" id="mshare">Ďalšie možnosti zdieľania</button><button type="button" class="btn ghost" id="mclose">Pokračovať v úpravách</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="js/defaults.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
