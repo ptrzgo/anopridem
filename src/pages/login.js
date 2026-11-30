@@ -41,9 +41,13 @@ export async function loginPage(app) {
     if (error) {
       console.error(error);
       err.textContent =
-        error.status === 429
-          ? 'Príliš veľa pokusov. Skúste to, prosím, o chvíľu.'
-          : 'Odkaz sa nepodarilo odoslať. Skúste to znova.';
+        error.code === 'over_email_send_rate_limit'
+          ? 'Dosiahol sa hodinový limit odoslaných e-mailov. Skúste to, prosím, neskôr.'
+          : error.status === 429
+            ? 'Odkaz ste si už vyžiadali. Skúste to znova o minútu.'
+            : error.code === 'email_address_not_authorized'
+              ? 'Na tento e-mail sa zatiaľ nedá poslať odkaz. Kontaktujte, prosím, ÁNO, prídem.'
+              : 'Odkaz sa nepodarilo odoslať. Skúste to znova.';
       err.hidden = false;
       btn.disabled = false;
       btn.textContent = 'Poslať prihlasovací odkaz';
