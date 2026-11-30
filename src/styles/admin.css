@@ -210,7 +210,7 @@
 
 .theme-pick {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 .theme-opt {
@@ -245,6 +245,9 @@
 }
 .theme-swatch.sw-noir {
   background: linear-gradient(135deg, #000 50%, #bdbdbd 50%);
+}
+.theme-swatch.sw-terakota {
+  background: linear-gradient(135deg, #a44f3a 50%, #ebe6e1 50%);
 }
 .theme-swatch.sw-vanok {
   background: radial-gradient(circle at 30% 30%, #fff, #dfe6d8 60%, #b9c6b0);

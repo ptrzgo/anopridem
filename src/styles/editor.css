@@ -161,7 +161,7 @@
 .ed{min-height:100vh}
 .ed .back{font:400 14px Jost,sans-serif;color:#fff;opacity:.7;text-decoration:none;font-size:14px}
 .ed .back:hover{opacity:1}
-.ed .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ed .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .ed .themes label{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 8px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;text-align:center;font-size:14px}
 .ed .themes input{position:absolute;opacity:0}
 .ed .themes label:has(input:checked){border-color:var(--bk);box-shadow:0 0 0 1px var(--bk)}
@@ -170,6 +170,7 @@
 .ed .themes .sw-noir{background:linear-gradient(135deg,#000 50%,#bdbdbd 50%)}
 .ed .themes .sw-vanok{background:radial-gradient(circle at 30% 30%,#fff,#dfe6d5 60%,#b9c6b0)}
 .ed .themes .sw-sfera{background:radial-gradient(circle,#12151f 38%,#c9a96e 39%,#c9a96e 44%,#12151f 45%)}
+.ed .themes .sw-terakota{background:linear-gradient(135deg,#a44f3a 50%,#ebe6e1 50%)}
 .ed .pubrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ed .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#eee;color:var(--mid)}
 .ed .pill.on{background:#e2f1e8;color:var(--ok)}

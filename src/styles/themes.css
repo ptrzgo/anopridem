@@ -503,7 +503,7 @@
   color: #34392f;
 }
 .lp-theme-preview.theme-vanok .mini-names {
-  font: italic 400 2.4rem var(--serif);
+  font: italic 400 2rem var(--serif);
 }
 .lp-theme-preview.theme-vanok .mini-names em {
   color: #7d8f72;
@@ -674,7 +674,7 @@
   font-family: 'Italiana', serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 1.9rem;
+  font-size: 1.5rem;
 }
 .lp-theme-preview.theme-sfera .mini-names em {
   font-family: var(--serif);
@@ -796,7 +796,7 @@
 }
 .lp-theme-preview.theme-noir .mini-names {
   font-family: 'Bodoni Moda', Didot, Georgia, serif;
-  font-size: 2.6rem;
+  font-size: 2rem;
   letter-spacing: -0.02em;
 }
 .lp-more {
@@ -805,4 +805,31 @@
 }
 .lp-more a {
   color: var(--accent);
+}
+
+/* Náhľad motívu Terakota v ponuke */
+.lp-theme-preview.theme-terakota {
+  background: #a44f3a;
+}
+.lp-theme-preview.theme-terakota .lp-theme-mini {
+  background: #f3efeb;
+  color: #7d3a2a;
+  padding: 34px 30px;
+  box-shadow: 0 20px 40px -24px rgba(59, 18, 8, 0.55);
+}
+.lp-theme-preview.theme-terakota .mini-names {
+  font-family: 'Playfair Display', Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 1.2rem;
+  color: #a44f3a;
+}
+.lp-theme-preview.theme-terakota .mini-kicker,
+.lp-theme-preview.theme-terakota .mini-date {
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.4em;
+}
+.t-terakota .w-banner {
+  position: relative;
+  z-index: 41;
 }

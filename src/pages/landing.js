@@ -50,14 +50,14 @@ export function landingPage(app) {
           )
           .join('')}
       </div>
-      <p class="lp-more">Pripravujeme ďalšie motívy: Riviéra, Boho, Smaragd, Art deco, Terakota a Obálka. <a href="/sablony/">Pozrite si ich ukážky →</a></p>
+      <p class="lp-more">Pripravujeme ďalšie motívy: Riviéra, Boho, Smaragd, Art deco a Obálka. <a href="/sablony/">Pozrite si ich ukážky →</a></p>
     </section>
 
     <section class="lp-section lp-features" id="ako">
       <p class="lp-eyebrow">Ako to funguje</p>
       <h2>Všetko podstatné na jednom odkaze</h2>
       <div class="lp-grid">
-        <div><span class="lp-num">01</span><h3>Vyberiete tému</h3><p>Noir, Vánok alebo Sféra – každý s vlastnou typografiou, farbami a animáciami.</p></div>
+        <div><span class="lp-num">01</span><h3>Vyberiete tému</h3><p>Noir, Vánok, Sféra alebo Terakota – každý s vlastnou typografiou, farbami a animáciami.</p></div>
         <div><span class="lp-num">02</span><h3>Upravíte si obsah</h3><p>Mená, dátum, príbeh, harmonogram, vlastné sekcie a fotky. Editor so živým náhľadom v mobile.</p></div>
         <div><span class="lp-num">03</span><h3>Pošlete odkaz</h3><p>Hostia otvoria pozvánku v mobile a odpovedia jedným formulárom.</p></div>
         <div><span class="lp-num">04</span><h3>Máte prehľad</h3><p>Kto príde, koľko osôb, aké menu. QR kód na tlačené pozvánky a export do Excelu.</p></div>

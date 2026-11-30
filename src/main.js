@@ -3,6 +3,7 @@ import './styles/landing.css';
 import './styles/admin.css';
 import './styles/themes.css';
 import './styles/noir.css';
+import './styles/terakota.css';
 import './styles/editor.css';
 
 import { defineRoutes, startRouter } from './router.js';
