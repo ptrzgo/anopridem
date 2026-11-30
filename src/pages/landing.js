@@ -19,8 +19,7 @@ export function landingPage(app) {
 
     <header class="lp-hero">
       <img class="lp-hero-logo" src="/img/logo-ano-pridem.png" alt="ÁNO, prídem – digitálne svadobné pozvánky" width="1400" height="460">
-      <h1>Pozvánka, na ktorú<br>sa odpovedá <em>„ÁNO, prídem“</em></h1>
-      <p class="lp-lead">Vlastná svadobná stránka s odpočtom, programom dňa, galériou a potvrdzovaním účasti. Hostia dostanú jeden odkaz, vy prehľad o všetkých odpovediach na jednom mieste.</p>
+      <p class="lp-lead">Personalizovaná svadobná pozvánka s vaším príbehom, odpočtom, programom dňa, galériou a potvrdzovaním účasti. Hostia dostanú jeden odkaz, vy prehľad o všetkých odpovediach na jednom mieste.</p>
     </header>
     </div>
 
@@ -58,14 +57,13 @@ export function landingPage(app) {
         <li><span class="lp-num">02</span><p>Prepíšete texty, dátum, príbeh, harmonogram a nahráte fotky.</p></li>
         <li><span class="lp-num">03</span><p>Kliknete na Uložiť a dostanete odkaz na stránku.</p></li>
         <li><span class="lp-num">04</span><p>Odkaz pošlete hosťom cez WhatsApp, e-mail alebo ako QR kód na pozvánke.</p></li>
-        <li><span class="lp-num">05</span><p>Hostia vyplnia potvrdenie účasti a Vy ich odpovede vidíte v karte.</p></li>
+        <li><span class="lp-num">05</span><p>Hostia vyplnia potvrdenie účasti a Vy ich odpovede vidíte v karte. Hostia sa nikam neprihlasujú. Stačí im odkaz.</p></li>
       </ol>
-      <p class="lp-steps-note">Hostia sa nikam neprihlasujú. Stačí im odkaz.</p>
     </section>
 
     <section class="lp-section lp-contact" id="kontakt">
       <p class="lp-eyebrow">Kontakt</p>
-      <h2>Napíšte nám o vašej svadbe</h2>
+      <h2 class="lp-contact-title">Ak vás pozvánka zaujala alebo máte ďalšie otázky, napíšte nám</h2>
       <form class="lp-form" novalidate>
         <div class="lp-row">
           <label>Meno<input name="name" required maxlength="200" autocomplete="name"></label>

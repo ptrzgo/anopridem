@@ -1,3 +1,5 @@
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/jost';
 import './styles/base.css';
 import './styles/landing.css';
 import './styles/admin.css';
