@@ -1,0 +1,183 @@
+
+/* VOICE occasion, sunny and joyful but refined
+   IDEA a Mediterranean summer: majolica tiles, a white arch onto the sea, lemon branches, a postcard to send back
+   PICTURE cobalt tile wall with an arched window to the sea and swaying lemon branches, names set in the arch
+   COLOUR white ground, cobalt #1c3fc4 dominant, navy ink, lemon #f6c21c accent, leaf green for the branches
+   TYPE DM Serif Display + Outfit
+   LAYOUT one phone-width column, tile bands full width; same composition on desktop, centred */
+.t-riviera{color-scheme:light;--w:#fff;--sky:#eaf1ff;--co:#1c3fc4;--co2:#2f5be0;--ink:#0f1c4d;--soft:#4a5683;--le:#f6c21c;--leaf:#3f7a3a}
+.t-riviera *{box-sizing:border-box;min-width:0}
+.t-riviera{scroll-behavior:smooth}
+.t-riviera{margin:0;background:var(--w);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.t-riviera h1,.t-riviera h2,.t-riviera h3,.t-riviera .serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.t-riviera p{margin:0}
+.t-riviera .col{max-width:540px;margin:0 auto;padding:0 22px}
+.t-riviera .band{padding:76px 0}
+.t-riviera .c{text-align:center}
+.t-riviera h2{font-size:clamp(38px,10vw,52px);color:var(--co)}
+.t-riviera h2 em{font-style:italic;color:var(--ink)}
+.t-riviera .sub{color:var(--soft);margin-top:10px}
+
+/* tile pattern, reused as background */
+.t-riviera .tiles{background-color:var(--co);background-image:var(--tile);background-size:84px 84px}
+
+/* hero */
+.t-riviera .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:40px 16px 90px}
+.t-riviera .arch{position:relative;z-index:2;width:min(88vw,400px);aspect-ratio:3/4.4;background:var(--w);border-radius:999px 999px 18px 18px;padding:12px;box-shadow:0 0 0 6px var(--w),0 0 0 9px var(--le),0 30px 60px -20px #0009}
+.t-riviera .win{position:relative;height:100%;border-radius:999px 999px 10px 10px;overflow:hidden}
+.t-riviera .win svg{position:absolute;inset:0;width:100%;height:100%}
+.t-riviera .names{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 18px 22%;z-index:2}
+.t-riviera .names small{font:600 13px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.t-riviera .names h1{font-size:clamp(54px,16vw,76px);color:var(--ink);margin-top:8px}
+.t-riviera .names h1 i{display:block;font-size:.55em;color:var(--co);margin:2px 0}
+.t-riviera .names p{margin-top:10px;font-size:17px;color:var(--ink)}
+.t-riviera .branch{position:absolute;z-index:3;width:min(46vw,230px);pointer-events:none;transform-origin:var(--o);animation:riviera-sway 6s ease-in-out infinite alternate}
+.t-riviera .branch.a{top:-10px;left:-14px;--o:0 0}
+.t-riviera .branch.b{bottom:30px;right:-18px;--o:100% 100%;animation-delay:-3s}
+@keyframes riviera-sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.t-riviera .scroll{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);color:var(--w);font-size:14px;display:grid;justify-items:center;gap:6px}
+.t-riviera .scroll b{width:26px;height:40px;border:2px solid var(--w);border-radius:20px;position:relative}
+.t-riviera .scroll b::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--le);animation:riviera-wheel 1.6s infinite}
+@keyframes riviera-wheel{to{transform:translateY(14px);opacity:0}}
+.t-riviera .mbtn{position:fixed;z-index:20;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--le);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0003}
+.t-riviera .mbtn i,.t-riviera .mbtn i::before,.t-riviera .mbtn i::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;position:relative}
+.t-riviera .mbtn i::before,.t-riviera .mbtn i::after{content:"";position:absolute;left:0}
+.t-riviera .mbtn i::before{top:-6px}.t-riviera .mbtn i::after{top:6px}
+.t-riviera .mbtn[aria-expanded=true] i{background:transparent}
+.t-riviera .mbtn[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.t-riviera .mbtn[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+.t-riviera .menu{position:fixed;inset:0;z-index:19;display:grid;place-content:center;text-align:center;gap:4px;clip-path:circle(0 at calc(100% - 38px) 38px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.t-riviera .menu.on{clip-path:circle(150% at calc(100% - 38px) 38px);visibility:visible}
+.t-riviera .menu a{font:400 clamp(30px,8vw,40px)/1.3 "DM Serif Display",serif;color:var(--w);text-decoration:none;opacity:0;transform:translateY(16px);transition:.5s}
+.t-riviera .menu.on a{opacity:1;transform:none}
+.t-riviera .menu a:hover,.t-riviera .menu a:focus-visible{color:var(--le)}
+.t-riviera .mbtn:focus-visible,.t-riviera .menu a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* date tiles */
+.t-riviera .dtiles{display:flex;justify-content:center;gap:10px;margin:26px 0 8px}
+.t-riviera .tile{width:clamp(78px,24vw,104px);aspect-ratio:1;background:var(--co);color:var(--w);border-radius:10px;display:grid;place-content:center;text-align:center;position:relative;box-shadow:inset 0 0 0 4px var(--co),inset 0 0 0 6px #ffffff55}
+.t-riviera .tile b{font:400 clamp(34px,10vw,44px)/1 "DM Serif Display",serif}
+.t-riviera .tile span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.t-riviera .tile.wide{width:clamp(110px,32vw,140px)}
+.t-riviera .place{margin-top:22px}
+.t-riviera .place b{display:block;font:400 30px "DM Serif Display",serif;color:var(--co)}
+
+/* story polaroids */
+.t-riviera .pols{display:grid;gap:22px;margin-top:34px}
+.t-riviera .pol{background:var(--w);padding:12px 12px 16px;box-shadow:0 10px 30px -12px #0f1c4d55,0 0 0 1px #0f1c4d14;text-align:left;max-width:340px}
+.t-riviera .pol:nth-child(odd){justify-self:start;--r:-3deg}
+.t-riviera .pol:nth-child(even){justify-self:end;--r:2.5deg}
+.t-riviera .pol .pic{aspect-ratio:4/3;border-radius:2px;position:relative;overflow:hidden}
+.t-riviera .pol .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.t-riviera .pol b{display:block;font:400 26px "DM Serif Display",serif;color:var(--co);margin-top:10px}
+.t-riviera .pol p{color:var(--soft);font-size:15px}
+
+/* countdown */
+.t-riviera .cdband{color:var(--w);position:relative}
+.t-riviera .cdcard{background:var(--w);color:var(--ink);border-radius:24px;padding:30px 18px;text-align:center;box-shadow:0 20px 40px -18px #000a}
+.t-riviera .cdcard .lab{font:600 13px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.t-riviera .cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.t-riviera .cd div{background:var(--sky);border-radius:14px;padding:14px 4px;perspective:400px}
+.t-riviera .cd b{display:block;font:400 clamp(36px,11vw,52px)/1 "DM Serif Display",serif;color:var(--co);font-variant-numeric:tabular-nums}
+.t-riviera .cd b.flip{animation:riviera-flip .6s ease}
+@keyframes riviera-flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.t-riviera .cd span{font-size:14px;color:var(--soft)}
+
+/* rsvp postcard */
+.t-riviera .card{position:relative;background:var(--w);border-radius:6px;padding:28px 22px 24px;box-shadow:0 14px 36px -16px #0f1c4d66,0 0 0 1px #0f1c4d1a;margin-top:30px;text-align:left}
+.t-riviera .card::before{content:"";position:absolute;inset:8px;border:2px dashed #1c3fc433;border-radius:4px;pointer-events:none}
+.t-riviera .stamp{position:absolute;top:-18px;right:16px;width:74px;height:88px;background:var(--le);padding:6px;transform:rotate(6deg);box-shadow:0 6px 14px -6px #0006;border-radius:3px;outline:3px dotted #fff;outline-offset:-3px}
+.t-riviera .stamp svg{width:100%;height:100%;display:block}
+.t-riviera .card h3{font-size:28px;color:var(--co);padding-right:76px}
+.t-riviera .card .when{color:var(--soft);margin:6px 0 18px}
+.t-riviera .fld{display:block;margin-bottom:12px}
+.t-riviera .fld span{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.t-riviera .inp{width:100%;font:16px Outfit,sans-serif;padding:12px 14px;border:0;border-bottom:2px solid #1c3fc455;background:var(--sky);border-radius:8px 8px 0 0;color:var(--ink)}
+.t-riviera .inp:focus{outline:none;border-bottom-color:var(--co)}
+.t-riviera .choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 14px}
+.t-riviera .choice label{position:relative;cursor:pointer}
+.t-riviera .choice input{position:absolute;opacity:0}
+.t-riviera .choice span{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px 10px;border:2px solid var(--co);border-radius:12px;font-weight:500;color:var(--co);transition:.25s;line-height:1.25}
+.t-riviera .choice input:checked+span{background:var(--co);color:var(--w)}
+.t-riviera .choice input:focus-visible+span,.t-riviera .send:focus-visible,.t-riviera .inp:focus-visible{outline:2px solid var(--le);outline-offset:2px}
+.t-riviera .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.t-riviera textarea.inp{resize:vertical;min-height:76px}
+.t-riviera .send{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--le);color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s}
+.t-riviera .send:active{transform:scale(.97)}
+.t-riviera .send svg{width:20px;height:20px;transition:transform .5s}
+.t-riviera .send.fly svg{transform:translate(220px,-120px) rotate(-20deg)}
+.t-riviera .msg{min-height:22px;font-size:14px;margin-top:8px;color:#b3261e}
+.t-riviera .thanks{display:none;text-align:center;padding:10px 0}
+.t-riviera .thanks.on{display:block;animation:riviera-pop .6s cubic-bezier(.2,.8,.2,1)}
+.t-riviera .thanks h3{padding:0}
+@keyframes riviera-pop{from{opacity:0;transform:scale(.9)}}
+
+/* schedule as coastal route */
+.t-riviera .route{position:relative;margin-top:36px}
+.t-riviera .route svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t-riviera .stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:130px;align-items:center}
+.t-riviera .stop .bub{background:var(--w);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 12px 28px -14px #000c;position:relative;z-index:1}
+.t-riviera .stop .bub b{display:block;font:400 30px/1 "DM Serif Display",serif;color:var(--co)}
+.t-riviera .stop .bub span{display:block;margin-top:4px;font-weight:500;line-height:1.3}
+.t-riviera .stop.l .bub{grid-column:1;margin-right:16px}
+.t-riviera .stop.r .bub{grid-column:2;margin-left:16px}
+.t-riviera .stop .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--co);border:4px solid var(--w);z-index:2;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .4s}
+.t-riviera .stop.on .pin{background:var(--le);transform:scale(1.25)}
+.t-riviera .note{color:#ffffffd9;text-align:center;margin-top:10px}
+
+/* info cards */
+.t-riviera .cards{display:grid;gap:14px;margin-top:28px}
+.t-riviera .ic{background:var(--sky);border-radius:20px;padding:20px 20px 20px 74px;position:relative;text-align:left}
+.t-riviera .ic .ico{position:absolute;left:18px;top:20px;width:40px;height:40px;border-radius:10px;background:var(--co);display:grid;place-items:center}
+.t-riviera .ic .ico svg{width:24px;height:24px}
+.t-riviera .ic h3{font-size:24px;color:var(--co)}
+.t-riviera .ic .k{font-weight:600;margin-top:2px}
+.t-riviera .ic p{color:var(--soft);font-size:15px}
+.t-riviera .bluebg .ic{background:#ffffff14;border:1px solid #ffffff30}
+.t-riviera .bluebg .ic h3{color:var(--le)}
+.t-riviera .bluebg .ic p,.t-riviera .bluebg .ic .k{color:var(--w)}
+.t-riviera .bluebg .ic .ico{background:var(--le)}
+.t-riviera .bluebg{background:var(--co);color:var(--w)}
+.t-riviera .bluebg h2{color:var(--w)}
+.t-riviera .bluebg h2 em{color:var(--le)}
+.t-riviera .bluebg .sub{color:#ffffffcc}
+
+/* dress swatches */
+.t-riviera .sw{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.t-riviera .sw i{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px var(--w),0 0 0 4px #0f1c4d22}
+
+/* gallery arches */
+.t-riviera .gal{display:grid;grid-auto-flow:column;grid-auto-columns:64%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -22px 0;padding:10px 22px 14px;scrollbar-width:none}
+.t-riviera .gal::-webkit-scrollbar{display:none}
+.t-riviera .ga{scroll-snap-align:center;aspect-ratio:3/4.2;border-radius:999px 999px 14px 14px;overflow:hidden;position:relative;border:6px solid var(--w);box-shadow:0 0 0 2px var(--co)}
+.t-riviera .ga svg{position:absolute;inset:0;width:100%;height:100%}
+.t-riviera .ga span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 20px "DM Serif Display",serif;color:var(--w);text-shadow:0 1px 8px #0007}
+.t-riviera .gnav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.t-riviera .gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--co);background:var(--w);color:var(--co);font-size:18px;cursor:pointer}
+.t-riviera .gnav button:focus-visible{outline:2px solid var(--le);outline-offset:2px}
+
+/* footer */
+.t-riviera .foot{padding:70px 0 60px;color:var(--w);text-align:center}
+.t-riviera .foot .box{background:var(--w);color:var(--ink);border-radius:999px 999px 20px 20px;padding:70px 24px 34px;max-width:420px;margin:0 auto}
+.t-riviera .foot h2{font-size:42px}
+.t-riviera .foot p{margin-top:14px;color:var(--soft)}
+.t-riviera .foot a{color:var(--co)}
+.t-riviera .foot small{display:block;margin-top:24px;font-size:13px;color:var(--soft)}
+
+/* reveal */
+.t-riviera.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.t-riviera.js .rv.in{opacity:1;transform:none}
+.t-riviera.js .d1{transition-delay:.12s}.t-riviera.js .d2{transition-delay:.24s}
+.t-riviera.js .tile.rv{transform:rotateY(90deg)}.t-riviera.js .tile.rv.in{transform:none}
+.t-riviera.js .tile.rv:nth-child(2){transition-delay:.15s}.t-riviera.js .tile.rv:nth-child(3){transition-delay:.3s}
+.t-riviera.js .pol.rv{transform:translateY(60px) rotate(calc(var(--r) * -3))}
+.t-riviera.js .pol.rv.in{transform:rotate(var(--r))}
+.t-riviera .pol{transform:rotate(var(--r))}
+.t-riviera.js .stop .bub{opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.t-riviera.js .stop.l .bub{transform:translateX(-90px) rotate(-6deg)}
+.t-riviera.js .stop.r .bub{transform:translateX(90px) rotate(6deg)}
+.t-riviera.js .stop.on .bub{opacity:1;transform:none}
+.t-riviera.js .ic.rv{transform:translateY(30px) scale(.96)}.t-riviera.js .ic.rv.in{transform:none}
+.t-riviera.js .card.rv{transform:translateY(60px) rotate(-4deg)}.t-riviera.js .card.rv.in{transform:none}
+@media(prefers-reduced-motion:reduce){.t-riviera.js .rv,.t-riviera.js .stop .bub{opacity:1!important;transform:none!important;transition:none!important}.t-riviera .pol{transform:none}.t-riviera .branch,.t-riviera .scroll b::after{animation:none}}
+@media(min-width:900px){.t-riviera .hero{padding:60px 16px 100px}.t-riviera .gal{grid-auto-columns:46%}}

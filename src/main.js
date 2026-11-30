@@ -4,6 +4,11 @@ import './styles/admin.css';
 import './styles/themes.css';
 import './styles/noir.css';
 import './styles/terakota.css';
+import './styles/riviera.css';
+import './styles/boho.css';
+import './styles/smaragd.css';
+import './styles/artdeco.css';
+import './styles/obalka.css';
 import './styles/editor.css';
 
 import { defineRoutes, startRouter } from './router.js';

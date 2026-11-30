@@ -1,0 +1,160 @@
+
+/* VOICE occasion, tender and soft: powder pastels, fine detail, air
+   IDEA a real paper invitation: a sealed envelope that opens as you scroll, then folded sheets that unfold one by one
+   PICTURE a dusty blue fold-out envelope; its four flaps open one by one and the invitation inside grows to fill the screen
+   COLOUR pale blue-grey ground, dusty blue envelope with navy floral liner, silver-white seal, navy ink
+   TYPE Allura script for names + Cormorant Garamond + Jost light
+   LAYOUT a sticky scene for the envelope, then one centred column of paper sheets */
+.t-obalka{color-scheme:light;--bg:#edf1f5;--paper:#ffffff;--env:#a9bdd1;--env2:#93aac2;--env3:#7f97b1;--rose:#5f7b99;--rose2:#3f5a79;--sage:#a7b6b0;--sage2:#c9d6e3;--ink:#26354d;--soft:#66778c;--navy:#25344f}
+.t-obalka *{box-sizing:border-box;min-width:0}
+.t-obalka{scroll-behavior:smooth}
+.t-obalka{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;overflow-x:clip}
+.t-obalka h1,.t-obalka h2,.t-obalka h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+.t-obalka .scr{font-family:Allura,cursive;font-weight:400}
+.t-obalka p{margin:0}
+.t-obalka .col{max-width:520px;margin:0 auto;padding:0 20px}
+.t-obalka .c{text-align:center}
+.t-obalka .lab{font:400 12px/1.8 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.t-obalka h2{font-size:clamp(34px,9vw,44px);font-style:italic}
+.t-obalka h2 .scr{display:block;font-style:normal;font-size:1.25em;color:var(--rose);line-height:.9;margin-bottom:2px}
+.t-obalka .lead{margin-top:14px;color:var(--soft)}
+
+/* ---------- fold-out envelope ---------- */
+.t-obalka .intro{position:relative;height:360svh}
+.t-obalka .scene{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.t-obalka .glow{position:absolute;inset:0;background:radial-gradient(55% 40% at 50% 52%,#ffffff 0%,transparent 70%)}
+.t-obalka .env{position:relative;width:min(70vw,330px);aspect-ratio:3/4.1;perspective:1100px;will-change:transform}
+.t-obalka .card0{position:absolute;inset:0;background:var(--paper);border-radius:4px;box-shadow:0 20px 50px -24px #26354d66;display:grid;place-content:center;text-align:center;padding:18px;overflow:hidden}
+.t-obalka .card0 .lab{font-size:10px;letter-spacing:.32em}
+.t-obalka .card0 .nm{font:400 clamp(40px,12vw,58px)/1 Allura,cursive;color:var(--rose2);margin:8px 0}
+.t-obalka .card0 .nm i{display:block;font:italic 400 .42em "Cormorant Garamond",serif;color:var(--soft);margin:2px 0}
+.t-obalka .card0 .dt{font:500 17px "Cormorant Garamond",serif;letter-spacing:.24em}
+.t-obalka .card0 .pl{font-size:13px;color:var(--soft);margin-top:6px}
+.t-obalka .card0 .fr{position:absolute;inset:10px;border:1px solid #c3d1df;pointer-events:none}
+.t-obalka .card0 svg.cs{position:absolute;width:110px;height:54px;pointer-events:none}
+.t-obalka .card0 svg.cs.a{top:6px;left:50%;margin-left:-55px}
+.t-obalka .card0 svg.cs.b{bottom:6px;left:50%;margin-left:-55px;transform:rotate(180deg)}
+.t-obalka .fl{position:absolute;inset:-1px;will-change:transform;background:var(--fc);background-size:cover}
+.t-obalka .fl.in{background:var(--navy) var(--liner) center/120px 120px}
+.t-obalka .fl.t{--fc:linear-gradient(180deg,#b9cbdd,#9fb5cb);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;z-index:4}
+.t-obalka .fl.b{--fc:linear-gradient(0deg,#93aac2,#a9bdd1);clip-path:polygon(0 100%,100% 100%,50% 40%);transform-origin:50% 100%;z-index:3}
+.t-obalka .fl.l{--fc:linear-gradient(90deg,#8aa2bb,#a2b7cc);clip-path:polygon(0 0,62% 50%,0 100%);transform-origin:0 50%;z-index:2}
+.t-obalka .fl.r{--fc:linear-gradient(270deg,#8aa2bb,#a2b7cc);clip-path:polygon(100% 0,38% 50%,100% 100%);transform-origin:100% 50%;z-index:2}
+.t-obalka .seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffffff,#dfe7ef 45%,#b9c7d6);box-shadow:0 4px 12px #26354d55,inset 0 0 0 5px #ffffff55;display:grid;place-items:center;color:var(--rose2);font:400 26px/1 Allura,cursive;z-index:6;will-change:transform,opacity}
+.t-obalka .seal::before{content:"";position:absolute;inset:-5px;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:inherit;z-index:-1;filter:brightness(.96)}
+.t-obalka .seal:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.t-obalka .cue{position:absolute;bottom:26px;left:0;right:0;width:100%;justify-self:stretch;text-align:center;display:grid;justify-items:center;gap:8px;transition:opacity .4s}
+.t-obalka .cue i{width:1px;height:36px;background:var(--rose);transform-origin:top;animation:obalka-cue 2s infinite}
+@keyframes obalka-cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+.t-obalka .petal{position:absolute;width:10px;height:14px;border-radius:60% 40% 60% 40%;background:#ffffff;box-shadow:0 0 0 1px #c3d1df;opacity:0;will-change:transform,opacity}
+
+/* menu */
+.t-obalka .mbtn{position:fixed;z-index:20;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--env3);background:var(--paper);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.t-obalka .mbtn.show{opacity:1;pointer-events:auto}
+.t-obalka .mbtn i,.t-obalka .mbtn i::before,.t-obalka .mbtn i::after{display:block;width:18px;height:1px;background:var(--rose2);position:relative;transition:.3s}
+.t-obalka .mbtn i::before,.t-obalka .mbtn i::after{content:"";position:absolute;left:0}
+.t-obalka .mbtn i::before{top:-6px}.t-obalka .mbtn i::after{top:6px}
+.t-obalka .mbtn[aria-expanded=true] i{background:transparent}
+.t-obalka .mbtn[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.t-obalka .mbtn[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+.t-obalka .mbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.t-obalka .menu{position:fixed;inset:0;z-index:19;background:var(--paper);display:grid;place-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.t-obalka .menu.on{opacity:1;visibility:visible}
+.t-obalka .menu a{font:italic 400 clamp(26px,7vw,34px)/1.5 "Cormorant Garamond",serif;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(10px);transition:.5s}
+.t-obalka .menu.on a{opacity:1;transform:none}
+.t-obalka .menu a:hover,.t-obalka .menu a:focus-visible{color:var(--rose)}
+
+/* ---------- unfolding sheets ---------- */
+.t-obalka .sec{padding:34px 0}
+.t-obalka .fold{perspective:1300px}
+.t-obalka .sheet{background:var(--paper);padding:46px 26px 40px;border-radius:3px;box-shadow:0 18px 40px -26px #26354d55;position:relative;transform-origin:50% 0;text-align:center}
+.t-obalka .sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#26354d00,#26354d1a);opacity:0;pointer-events:none;transition:opacity 1.2s}
+.t-obalka.js .fold .sheet{transform:rotateX(-88deg);opacity:0;transition:transform 1.4s cubic-bezier(.2,.75,.25,1),opacity .6s}
+.t-obalka.js .fold .sheet::after{opacity:1}
+.t-obalka.js .fold.in .sheet{transform:none;opacity:1}
+.t-obalka.js .fold.in .sheet::after{opacity:0}
+.t-obalka.js .fold .sheet>*{opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;transition-delay:calc(.7s + var(--k,0) * .1s)}
+.t-obalka.js .fold.in .sheet>*{opacity:1;transform:none}
+.t-obalka .sheet .crease{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#26354d14 20%,#26354d14 80%,transparent);opacity:1!important;transform:none!important}
+.t-obalka .sheet .sp{display:block;margin:0 auto 10px;width:90px;height:44px}
+.t-obalka .orn{width:120px;height:22px;display:block;margin:20px auto}
+
+/* invitation */
+.t-obalka .date3{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0 6px}
+.t-obalka .date3 span{font:400 13px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);min-width:5.4em}
+.t-obalka .date3 b{font:400 64px/1 "Cormorant Garamond",serif;color:var(--rose)}
+
+/* story */
+.t-obalka .mom{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:22px;text-align:left}
+.t-obalka .mom li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:start}
+.t-obalka .mom b{font:italic 400 24px/1.2 "Cormorant Garamond",serif;color:var(--rose);border-right:1px solid var(--env3);padding-right:10px}
+.t-obalka .mom p{color:var(--soft)}
+
+/* countdown */
+.t-obalka .cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.t-obalka .cd div{background:var(--bg);border-radius:999px 999px 10px 10px;padding:22px 4px 14px}
+.t-obalka .cd b{display:block;font:400 clamp(40px,12vw,56px)/1 "Cormorant Garamond",serif;color:var(--rose2);font-variant-numeric:lining-nums tabular-nums}
+.t-obalka .cd span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+
+/* rsvp */
+.t-obalka .rs{text-align:left}
+.t-obalka .rs h2,.t-obalka .rs .lead{text-align:center}
+.t-obalka .fld{display:block;margin-bottom:16px}
+.t-obalka .fld span{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.t-obalka .inp{width:100%;font:300 17px Jost,sans-serif;padding:10px 12px;border:1px solid var(--env2);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+.t-obalka .inp:focus{outline:none;border-color:var(--rose)}
+.t-obalka textarea.inp{resize:vertical;min-height:72px}
+.t-obalka .choice{display:grid;gap:10px;margin:8px 0 18px}
+.t-obalka .choice label{position:relative;cursor:pointer}
+.t-obalka .choice input{position:absolute;opacity:0}
+.t-obalka .choice span{display:block;text-align:center;padding:13px;border:1px solid var(--rose);border-radius:999px;color:var(--rose2);font:italic 400 19px "Cormorant Garamond",serif;transition:.35s}
+.t-obalka .choice input:checked+span{background:var(--rose);color:#fff}
+.t-obalka .choice input:focus-visible+span,.t-obalka .send:focus-visible,.t-obalka .inp:focus-visible,.t-obalka .gnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.t-obalka .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.t-obalka .send{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:400 14px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:background .3s}
+.t-obalka .send:hover{background:var(--rose2)}
+.t-obalka .msg{min-height:22px;font-size:15px;margin-top:8px;color:#9b2c1f;text-align:center}
+.t-obalka .thanks{display:none;text-align:center}
+.t-obalka .thanks.on{display:block;animation:obalka-fade .9s ease}
+.t-obalka .thanks .scr{font-size:54px;color:var(--rose);line-height:1}
+@keyframes obalka-fade{from{opacity:0;transform:translateY(12px)}}
+
+/* schedule */
+.t-obalka .tl{position:relative;margin-top:30px}
+.t-obalka .tl .line{position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:var(--env2)}
+.t-obalka .tl .fill{position:absolute;inset:0 0 auto;height:0;background:var(--rose)}
+.t-obalka .ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;min-height:104px}
+.t-obalka .ev .t b{display:block;font:400 30px/1 "Cormorant Garamond",serif;color:var(--rose2)}
+.t-obalka .ev .t span{display:block;font-size:15px;line-height:1.4;margin-top:4px}
+.t-obalka .ev.l .t{grid-column:1;text-align:right}
+.t-obalka .ev.r .t{grid-column:3;text-align:left}
+.t-obalka .ev svg.fl{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;transform:scale(.4) rotate(-40deg);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.t-obalka .ev.on svg.fl{transform:none}
+.t-obalka.js .ev .t{opacity:0;transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.t-obalka.js .ev.l .t{transform:translateX(-50px)}
+.t-obalka.js .ev.r .t{transform:translateX(50px)}
+.t-obalka.js .ev.on .t{opacity:1;transform:none}
+
+/* cards inside sheets */
+.t-obalka .cards{display:grid;gap:12px;margin-top:22px;text-align:left}
+.t-obalka .card{background:var(--bg);border-radius:14px;padding:18px 20px}
+.t-obalka .card h3{font:italic 400 24px "Cormorant Garamond",serif;color:var(--rose2)}
+.t-obalka .card .k{font-size:15px;font-weight:400;margin-top:2px}
+.t-obalka .card p{color:var(--soft);font-size:16px}
+.t-obalka .sw{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.t-obalka .sw i{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--env3)}
+
+/* gallery */
+.t-obalka .gal{display:grid;grid-auto-flow:column;grid-auto-columns:70%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -26px 0;padding:4px 26px 10px;scrollbar-width:none}
+.t-obalka .gal::-webkit-scrollbar{display:none}
+.t-obalka .ga{scroll-snap-align:center;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden;position:relative}
+.t-obalka .ga svg{position:absolute;inset:0;width:100%;height:100%}
+.t-obalka .ga span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:italic 400 20px "Cormorant Garamond",serif;color:#fff;text-shadow:0 1px 6px #26354d88}
+.t-obalka .gnav{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.t-obalka .gnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);background:transparent;color:var(--rose2);font-size:16px;cursor:pointer}
+
+.t-obalka .end{padding:40px 0 70px}
+.t-obalka .end .scr{font-size:clamp(48px,14vw,64px);color:var(--rose);line-height:1}
+.t-obalka .end small{display:block;margin-top:20px;font-size:13px;color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){.t-obalka .intro{height:auto}.t-obalka .scene{position:relative;height:100svh}.t-obalka.js .fold .sheet,.t-obalka.js .fold .sheet>*,.t-obalka.js .ev .t{transform:none!important;opacity:1!important;transition:none!important}.t-obalka.js .fold .sheet::after{opacity:0}.t-obalka .cue i{animation:none}}

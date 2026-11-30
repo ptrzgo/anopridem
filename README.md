@@ -9,9 +9,9 @@ Digitálne svadobné pozvánky: ponuková stránka, svadobné stránky s témami
 | Adresa | Čo zobrazí |
 |---|---|
 | `/` | ponuková stránka ÁNO, prídem + formulár na dopyt |
-| `/demo/noir`, `/demo/vanok`, `/demo/sfera`, `/demo/terakota` | ukážky motívov so vzorovým obsahom (bez databázy) |
+| `/demo/:motiv` | ukážky motívov so vzorovým obsahom (noir, terakota, riviera, boho, smaragd, artdeco, obalka) |
 | `/nahlad` | živý náhľad pre editor (dáta cez postMessage) |
-| `/sablony/` | statické ukážky ďalších motívov (Riviéra, Boho, Smaragd, Art deco, Obálka) |
+| `/sablony/` | pôvodné statické návrhy motívov (iba na porovnanie) |
 | `/prihlasenie` | prihlásenie páru cez e-mailový odkaz (bez hesla) |
 | `/admin` | zoznam pozvánok, vytvorenie novej |
 | `/admin/:id` | editor so živým náhľadom v mobile: obsah, hostia (súčty, menu, CSV, ručné pridanie), zdieľanie (odkaz, WhatsApp, e-mail, QR kód, zverejnenie) |
@@ -41,7 +41,7 @@ Všetky motívy čítajú rovnaký formát, preto sa motív dá prepnúť bez st
 
 | Tabuľka | Účel |
 |---|---|
-| `weddings` | slug, motív (noir, vanok, sfera, terakota), `data` (JSON), `is_published`, `rsvp_deadline` |
+| `weddings` | slug, motív (noir, terakota, riviera, boho, smaragd, artdeco, obalka), `data` (JSON), `is_published`, `rsvp_deadline` |
 | `rsvps` | odpovede hostí: meno, účasť, počet osôb, menu, poznámka |
 | `inquiries` | dopyty z ponukovej stránky |
 
@@ -49,6 +49,6 @@ Fotky sa pred nahraním zmenšia v prehliadači a ukladajú sa do bucketu `weddi
 
 ## Nový motív
 
-1. Vykresľovač v `src/themes/` (vzor: `soft.js` alebo `noir.js`), napojiť v `src/render.js` a pridať do `THEMES`.
+1. Vykresľovač v `src/themes/` (vzor: `riviera.js` + spoločné pomôcky v `common.js`), napojiť v `src/render.js` a pridať do `THEMES`.
 2. Štýly do `src/styles/` (scoped pod triedou motívu).
 3. Pridať hodnotu do check constraintu `weddings.theme` v databáze.

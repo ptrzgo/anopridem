@@ -1,0 +1,190 @@
+
+/* VOICE occasion, glamorous but soft: blush paper, rose-gold foil, fine deco linework
+   IDEA a 1920s art deco invitation suite printed with rose-gold foil on blush card
+   PICTURE blush card with a rising wall of feathered deco arches, fans in the corners, the couple's photo in a circle
+   COLOUR blush paper #f5e9e6, rose-gold foil gradient, taupe line #8f7a76, deep plum-brown ink
+   TYPE Abril Fatface for names and headings in foil + Josefin Sans spaced caps
+   LAYOUT one centred column of cards on a rose ground; patterned bands full width */
+.t-artdeco{color-scheme:light;--paper:#f6ebe8;--rose:#e8b9b3;--line:#a08681;--ink:#4b2f33;--soft:#7a6164;--rg1:#b8655c;--rg2:#f2b8a8;--rg3:#c97a6f;
+--foil:linear-gradient(100deg,#b8655c 0%,#e9a394 22%,#f6c9bb 34%,#c97a6f 52%,#e8a597 70%,#f6c9bb 82%,#b8655c 100%)}
+.t-artdeco *{box-sizing:border-box;min-width:0}
+.t-artdeco{scroll-behavior:smooth}
+.t-artdeco{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.7 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+.t-artdeco h1,.t-artdeco h2,.t-artdeco h3,.t-artdeco .ab{font-family:"Abril Fatface",Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.t-artdeco p{margin:0}
+.t-artdeco .col{max-width:540px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.t-artdeco .c{text-align:center}
+.t-artdeco .caps{font:400 13px/1.8 "Josefin Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.t-artdeco .foil{background:var(--foil);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:artdeco-shine 6s linear infinite}
+@keyframes artdeco-shine{to{background-position:-250% 0}}
+.t-artdeco .foilbg{background:var(--foil);background-size:250% 100%;animation:artdeco-shine 8s linear infinite}
+.t-artdeco h2{font-size:clamp(38px,10vw,52px)}
+.t-artdeco h2 small{display:block;font:400 13px "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;-webkit-text-fill-color:var(--soft)}
+.t-artdeco .lead{margin-top:14px;color:var(--soft)}
+.t-artdeco .band{padding:80px 0;position:relative;overflow:hidden}
+.t-artdeco .diam{display:flex;justify-content:center;margin:18px 0}
+.t-artdeco .diam svg{width:56px;height:14px}
+
+/* deco pattern of feathered arches */
+.t-artdeco .pat{background-image:var(--pat);background-size:70px 110px;background-position:center bottom}
+.t-artdeco .fan{position:absolute;width:110px;height:110px;pointer-events:none;z-index:0}
+.t-artdeco .fan svg{width:100%;height:100%;display:block}
+.t-artdeco .fan line,.t-artdeco .fan path{stroke:var(--line);stroke-width:1;fill:none}
+.t-artdeco .fan.tl{top:0;left:0}.t-artdeco .fan.tr{top:0;right:0;transform:scaleX(-1)}
+.t-artdeco .fan.bl{bottom:0;left:0;transform:scaleY(-1)}.t-artdeco .fan.br{bottom:0;right:0;transform:scale(-1)}
+.t-artdeco.js .fan svg{transform:scale(0);transform-origin:0 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.t-artdeco.js .fan.in svg{transform:none}
+
+/* hero */
+.t-artdeco .hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:0}
+.t-artdeco .htop{display:grid;place-content:center;text-align:center;padding:80px 22px 96px;position:relative;z-index:2}
+.t-artdeco .htop .caps{color:var(--soft)}
+.t-artdeco .hero h1{font-size:clamp(52px,15vw,86px);margin:14px 0 4px}
+.t-artdeco .hero h1 span{display:block;font:400 .38em "Abril Fatface",serif;margin:2px 0}
+.t-artdeco .hero .meta{margin-top:16px;color:var(--soft)}
+.t-artdeco .wall{position:relative;height:clamp(240px,40svh,360px);background-color:var(--paper)}
+.t-artdeco .wall .pat{position:absolute;inset:0;border-top:2px solid var(--rg3)}
+.t-artdeco.js .wall .pat{clip-path:inset(100% 0 0 0);transition:clip-path 1.8s .3s cubic-bezier(.6,0,.2,1)}
+.t-artdeco.js .wall.in .pat{clip-path:inset(0 0 0 0)}
+.t-artdeco .ring{position:absolute;left:50%;top:-70px;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);padding:6px;background:var(--foil);background-size:250% 100%;animation:artdeco-shine 8s linear infinite;box-shadow:0 20px 40px -20px #4b2f3388;z-index:2}
+.t-artdeco .ring svg{width:100%;height:100%;border-radius:50%;display:block}
+.t-artdeco.js .ring{opacity:0;transform:translateX(-50%) scale(.6);transition:opacity 1s 1s,transform 1.2s 1s cubic-bezier(.2,1.2,.3,1)}
+.t-artdeco.js .wall.in .ring{opacity:1;transform:translateX(-50%) scale(1)}
+.t-artdeco .wall .date{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:2}
+.t-artdeco .wall .date span{background:var(--paper);padding:6px 14px}
+
+/* menu */
+.t-artdeco .mbtn{position:fixed;z-index:20;top:14px;right:14px;width:48px;height:48px;border:1px solid var(--rg3);background:var(--paper);cursor:pointer;display:grid;place-items:center;transform:rotate(45deg)}
+.t-artdeco .mbtn i,.t-artdeco .mbtn i::before,.t-artdeco .mbtn i::after{display:block;width:16px;height:1.5px;background:var(--rg1);position:relative;transition:.3s}
+.t-artdeco .mbtn i{transform:rotate(-45deg)}
+.t-artdeco .mbtn i::before,.t-artdeco .mbtn i::after{content:"";position:absolute;left:0}
+.t-artdeco .mbtn i::before{top:-5px}.t-artdeco .mbtn i::after{top:5px}
+.t-artdeco .mbtn[aria-expanded=true] i{background:transparent}
+.t-artdeco .mbtn[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.t-artdeco .mbtn[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+.t-artdeco .mbtn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.t-artdeco .menu{position:fixed;inset:0;z-index:19;background:var(--paper);display:grid;place-content:center;text-align:center;gap:2px;clip-path:circle(0 at 50% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.t-artdeco .menu.on{clip-path:circle(150% at 50% 0);visibility:visible}
+.t-artdeco .menu a{font:400 clamp(26px,7vw,34px)/1.45 "Abril Fatface",serif;color:var(--rg1);text-decoration:none;opacity:0;transform:translateY(12px);transition:.5s}
+.t-artdeco .menu.on a{opacity:1;transform:none}
+.t-artdeco .menu a:hover,.t-artdeco .menu a:focus-visible{color:var(--ink)}
+
+/* invitation card */
+.t-artdeco .card{position:relative;background:var(--paper);border:1px solid var(--rg3);padding:56px 24px 40px;text-align:center;overflow:hidden}
+.t-artdeco .card::before{content:"";position:absolute;inset:8px;border:1px solid #c97a6f55;pointer-events:none}
+.t-artdeco .card .fan{width:80px;height:80px}
+.t-artdeco .dt{display:flex;justify-content:center;align-items:center;gap:0;margin:24px 0 6px}
+.t-artdeco .dt b{font:400 clamp(38px,11vw,54px)/1 "Abril Fatface",serif;padding:0 16px}
+.t-artdeco .dt b+b{border-left:2px solid var(--rg3)}
+.t-artdeco .dt b.mid{font:600 clamp(20px,6vw,28px) "Josefin Sans",sans-serif;letter-spacing:.2em;color:var(--ink)}
+.t-artdeco .info{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;margin-top:24px}
+.t-artdeco .info>div{padding:0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
+.t-artdeco .info>div+div{border-left:1px solid var(--line)}
+.t-artdeco .info b{display:block;font:600 20px "Josefin Sans",sans-serif;letter-spacing:.12em}
+
+/* ribbon */
+.t-artdeco .ribbon{padding:30px 20px;text-align:center;color:#fff}
+.t-artdeco .ribbon h2{color:var(--paper);font-size:clamp(34px,9vw,46px);text-shadow:0 1px 0 #b8655c66}
+.t-artdeco .ribbon .caps{color:#fff;opacity:.95}
+
+/* story */
+.t-artdeco .story{display:grid;gap:30px;margin-top:40px}
+.t-artdeco .mile{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}
+.t-artdeco .mile:nth-child(even){grid-template-columns:minmax(0,1fr) 110px;text-align:right}
+.t-artdeco .mile:nth-child(even) .arch{order:2}
+.t-artdeco .arch{aspect-ratio:3/4;border-radius:999px 999px 0 0;padding:4px;background:var(--foil);background-size:250% 100%;animation:artdeco-shine 8s linear infinite}
+.t-artdeco .arch div{height:100%;border-radius:999px 999px 0 0;background:var(--paper);display:grid;place-items:end center;padding-bottom:12px;position:relative;overflow:hidden}
+.t-artdeco .arch div::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:36px 56px;opacity:.55}
+.t-artdeco .arch b{position:relative;font:400 26px "Abril Fatface",serif;color:var(--rg1);background:var(--paper);padding:0 6px}
+.t-artdeco .mile p{color:var(--soft)}
+.t-artdeco.js .mile.rv:nth-child(odd){transform:translateX(-50px)}
+.t-artdeco.js .mile.rv:nth-child(even){transform:translateX(50px)}
+
+/* countdown */
+.t-artdeco .cd{display:flex;justify-content:center;margin-top:30px}
+.t-artdeco .cd div{padding:0 clamp(14px,5vw,28px);text-align:center}
+.t-artdeco .cd div+div{border-left:2px solid var(--rg3)}
+.t-artdeco .cd b{display:block;font:400 clamp(46px,13vw,66px)/1 "Abril Fatface",serif;font-variant-numeric:lining-nums tabular-nums}
+.t-artdeco .cd span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+
+/* rsvp */
+.t-artdeco .form{position:relative;background:var(--paper);border:1px solid var(--rg3);padding:44px 24px 30px;margin-top:30px}
+.t-artdeco .form::before{content:"";position:absolute;inset:8px;border:1px solid #c97a6f55;pointer-events:none}
+.t-artdeco .form h3{font-size:28px;text-align:center}
+.t-artdeco .form .lead{text-align:center;margin:6px 0 22px}
+.t-artdeco .fld{display:block;margin-bottom:16px;position:relative}
+.t-artdeco .fld span{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.t-artdeco .inp{width:100%;font:300 17px "Josefin Sans",sans-serif;padding:10px 2px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);border-radius:0}
+.t-artdeco .inp:focus{outline:none;border-bottom-color:var(--rg1)}
+.t-artdeco textarea.inp{resize:vertical;min-height:64px}
+.t-artdeco .choice{display:grid;gap:10px;margin:6px 0 18px}
+.t-artdeco .choice label{position:relative;cursor:pointer}
+.t-artdeco .choice input{position:absolute;opacity:0}
+.t-artdeco .choice span{display:block;text-align:center;padding:13px;border:1px solid var(--rg3);color:var(--rg1);font-size:14px;letter-spacing:.16em;text-transform:uppercase;transition:.3s;background:transparent}
+.t-artdeco .choice input:checked+span{background:var(--foil);background-size:250% 100%;color:#fff;border-color:transparent}
+.t-artdeco .choice input:focus-visible+span,.t-artdeco .send:focus-visible,.t-artdeco .inp:focus-visible,.t-artdeco .gnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.t-artdeco .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.t-artdeco .send{width:100%;min-height:54px;border:0;color:#fff;font:600 14px "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;margin-top:8px;background:var(--foil);background-size:250% 100%;animation:artdeco-shine 8s linear infinite;transition:transform .2s}
+.t-artdeco .send:active{transform:scale(.98)}
+.t-artdeco .msg{min-height:22px;font-size:15px;margin-top:8px;color:#9b2c1f;text-align:center}
+.t-artdeco .thanks{display:none;text-align:center}
+.t-artdeco .thanks.on{display:block;animation:artdeco-pop .7s cubic-bezier(.2,.8,.2,1)}
+.t-artdeco .thanks h3{font-size:40px;margin-bottom:8px}
+@keyframes artdeco-pop{from{opacity:0;transform:scale(.92)}}
+
+/* schedule */
+.t-artdeco .tline{position:relative;margin-top:40px}
+.t-artdeco .tline .line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#c97a6f33}
+.t-artdeco .tline .fill{position:absolute;inset:0 0 auto;height:0;background:var(--foil);background-size:100% 400%}
+.t-artdeco .ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;min-height:120px}
+.t-artdeco .ev .t b{display:block;font:400 34px/1 "Abril Fatface",serif}
+.t-artdeco .ev .t span{display:block;font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;line-height:1.5}
+.t-artdeco .ev.l .t{grid-column:1;text-align:right}
+.t-artdeco .ev.r .t{grid-column:3}
+.t-artdeco .ev .gem{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;transform:rotate(45deg) scale(.7);background:var(--paper);border:2px solid var(--rg3);transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .4s;z-index:1}
+.t-artdeco .ev.on .gem{transform:rotate(45deg) scale(1.1);background:var(--rg3)}
+.t-artdeco.js .ev .t{opacity:0;transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.t-artdeco.js .ev.l .t{transform:translateX(-60px)}
+.t-artdeco.js .ev.r .t{transform:translateX(60px)}
+.t-artdeco.js .ev.on .t{opacity:1;transform:none}
+.t-artdeco .note{text-align:center;color:var(--soft);margin-top:14px}
+
+/* info cards */
+.t-artdeco .cards{display:grid;gap:16px;margin-top:30px}
+.t-artdeco .ic{position:relative;border:1px solid var(--rg3);padding:30px 22px 24px;background:var(--paper);text-align:center}
+.t-artdeco .ic::after{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:var(--paper);border:1px solid var(--rg3)}
+.t-artdeco .ic h3{font-size:24px}
+.t-artdeco .ic .k{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--rg1);margin-top:6px}
+.t-artdeco .ic p{color:var(--soft);font-size:16px;margin-top:8px}
+.t-artdeco .sw{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.t-artdeco .sw i{width:38px;height:38px;transform:rotate(45deg);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--rg3)}
+
+/* gallery */
+.t-artdeco .gal{display:grid;grid-auto-flow:column;grid-auto-columns:64%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -24px 0;padding:8px 24px 14px;scrollbar-width:none}
+.t-artdeco .gal::-webkit-scrollbar{display:none}
+.t-artdeco .ga{scroll-snap-align:center;aspect-ratio:3/4.2;padding:5px;background:var(--foil);background-size:250% 100%;animation:artdeco-shine 8s linear infinite}
+.t-artdeco .ga,.t-artdeco .ga .in2{border-radius:999px 999px 0 0}
+.t-artdeco .gwrap:nth-child(even) .ga{aspect-ratio:1;margin-top:18%}
+.t-artdeco .gwrap:nth-child(even) .ga,.t-artdeco .gwrap:nth-child(even) .in2{border-radius:50%}
+.t-artdeco .in2{height:100%;overflow:hidden;position:relative}
+.t-artdeco .in2 svg{position:absolute;inset:0;width:100%;height:100%}
+.t-artdeco .ga span{display:block;text-align:center;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-top:10px}
+.t-artdeco .gwrap{display:grid;gap:4px}
+.t-artdeco .gnav{display:flex;justify-content:center;gap:26px;margin-top:16px}
+.t-artdeco .gnav button{width:48px;height:48px;border:1px solid var(--rg3);background:var(--paper);color:var(--rg1);font-size:18px;cursor:pointer;transform:rotate(45deg)}
+.t-artdeco .gnav button span{display:inline-block;transform:rotate(-45deg)}
+
+/* footer */
+.t-artdeco .foot{padding-bottom:0}
+.t-artdeco .foot .end{padding:40px 0 60px}
+.t-artdeco .foot .wall2{height:150px;border-top:2px solid var(--rg3)}
+
+/* reveal */
+.t-artdeco.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.t-artdeco.js .rv.in{opacity:1;transform:none}
+.t-artdeco.js .d1{transition-delay:.15s}.t-artdeco.js .d2{transition-delay:.3s}
+.t-artdeco.js .ic.rv{transform:translateY(40px) scale(.96)}.t-artdeco.js .ic.rv.in{transform:none}
+.t-artdeco.js .hero .htop>*{opacity:0;transform:translateY(16px);animation:artdeco-up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.t-artdeco.js .hero .htop>*:nth-child(2){animation-delay:.2s}.t-artdeco.js .hero .htop>*:nth-child(3){animation-delay:.4s}.t-artdeco.js .hero .htop>*:nth-child(4){animation-delay:.6s}
+@keyframes artdeco-up{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.t-artdeco .foil,.t-artdeco .foilbg,.t-artdeco .ring,.t-artdeco .arch,.t-artdeco .ga,.t-artdeco .send{animation:none!important}.t-artdeco.js .rv,.t-artdeco.js .ev .t,.t-artdeco.js .fan svg,.t-artdeco.js .ring,.t-artdeco.js .wall .pat{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.t-artdeco.js .ring{transform:translateX(-50%)!important}.t-artdeco.js .hero .htop>*{animation:none;opacity:1;transform:none}}

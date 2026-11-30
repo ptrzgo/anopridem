@@ -1,0 +1,181 @@
+
+/* VOICE occasion, soft boho autumn: calm, airy, fine detail
+   IDEA a printed boho invitation suite: arched cards, dried pampas grass, terracotta paper
+   PICTURE overlapping white and terracotta arches with swaying pampas plumes growing out of them, vertical date
+   COLOUR dusty blush ground, white cards, terracotta dominant, sand plumes, deep brown ink
+   TYPE Italiana caps + Pinyon Script accents + Jost light text
+   LAYOUT one centred column of arched cards on the blush ground; desktop keeps the column with more air */
+.t-boho{color-scheme:light;--bg:#ebe1dd;--w:#fffdfc;--tc:#a5655a;--tc2:#8f5248;--sand:#d8b39f;--sand2:#e9cdbd;--ink:#4a2c25;--soft:#7d5d55}
+.t-boho *{box-sizing:border-box;min-width:0}
+.t-boho{scroll-behavior:smooth}
+.t-boho{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+.t-boho h1,.t-boho h2,.t-boho h3,.t-boho .cap{font-family:Italiana,Georgia,serif;font-weight:400;margin:0;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
+.t-boho .scr{font-family:"Pinyon Script",cursive;text-transform:none;letter-spacing:0;color:var(--tc);font-weight:400}
+.t-boho p{margin:0}
+.t-boho .col{max-width:520px;margin:0 auto;padding:0 20px}
+.t-boho .band{padding:70px 0}
+.t-boho .c{text-align:center}
+.t-boho h2{font-size:clamp(36px,10vw,50px)}
+.t-boho h2 .scr{display:block;font-size:.85em;margin-bottom:-6px}
+.t-boho .lead{color:var(--soft);margin-top:14px}
+.t-boho .rule{width:64px;height:1px;background:var(--tc);margin:22px auto}
+
+/* arched card */
+.t-boho .ac{background:var(--w);border-radius:999px 999px 6px 6px;padding:90px 26px 36px;box-shadow:0 24px 50px -30px #4a2c2559;position:relative}
+.t-boho .ac.tc{background:var(--tc);color:var(--w)}
+.t-boho .ac.tc .scr{color:var(--sand2)}
+
+/* fluff particles */
+.t-boho #fluff{position:fixed;inset:0;pointer-events:none;z-index:1}
+.t-boho main{position:relative;z-index:2}
+
+/* hero */
+.t-boho .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:50px 16px 80px;overflow:hidden}
+.t-boho .stage{position:relative;width:min(90vw,420px);aspect-ratio:3/4.3}
+.t-boho .a1,.t-boho .a2{position:absolute;border-radius:999px 999px 4px 4px;box-shadow:0 30px 60px -30px #4a2c2566}
+.t-boho .a1{left:0;top:0;width:68%;height:86%;background:var(--w)}
+.t-boho .a2{right:0;bottom:0;width:64%;height:84%;background:var(--tc);border-radius:999px 999px 4px 4px;display:grid;align-content:start;padding:24% 0 0 12%;color:var(--w)}
+.t-boho .a2 h1{font-size:clamp(36px,10.5vw,52px);line-height:1}
+.t-boho .a2 .ln{height:1.5px;background:var(--w);margin:14px -0px 14px 0;width:100%;transform-origin:left;animation:boho-ln 1.4s .8s both cubic-bezier(.2,.8,.2,1)}
+@keyframes boho-ln{from{transform:scaleX(0)}}
+.t-boho .vd{position:absolute;right:7%;bottom:4%;writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(26px,7.5vw,38px)/1 Italiana,serif;letter-spacing:.06em;color:var(--w)}
+.t-boho .std{position:absolute;left:2%;bottom:17%;width:34%;text-align:center;color:var(--tc);z-index:2}
+.t-boho .std .cap{font-size:clamp(22px,6.5vw,30px);line-height:.95}
+.t-boho .std .scr{display:block;font-size:clamp(26px,8vw,36px);margin:-10px 0 -12px}
+.t-boho .plume{position:absolute;pointer-events:none;overflow:visible}
+.t-boho .plume g.f{transform-box:fill-box;transform-origin:50% 100%;animation:boho-sway var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes boho-sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+.t-boho .p1{left:-16%;top:-22%;width:84%;height:112%}
+.t-boho .p2{right:-18%;top:-34%;width:70%;height:90%}
+.t-boho .plume path.st{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:boho-grow 2.2s .2s forwards cubic-bezier(.3,.6,.2,1)}
+@keyframes boho-grow{to{stroke-dashoffset:0}}
+.t-boho .plume .fx{opacity:0;animation:boho-fx 1.6s 1.2s forwards}
+@keyframes boho-fx{to{opacity:1}}
+.t-boho .hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:grid;justify-items:center;gap:8px}
+.t-boho .hint i{width:1px;height:36px;background:var(--tc);transform-origin:top;animation:boho-hint 2s infinite}
+@keyframes boho-hint{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+
+/* menu */
+.t-boho .mbtn{position:fixed;z-index:20;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--tc);background:var(--w);cursor:pointer;display:grid;place-items:center}
+.t-boho .mbtn i,.t-boho .mbtn i::before,.t-boho .mbtn i::after{display:block;width:18px;height:1.5px;background:var(--tc);position:relative;transition:.3s}
+.t-boho .mbtn i::before,.t-boho .mbtn i::after{content:"";position:absolute;left:0}
+.t-boho .mbtn i::before{top:-6px}.t-boho .mbtn i::after{top:6px}
+.t-boho .mbtn[aria-expanded=true] i{background:transparent}
+.t-boho .mbtn[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}
+.t-boho .mbtn[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+.t-boho .menu{position:fixed;inset:0;z-index:19;background:var(--tc);display:grid;place-content:center;text-align:center;gap:2px;clip-path:inset(100% 0 0 0 round 50% 50% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.t-boho .menu.on{clip-path:inset(0 0 0 0 round 0);visibility:visible}
+.t-boho .menu a{font:400 clamp(26px,7.5vw,36px)/1.45 Italiana,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--w);text-decoration:none;opacity:0;transform:translateY(14px);transition:.5s}
+.t-boho .menu.on a{opacity:1;transform:none}
+.t-boho .menu a:hover,.t-boho .menu a:focus-visible{color:var(--sand2)}
+.t-boho .mbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* invitation */
+.t-boho .inv .ac{text-align:center}
+.t-boho .date{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px}
+.t-boho .date span{font:400 15px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-block:1px solid var(--tc);padding:6px 4px;min-width:5.6em}
+.t-boho .date b{font:400 64px/1 Italiana,serif;color:var(--tc)}
+.t-boho .year{font:400 24px Italiana,serif;letter-spacing:.3em;margin-top:8px}
+.t-boho .place{margin-top:24px}
+.t-boho .place small{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.t-boho .place b{font:400 28px Italiana,serif;letter-spacing:.06em;text-transform:uppercase}
+.t-boho .inv .plume{width:120px;height:170px;left:50%;top:-110px;margin-left:-60px}
+
+/* story */
+.t-boho .story{display:grid;gap:26px;margin-top:34px}
+.t-boho .mile{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;text-align:left}
+.t-boho .mile .yr{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;background:var(--tc);color:var(--w);display:grid;place-items:end center;padding-bottom:14px;font:400 26px Italiana,serif;position:relative;overflow:hidden}
+.t-boho .mile:nth-child(even) .yr{background:var(--w);color:var(--tc);border:1px solid var(--sand)}
+.t-boho .mile .yr svg{position:absolute;inset:0;width:100%;height:100%}
+.t-boho .mile p{color:var(--soft)}
+
+/* countdown */
+.t-boho .cdband{background:var(--tc);color:var(--w)}
+.t-boho .cdband h2 .scr{color:var(--sand2)}
+.t-boho .cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.t-boho .cd div{border:1px solid #ffffff80;border-radius:999px 999px 4px 4px;padding:34px 4px 16px;text-align:center}
+.t-boho .cd b{display:block;font:400 clamp(40px,12vw,58px)/1 Italiana,serif;font-variant-numeric:tabular-nums}
+.t-boho .cd span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+
+/* rsvp */
+.t-boho .rs{margin-top:30px}
+.t-boho .rs h3{font-size:26px;text-align:center}
+.t-boho .rs .lead{text-align:center;margin:8px 0 22px}
+.t-boho .fld{display:block;margin-bottom:14px}
+.t-boho .fld span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.t-boho .inp{width:100%;font:400 17px Jost,sans-serif;padding:10px 2px;border:0;border-bottom:1px solid var(--sand);background:transparent;color:var(--ink);border-radius:0}
+.t-boho .inp:focus{outline:none;border-bottom-color:var(--tc)}
+.t-boho select.inp{cursor:pointer}
+.t-boho textarea.inp{resize:vertical;min-height:70px}
+.t-boho .choice{display:grid;gap:10px;margin:4px 0 16px}
+.t-boho .choice label{position:relative;cursor:pointer}
+.t-boho .choice input{position:absolute;opacity:0}
+.t-boho .choice span{display:block;text-align:center;padding:12px;border:1px solid var(--tc);border-radius:999px;color:var(--tc);font-weight:400;transition:.3s}
+.t-boho .choice input:checked+span{background:var(--tc);color:var(--w)}
+.t-boho .choice input:focus-visible+span,.t-boho .send:focus-visible,.t-boho .inp:focus-visible,.t-boho .gnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.t-boho .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.t-boho .send{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--tc);color:var(--w);font:400 15px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:background .3s}
+.t-boho .send:hover{background:var(--tc2)}
+.t-boho .msg{min-height:22px;font-size:15px;margin-top:8px;color:#9b2c1f;text-align:center}
+.t-boho .thanks{display:none;text-align:center}
+.t-boho .thanks.on{display:block;animation:boho-pop .7s cubic-bezier(.2,.8,.2,1)}
+.t-boho .thanks h3{font-size:34px;margin:8px 0}
+.t-boho .thanks p{color:var(--soft)}
+@keyframes boho-pop{from{opacity:0;transform:translateY(16px)}}
+
+/* schedule: growing stalk */
+.t-boho .tl{position:relative;margin-top:40px;padding-bottom:30px}
+.t-boho .tl svg.stalk{position:absolute;left:50%;top:0;width:60px;margin-left:-30px;height:100%;overflow:visible}
+.t-boho .ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:center;min-height:120px}
+.t-boho .ev .t{font-size:16px;line-height:1.3}
+.t-boho .ev .t b{display:block;font:400 36px/1 Italiana,serif;color:var(--tc);margin-bottom:4px}
+.t-boho .ev.l .t{grid-column:1;text-align:right}
+.t-boho .ev.r .t{grid-column:3}
+.t-boho .ev .bud{position:absolute;left:50%;top:50%;width:46px;height:60px;margin:-46px 0 0 -23px;overflow:visible}
+.t-boho .ev .bud g{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.t-boho .ev.on .bud g{transform:scale(1)}
+.t-boho .tlnote{text-align:center;color:var(--soft);font-size:16px}
+
+/* info cards */
+.t-boho .cards{display:grid;gap:16px;margin-top:30px}
+.t-boho .card{background:var(--w);border-radius:120px 120px 4px 4px;padding:46px 24px 24px;text-align:center;box-shadow:0 18px 40px -28px #4a2c2566}
+.t-boho .card h3{font-size:24px}
+.t-boho .card .k{font-weight:400;color:var(--tc);margin-top:6px}
+.t-boho .card p{color:var(--soft);font-size:16px;margin-top:6px}
+.t-boho .card .rule{margin:14px auto 12px;width:36px}
+.t-boho .sw{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.t-boho .sw i{width:44px;height:58px;border-radius:999px 999px 3px 3px;box-shadow:0 0 0 1px #4a2c2522}
+
+/* gallery */
+.t-boho .gal{display:grid;grid-auto-flow:column;grid-auto-columns:66%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:6px 20px 14px;scrollbar-width:none}
+.t-boho .gal::-webkit-scrollbar{display:none}
+.t-boho .ga{scroll-snap-align:center;aspect-ratio:3/4.3;border-radius:999px 999px 4px 4px;overflow:hidden;position:relative;background:var(--sand2)}
+.t-boho .ga svg{position:absolute;inset:0;width:100%;height:100%}
+.t-boho .ga span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:400 20px Italiana,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--w);text-shadow:0 1px 8px #4a2c2566}
+.t-boho .gnav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.t-boho .gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--tc);background:transparent;color:var(--tc);font-size:18px;cursor:pointer}
+
+/* footer */
+.t-boho .foot{padding:60px 0 50px}
+.t-boho .foot .ac{text-align:center;padding-top:110px}
+.t-boho .foot .ac p{margin-top:14px;opacity:.92}
+.t-boho .foot .ac small{display:block;margin-top:22px;font-size:13px;opacity:.75}
+.t-boho .foot .plume{width:150px;height:200px;left:50%;top:-120px;margin-left:-75px}
+
+/* reveal */
+.t-boho.js .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.t-boho.js .rv.in{opacity:1;transform:none}
+.t-boho.js .d1{transition-delay:.12s}.t-boho.js .d2{transition-delay:.24s}
+.t-boho.js .ac.rv{transform:translateY(70px) scaleY(.92);transform-origin:bottom}
+.t-boho.js .ac.rv.in{transform:none}
+.t-boho.js .mile.rv:nth-child(odd){transform:translateX(-50px)}
+.t-boho.js .mile.rv:nth-child(even){transform:translateX(50px)}
+.t-boho.js .mile.rv.in{transform:none}
+.t-boho.js .card.rv{clip-path:inset(70% 0 0 0 round 120px 120px 4px 4px);transform:none;transition:clip-path 1.1s cubic-bezier(.6,0,.2,1),opacity .6s}
+.t-boho.js .card.rv.in{clip-path:inset(0 0 0 0 round 120px 120px 4px 4px)}
+.t-boho.js .cd div.rv:nth-child(2){transition-delay:.15s}.t-boho.js .cd div.rv:nth-child(3){transition-delay:.3s}
+.t-boho.js .ev .t{opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.t-boho.js .ev.l .t{transform:translateX(-70px)}
+.t-boho.js .ev.r .t{transform:translateX(70px)}
+.t-boho.js .ev.on .t{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.t-boho.js .rv,.t-boho.js .ev .t{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.t-boho .plume g.f,.t-boho .hint i{animation:none}.t-boho .plume path.st{animation:none;stroke-dashoffset:0}.t-boho .plume .fx{animation:none;opacity:1}.t-boho .ev .bud g{transform:scale(1)}.t-boho #fluff{display:none}}
