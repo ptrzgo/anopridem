@@ -38,19 +38,36 @@ export function renderObalka(root, d, opts = {}) {
 <nav class="menu" id="menu" aria-label="Sekcie">${M.navHtml}</nav>
 <div class="intro" id="intro">
 <div class="scene" id="scene">
-<div class="glow"></div>
-<div class="env" id="env">
-<div class="card0" id="card0">
-<span class="fr"></span>
-<svg class="cs a" viewBox="0 0 110 54" aria-hidden="true">${spr(11, 110, 54)}</svg>
-<svg class="cs b" viewBox="0 0 110 54" aria-hidden="true">${spr(12, 110, 54)}</svg>
-<div class="lab">Budeme sa brať</div>
-<div class="nm">${esc(M.a)}<i>a</i>${esc(M.b)}</div>
-${M.dp ? `<div class="dt">${pad(M.dp.d)} · ${pad(M.dp.m)} · ${M.dp.y}</div>` : ''}
-${M.place ? `<div class="pl">${esc(M.place)}</div>` : ''}
+<div class="e2" id="e2">
+<div class="e2-shadow" id="e2sh"></div>
+<div class="e2-back" id="e2back"></div>
+<div class="e2-card" id="e2card">
+<div class="k1">Budeme sa brať</div>
+<div class="k2">${esc(M.a)}<i>a</i>${esc(M.b)}</div>
+<svg class="orn2" viewBox="0 0 120 22" aria-hidden="true"><path d="M0 11 H46 M74 11 H120" stroke="#c3d1df"/><use href="#ob-flower" x="49" y="0" width="22" height="22"/></svg>
+${M.dp ? `<div class="k3">${pad(M.dp.d)} · ${pad(M.dp.m)} · ${M.dp.y}</div>` : ''}
+${M.place ? `<div class="k4">${esc(M.place)}</div>` : ''}
 </div>
-<div class="fl l" id="fl"></div><div class="fl r" id="fr"></div><div class="fl b" id="fb"></div><div class="fl t" id="ft"></div>
-<button class="seal" id="seal" type="button" aria-label="Otvoriť obálku">${ini}</button>
+<div class="e2-front" id="e2front"><svg viewBox="0 0 440 297" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="ob-fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c8da"/><stop offset="1" stop-color="#9db2c9"/></linearGradient>
+<linearGradient id="ob-sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ea5be"/><stop offset="1" stop-color="#a9bdd1"/></linearGradient>
+<linearGradient id="ob-sr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#8ea5be"/><stop offset="1" stop-color="#a9bdd1"/></linearGradient>
+<linearGradient id="ob-bt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9cb1c8"/><stop offset="1" stop-color="#b4c6d9"/></linearGradient>
+</defs>
+<path d="M0 0 L220 170 L440 0 L440 297 L0 297Z" fill="url(#ob-fr)"/>
+<path d="M0 1 L212 168 Q220 174 212 180 L0 296Z" fill="url(#ob-sl)"/>
+<path d="M440 1 L228 168 Q220 174 228 180 L440 296Z" fill="url(#ob-sr)"/>
+<path d="M0 297 L204 158 Q220 148 236 158 L440 297Z" fill="url(#ob-bt)"/>
+<path d="M0 297 L204 158 Q220 148 236 158 L440 297" fill="none" stroke="#ffffff70" stroke-width="1"/>
+</svg></div>
+<div class="e2-flap-shadow" id="e2fsh"></div>
+<div class="e2-flap" id="e2flap"><div class="f out"></div><div class="f in"></div></div>
+<button class="e2-seal" id="seal" type="button" aria-label="Otvoriť obálku">
+<span class="half l"><span class="wax"></span><span class="ini">${ini}</span></span>
+<span class="half r"><span class="wax"></span><span class="ini">${ini}</span></span>
+</button>
+<div class="e2-hint" id="e2hint">Dotknite sa pečate</div>
 </div>
 <div class="cue lab" id="cue" aria-hidden="true">Posuňte a otvorte obálku<i></i></div>
 </div>
@@ -116,27 +133,43 @@ ${M.co.footnote ? `<p style="--k:2">${br(M.co.footnote)}</p>` : ''}
   { const r = rng(9); for (let i = 0; i < 16; i++) { const p = document.createElement('i'); p.className = 'petal'; scene.appendChild(p); petals.push({ el: p, x: (r() - 0.5) * 380, y: -(140 + r() * 260), rot: r() * 720 - 360, d: r() }); } }
 
   // obálka podľa posunutia stránky
-  const intro = $('intro'), env = $('env'), seal = $('seal'), cue = $('cue'), mbtn = $('mbtn');
-  const F = { t: $('ft'), b: $('fb'), l: $('fl'), r: $('fr') };
+  const intro = $('intro'), e2 = $('e2'), seal = $('seal'), cue = $('cue'), mbtn = $('mbtn');
+  const ecard = $('e2card'), flap = $('e2flap'), back = $('e2back'), front = $('e2front'), fsh = $('e2fsh'), sh = $('e2sh'), hint = $('e2hint');
+  const halves = [...seal.querySelectorAll('.half')];
   const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const soft = (t) => 1 - (1 - t) ** 3;
   function env3(p) {
-    const sealOut = cl(p, 0.02, 0.12);
-    seal.style.transform = `translateY(${-sealOut * 40}px) scale(${1 + sealOut * 0.3}) rotate(${sealOut * 30}deg)`; seal.style.opacity = 1 - sealOut;
-    const a = { t: 180 * ease(cl(p, 0.08, 0.3)), b: -180 * ease(cl(p, 0.26, 0.46)), l: -180 * ease(cl(p, 0.42, 0.62)), r: 180 * ease(cl(p, 0.44, 0.64)) };
-    const fade = cl(p, 0.7, 0.84);
-    F.t.style.transform = `rotateX(${a.t}deg) translateY(${fade * -40}px)`; F.t.classList.toggle('in', a.t > 90);
-    F.b.style.transform = `rotateX(${a.b}deg) translateY(${fade * -40}px)`; F.b.classList.toggle('in', a.b < -90);
-    F.l.style.transform = `rotateY(${a.l}deg) translateX(${fade * -40}px)`; F.l.classList.toggle('in', a.l < -90);
-    F.r.style.transform = `rotateY(${a.r}deg) translateX(${fade * -40}px)`; F.r.classList.toggle('in', a.r > 90);
-    Object.values(F).forEach((f) => (f.style.opacity = 1 - fade));
-    const shrink = 1 - 0.42 * ease(cl(p, 0.14, 0.6)), grow = ease(cl(p, 0.72, 0.96));
-    const target = Math.min((innerWidth * 0.9) / env.offsetWidth, (innerHeight * 0.78) / env.offsetHeight);
-    env.style.transform = `scale(${shrink * (1 - grow) + target * grow})`;
-    cue.style.opacity = 1 - cl(p, 0, 0.08);
+    // 1) pečať praskne a rozíde sa
+    const s1 = soft(cl(p, 0.02, 0.14));
+    halves[0].style.transform = `translate(${-s1 * 34}px, ${s1 * 26}px) rotate(${-s1 * 28}deg)`;
+    halves[1].style.transform = `translate(${s1 * 34}px, ${s1 * 30}px) rotate(${s1 * 24}deg)`;
+    halves.forEach((h) => (h.style.opacity = 1 - cl(p, 0.08, 0.16)));
+    seal.style.pointerEvents = p > 0.05 ? 'none' : '';
+    hint.style.opacity = 1 - cl(p, 0, 0.04);
+    // 2) chlopňa sa otočí dozadu
+    const f = ease(cl(p, 0.1, 0.34));
+    flap.style.transform = `rotateX(${f * 180}deg)`;
+    flap.classList.toggle('behind', f > 0.5);
+    fsh.style.opacity = 1 - f;
+    // 3) karta sa vysunie
+    const H = e2.offsetHeight, W = e2.offsetWidth;
+    const rise = ease(cl(p, 0.32, 0.58)) * H * 0.78;
+    // 4) obálka odíde dole, karta sa presunie do stredu a priblíži
+    const go = ease(cl(p, 0.6, 0.86));
+    const zoom = ease(cl(p, 0.62, 0.95));
+    const target = Math.min((innerWidth * 0.92) / ecard.offsetWidth, (innerHeight * 0.7) / ecard.offsetHeight, 1.9);
+    const drop = go * (innerHeight * 0.75);
+    [back, front, flap, fsh].forEach((el) => { el.style.translate = `0 ${drop}px`; el.style.opacity = 1 - cl(p, 0.66, 0.84); });
+    sh.style.opacity = 1 - go;
+    ecard.style.zIndex = go > 0 ? 5 : 2;
+    ecard.style.transform = `translateY(${-rise * (1 - zoom) - H * 0.04 * zoom}px) scale(${1 + (target - 1) * zoom}) rotate(${(1 - zoom) * rise / H * -1.2}deg)`;
+    ecard.style.boxShadow = `0 ${14 + zoom * 26}px ${34 + zoom * 40}px -18px #26354d${zoom > 0.1 ? '60' : '70'}`;
+    cue.style.opacity = 1 - cl(p, 0, 0.06);
     const vh = innerHeight;
     petals.forEach((q) => { const t = cl(p, 0.55 + q.d * 0.1, 0.95); q.el.style.opacity = t > 0 && t < 1 ? Math.sin(t * Math.PI) * 0.9 : 0; q.el.style.transform = `translate(${q.x * t}px,${q.y * (1 - t) + t * vh * 0.45}px) rotate(${q.rot * t}deg)`; });
     mbtn.classList.toggle('show', p > 0.95);
+    void W;
   }
   R.on(seal, 'click', () => { const top = intro.offsetTop + intro.offsetHeight - innerHeight; scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' }); });
 

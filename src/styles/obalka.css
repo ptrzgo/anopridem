@@ -158,3 +158,48 @@
 .t-obalka .end small{display:block;margin-top:20px;font-size:13px;color:var(--soft)}
 
 @media(prefers-reduced-motion:reduce){.t-obalka .intro{height:auto}.t-obalka .scene{position:relative;height:100svh}.t-obalka.js .fold .sheet,.t-obalka.js .fold .sheet>*,.t-obalka.js .ev .t{transform:none!important;opacity:1!important;transition:none!important}.t-obalka.js .fold .sheet::after{opacity:0}.t-obalka .cue i{animation:none}}
+
+/* =========================================================
+   Nová obálka (v2): vodorovná obálka s voskovou pečaťou,
+   chlopňa sa otočí dozadu, karta sa vysunie a priblíži.
+   ========================================================= */
+.t-obalka .intro{height:320svh}
+.t-obalka .scene{background:radial-gradient(120% 80% at 50% 45%,#f7f9fb 0%,var(--bg) 60%,#dfe6ee 100%)}
+.t-obalka .e2{--w:min(84vw,440px);--h:calc(var(--w) / 1.48);position:relative;width:var(--w);height:var(--h);perspective:1400px;transform-style:preserve-3d;margin-top:6vh}
+.t-obalka .e2-shadow{position:absolute;left:6%;right:6%;bottom:-18px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#26354d40,transparent);filter:blur(6px);will-change:opacity,transform}
+.t-obalka .e2-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#7f97b1,#6d86a1);box-shadow:inset 0 0 0 1px #ffffff22;will-change:transform,opacity}
+.t-obalka .e2-back::after{content:"";position:absolute;inset:0;border-radius:6px;background:var(--liner) center/110px 110px,#26354d;opacity:.92;clip-path:polygon(0 0,100% 0,100% 62%,0 62%)}
+.t-obalka .e2-card{position:absolute;left:5%;right:5%;top:6%;height:88%;z-index:2;background:#fffefb;border-radius:3px;box-shadow:0 1px 0 #fff inset,0 14px 34px -18px #26354d70;display:grid;place-content:center;text-align:center;padding:16px 18px;will-change:transform;transform-origin:50% 50%}
+.t-obalka .e2-card::before{content:"";position:absolute;inset:9px;border:1px solid #c9d6e3;pointer-events:none}
+.t-obalka .e2-card::after{content:"";position:absolute;inset:13px;border:1px solid #e4ebf2;pointer-events:none}
+.t-obalka .e2-card .k1{font:400 9px/1.6 Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--soft)}
+.t-obalka .e2-card .k2{font:400 clamp(34px,10vw,52px)/1 Allura,cursive;color:var(--rose2);margin:6px 0 4px}
+.t-obalka .e2-card .k2 i{font:italic 400 .44em "Cormorant Garamond",serif;color:var(--soft);margin:0 .25em;vertical-align:.25em}
+.t-obalka .e2-card .k3{font:500 14px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--ink)}
+.t-obalka .e2-card .k4{font:300 11px/1.6 Jost,sans-serif;letter-spacing:.14em;color:var(--soft);margin-top:4px}
+.t-obalka .e2-card .orn2{display:block;width:96px;height:18px;margin:8px auto 6px}
+.t-obalka .e2-front{position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 -1px 0 #ffffff55)}
+.t-obalka .e2-front svg{display:block;width:100%;height:100%;overflow:visible}
+.t-obalka .e2-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.t-obalka .e2-flap.behind{z-index:1}
+.t-obalka .e2-flap .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,52% 97%,50% 100%,48% 97%)}
+.t-obalka .e2-flap .f.out{background:linear-gradient(180deg,#bccde0 0%,#a9bdd1 70%,#9cb2c9 100%)}
+.t-obalka .e2-flap .f.out::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#26354d22)}
+.t-obalka .e2-flap .f.in{transform:rotateX(180deg);background:var(--liner) center/110px 110px,#2b3d58}
+.t-obalka .e2-flap-shadow{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;pointer-events:none;background:linear-gradient(180deg,#26354d30,transparent);clip-path:polygon(0 0,100% 0,50% 100%);filter:blur(4px);will-change:opacity}
+.t-obalka .e2-seal{position:absolute;left:50%;top:60%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:6;border:0;padding:0;background:none;cursor:pointer}
+.t-obalka .e2-seal .half{position:absolute;inset:0;will-change:transform,opacity}
+.t-obalka .e2-seal .half.l{clip-path:polygon(0 0,52% 0,46% 30%,54% 55%,47% 100%,0 100%)}
+.t-obalka .e2-seal .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,54% 55%,46% 30%)}
+.t-obalka .e2-seal .wax{position:absolute;inset:0;border-radius:47% 53% 51% 49%/52% 46% 54% 48%;background:radial-gradient(circle at 34% 28%,#7088a6 0%,#40597a 38%,#2a3d58 78%,#1f2e45 100%);box-shadow:0 6px 14px #1f2e4570,inset 0 -3px 6px #00000035,inset 0 2px 3px #ffffff30}
+.t-obalka .e2-seal .wax::before{content:"";position:absolute;inset:11px;border-radius:50%;box-shadow:inset 0 2px 4px #00000045,inset 0 -1px 2px #ffffff30;background:radial-gradient(circle at 40% 35%,#4c668a,#33496a 70%)}
+.t-obalka .e2-seal .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 27px/1 Allura,cursive;color:#c9d6e3;text-shadow:0 -1px 0 #0000006b,0 1px 0 #ffffff33;padding-top:3px}
+.t-obalka .e2-seal:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:50%}
+.t-obalka .e2-seal:hover .wax{filter:brightness(1.06)}
+.t-obalka .e2-hint{position:absolute;left:50%;top:calc(60% + 46px);transform:translateX(-50%);z-index:6;white-space:nowrap;font:400 9px Jost,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#ffffffcc;pointer-events:none;transition:opacity .4s}
+.t-obalka .scene .cue{bottom:22px}
+@media(prefers-reduced-motion:reduce){.t-obalka .intro{height:auto}}
+.t-obalka .e2-seal{filter:drop-shadow(0 6px 8px #1f2e4566)}
+.t-obalka .e2-seal .wax{box-shadow:inset 0 -3px 6px #00000035,inset 0 2px 3px #ffffff30}
+.t-obalka .e2-flap .f.in{clip-path:polygon(0 100%,100% 100%,52% 3%,50% 0,48% 3%)}
+.t-obalka .e2-flap .f.out{box-shadow:none}
