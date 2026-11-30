@@ -46,8 +46,9 @@ export function demoPage(app, { theme }) {
   data.theme = THEMES[theme] ? theme : 'noir';
   document.title = `Ukážka motívu ${THEMES[data.theme].name} – ÁNO, prídem`;
   const root = mount(app);
+  const clean = new URLSearchParams(location.search).has('ciste');
   return renderWedding(root, data, {
-    banner: `Ukážka motívu ${esc(THEMES[data.theme].name)} · <a href="/" data-link>ÁNO, prídem</a>`,
+    banner: clean ? '' : `Ukážka motívu ${esc(THEMES[data.theme].name)} · <a href="/" data-link>ÁNO, prídem</a>`,
     preview: true,
   });
 }
