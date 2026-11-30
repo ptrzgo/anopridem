@@ -6,8 +6,9 @@ export function landingPage(app) {
   document.title = 'ÁNO, prídem – digitálne svadobné pozvánky';
   app.innerHTML = `
   <div class="lp ui">
+    <div class="lp-top">
     <nav class="lp-nav">
-      <a href="/" data-link class="lp-logo">ÁNO, <em>prídem</em></a>
+      <a href="/" data-link class="lp-logo-img"><img src="/img/logo-ano-pridem-nav.png" alt="ÁNO, prídem" width="900" height="242"></a>
       <div class="lp-nav-links">
         <a href="#temy">Témy</a>
         <a href="#ako">Ako to funguje</a>
@@ -17,18 +18,15 @@ export function landingPage(app) {
     </nav>
 
     <header class="lp-hero">
-      <p class="lp-eyebrow">Digitálne svadobné pozvánky</p>
+      <img class="lp-hero-logo" src="/img/logo-ano-pridem.png" alt="ÁNO, prídem – digitálne svadobné pozvánky" width="1400" height="460">
       <h1>Pozvánka, na ktorú<br>sa odpovedá <em>„ÁNO, prídem“</em></h1>
       <p class="lp-lead">Vlastná svadobná stránka s odpočtom, programom dňa, galériou a potvrdzovaním účasti. Hostia dostanú jeden odkaz, vy prehľad o všetkých odpovediach na jednom mieste.</p>
-      <div class="lp-cta">
-        <a href="#kontakt" class="btn">Chcem pozvánku</a>
-        <a href="/demo/noir" data-link class="btn btn-ghost">Pozrieť ukážku</a>
-      </div>
     </header>
+    </div>
 
     <section class="lp-section" id="temy">
       <p class="lp-eyebrow">Témy</p>
-      <h2>Vyberte si náladu</h2>
+      <h2>Zvoľte si tému pozvánky</h2>
       <div class="lp-themes">
         ${Object.entries(THEMES)
           .map(
@@ -55,12 +53,14 @@ export function landingPage(app) {
     <section class="lp-section lp-features" id="ako">
       <p class="lp-eyebrow">Ako to funguje</p>
       <h2>Všetko podstatné na jednom odkaze</h2>
-      <div class="lp-grid">
-        <div><span class="lp-num">01</span><h3>Vyberiete tému</h3><p>Sedem motívov od čiernobieleho Noir po obálku s pečaťou – každý s vlastnou typografiou, farbami a animáciami.</p></div>
-        <div><span class="lp-num">02</span><h3>Upravíte si obsah</h3><p>Mená, dátum, príbeh, harmonogram, vlastné sekcie a fotky. Editor so živým náhľadom v mobile.</p></div>
-        <div><span class="lp-num">03</span><h3>Pošlete odkaz</h3><p>Hostia otvoria pozvánku v mobile a odpovedia jedným formulárom.</p></div>
-        <div><span class="lp-num">04</span><h3>Máte prehľad</h3><p>Kto príde, koľko osôb, aké menu. QR kód na tlačené pozvánky a export do Excelu.</p></div>
-      </div>
+      <ol class="lp-steps">
+        <li><span class="lp-num">01</span><p>Prihlásite sa cez odkaz, ktorý Vám príde e-mailom.</p></li>
+        <li><span class="lp-num">02</span><p>Prepíšete texty, dátum, príbeh, harmonogram a nahráte fotky.</p></li>
+        <li><span class="lp-num">03</span><p>Kliknete na Uložiť a dostanete odkaz na stránku.</p></li>
+        <li><span class="lp-num">04</span><p>Odkaz pošlete hosťom cez WhatsApp, e-mail alebo ako QR kód na pozvánke.</p></li>
+        <li><span class="lp-num">05</span><p>Hostia vyplnia potvrdenie účasti a Vy ich odpovede vidíte v karte.</p></li>
+      </ol>
+      <p class="lp-steps-note">Hostia sa nikam neprihlasujú. Stačí im odkaz.</p>
     </section>
 
     <section class="lp-section lp-contact" id="kontakt">
@@ -71,16 +71,6 @@ export function landingPage(app) {
           <label>Meno<input name="name" required maxlength="200" autocomplete="name"></label>
           <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
         </div>
-        <div class="lp-row">
-          <label>Telefón<input name="phone" type="tel" maxlength="50" autocomplete="tel"></label>
-          <label>Dátum svadby<input name="wedding_date" type="date"></label>
-        </div>
-        <label>Téma
-          <select name="theme">
-            <option value="">Ešte neviem</option>
-            ${Object.entries(THEMES).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join('')}
-          </select>
-        </label>
         <label>Správa<textarea name="message" rows="4" maxlength="3000"></textarea></label>
         <p class="form-error" hidden></p>
         <button class="btn" type="submit">Odoslať dopyt</button>
@@ -102,9 +92,6 @@ export function landingPage(app) {
     const row = {
       name: String(fd.get('name') || '').trim(),
       email: String(fd.get('email') || '').trim(),
-      phone: String(fd.get('phone') || '').trim() || null,
-      wedding_date: fd.get('wedding_date') || null,
-      theme: fd.get('theme') || null,
       message: String(fd.get('message') || '').trim() || null,
     };
     if (!row.name || !/^\S+@\S+\.\S+$/.test(row.email)) {
