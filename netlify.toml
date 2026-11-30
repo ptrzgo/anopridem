@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Verejné údaje Supabase (publishable kľúč je určený pre prehliadač, nie je tajný)
+  VITE_SUPABASE_URL = "https://tgiigupvroxbodqsqwhx.supabase.co"
+  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ly0gCLFhg6Q2IleVVzEnog_X1NsbCsg"
 
 # SPA: všetky adresy (napr. /jana-a-marek, /admin) obslúži index.html
 [[redirects]]
