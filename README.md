@@ -1,62 +1,54 @@
-# Svadobná stránka s administráciou
+# ÁNO, prídem
 
-Verejná stránka pre hostí, administrácia pre pár (úprava všetkého obsahu, prehľad hostí,
-zdieľanie odkazu a QR kódu). Čisté HTML, CSS a JavaScript, bez inštalácie a bez buildu.
+Digitálne svadobné pozvánky: ponuková stránka, svadobné stránky s témami, editor pre pár a RSVP.
 
-## Spustenie vo VS Code
-1. Otvorte priečinok `svadba-web` (File > Open Folder).
-2. Nainštalujte rozšírenie **Live Server**.
-3. Pravý klik na `admin.html` > **Open with Live Server**.
-4. Prihláste sa heslom `demo`.
+**Stack:** Vite (čistý JavaScript) · Supabase (databáza, prihlásenie, úložisko fotiek) · Netlify (hosting)
 
-## Súbory
-| Súbor | Čo robí |
+## Adresy
+
+| Adresa | Čo zobrazí |
 |---|---|
-| `index.html` | stránka pre hostí, otvára sa ako `index.html?w=adresa-svadby` |
-| `admin.html` | administrácia pre pár |
-| `styles.css` | vzhľad stránky pre hostí (animácie, farby, písma) |
-| `admin.css` | vzhľad administrácie |
-| `config.js` | nastavenia, tu sa zapína Supabase |
-| `js/defaults.js` | predvolený obsah novej svadby |
-| `js/render.js` | skladá stránku z dát a spúšťa animácie |
-| `js/store.js` | ukladanie (prehliadač alebo Supabase) |
-| `js/admin.js` | logika administrácie |
-| `supabase/schema.sql` | databáza pre ostrý režim |
-| `sablony/` | ukážky motívov (Noir, Riviéra, Boho, Smaragd, Art deco, Terakota, Obálka), prehľad v `sablony/index.html` |
+| `/` | ponuková stránka ÁNO, prídem + formulár na dopyt |
+| `/demo/noir`, `/demo/vanok`, `/demo/sfera` | ukážky motívov so vzorovým obsahom (bez databázy) |
+| `/nahlad` | živý náhľad pre editor (dáta cez postMessage) |
+| `/sablony/` | statické ukážky ďalších motívov (Riviéra, Boho, Smaragd, Art deco, Terakota, Obálka) |
+| `/prihlasenie` | prihlásenie páru cez e-mailový odkaz (bez hesla) |
+| `/admin` | zoznam pozvánok, vytvorenie novej |
+| `/admin/:id` | editor so živým náhľadom v mobile: obsah, hostia (súčty, menu, CSV, ručné pridanie), zdieľanie (odkaz, WhatsApp, e-mail, QR kód, zverejnenie) |
+| `/:slug` | verejná svadobná stránka, napr. `/jana-a-marek` |
 
-## Motívy
-Administrácia je zatiaľ napojená na motív **Noir** (čiernobiely). Ostatné motívy v priečinku
-`sablony/` sú samostatné ukážky so vzorovým obsahom, zatiaľ bez napojenia na editor.
-Pri zapojení do administrácie dostane každý motív vlastný súbor štýlov a vykresľovania
-a pár si ho vyberie v Základných údajoch.
+## Lokálny vývoj
 
-## Čo vie administrácia
-- **Obsah:** mená, text pozvánky, dátum a čas (odpočet sa nastaví sám), miesto, úvodná fotka,
-  čiernobiele alebo farebné fotky, náš príbeh s míľnikmi, potvrdenie účasti (termín, texty,
-  max. počet osôb, možnosti menu), harmonogram (zoradí sa podľa času), ľubovoľné sekcie
-  s kartami (pridať, zmazať, presunúť, skryť), galéria, kontakt, adresa stránky.
-  Vpravo je živý náhľad v telefóne. Na mobile tlačidlo Náhľad.
-- **Uložiť** (alebo Ctrl/Cmd + S) uloží stránku a zobrazí odkaz na poslanie.
-- **Hostia:** súčty (koľko osôb príde, odpovede áno/nie), menu pre catering, tabuľka všetkých
-  odpovedí s vyhľadávaním a filtrom, mazanie, ručné pridanie odpovede, export do Excelu (CSV).
-- **Zdieľať:** odkaz, kopírovanie, WhatsApp, e-mail, hotová správa pre hostí, QR kód na stiahnutie.
+```bash
+npm install
+npm run dev
+```
 
-## Ukážkový režim (predvolený)
-Kým je `config.js` prázdny, všetko sa ukladá iba v prehliadači (localStorage).
-Stačí na predvedenie klientovi, ale odkaz funguje len na tom istom počítači
-a fotky zaberajú obmedzené miesto (asi 5 MB spolu).
+Pripojenie na Supabase je v `src/supabase.js` (dá sa prepísať premennými z `.env.example`).
 
-## Ostrý režim so Supabase
-1. Založte projekt na https://supabase.com.
-2. V projekte otvorte **SQL Editor**, vložte celý `supabase/schema.sql` a kliknite **Run**.
-3. V **Project Settings > API** skopírujte *Project URL* a *anon public* kľúč do `config.js`.
-4. V **Authentication > URL Configuration** pridajte adresu, kde beží `admin.html`
-   (napr. `http://127.0.0.1:5500/admin.html` a neskôr adresu na Netlify) do *Redirect URLs*.
-5. Pár sa prihlási e-mailom, príde mu odkaz na prihlásenie bez hesla.
+## Nasadenie
 
-Anon kľúč môže byť verejne v kóde, prístup chránia pravidlá v databáze:
-stránku vidí každý s odkazom, upravovať ju a čítať odpovede hostí môže iba jej majiteľ.
+Netlify číta nastavenia z `netlify.toml` (build `npm run build`, publish `dist`, SPA presmerovanie). Každý push do `main` sa nasadí automaticky.
 
-## Zverejnenie
-Priečinok nahrajte na Netlify (app.netlify.com/drop), Vercel alebo bežný webhosting.
-Odkaz pre hostí potom bude napr. `https://vasa-domena.sk/index.html?w=jozef-ivana`.
+V Supabase → **Authentication → URL Configuration** musí byť:
+- **Site URL:** adresa webu na Netlify (neskôr vlastná doména)
+- **Redirect URLs:** `https://<vasa-adresa>/admin` (a `http://localhost:5173/admin` pre vývoj)
+
+## Dáta
+
+Obsah jednej svadby je JSON v stĺpci `weddings.data` (formát a vzorový obsah: `src/defaults.js`).
+Všetky motívy čítajú rovnaký formát, preto sa motív dá prepnúť bez straty obsahu.
+
+| Tabuľka | Účel |
+|---|---|
+| `weddings` | slug, motív, `data` (JSON), `is_published`, `rsvp_deadline` |
+| `rsvps` | odpovede hostí: meno, účasť, počet osôb, menu, poznámka |
+| `inquiries` | dopyty z ponukovej stránky |
+
+Fotky sa pred nahraním zmenšia v prehliadači a ukladajú sa do bucketu `wedding-photos/{user_id}/`.
+
+## Nový motív
+
+1. Vykresľovač v `src/themes/` (vzor: `soft.js` alebo `noir.js`), napojiť v `src/render.js` a pridať do `THEMES`.
+2. Štýly do `src/styles/` (scoped pod triedou motívu).
+3. Pridať hodnotu do check constraintu `weddings.theme` v databáze.

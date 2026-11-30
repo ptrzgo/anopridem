@@ -1,13 +1,69 @@
-// Administrácia: prihlásenie, úprava obsahu, prehľad hostí, zdieľanie odkazu.
-{
-  const $ = s => document.querySelector(s);
-  const st = SV.store;
+// Editor pozvánky: úprava obsahu so živým náhľadom, prehľad hostí, zdieľanie.
+import QRCode from 'qrcode';
+import { store as st } from '../store.js';
+import { supabase } from '../supabase.js';
+import { defaults, fill } from '../defaults.js';
+import { THEMES } from '../render.js';
+import { navigate } from '../router.js';
+
+const TEMPLATE = `<div class="ed">
+  <header class="top">
+    <div class="brand"><a href="/admin" data-link class="back" id="back">← Moje pozvánky</a><br><b id="wname"></b></div>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="obsah" aria-selected="true">Obsah</button>
+      <button type="button" role="tab" data-tab="hostia" aria-selected="false">Hostia <span id="gcount" class="badge" hidden></span></button>
+      <button type="button" role="tab" data-tab="zdielat" aria-selected="false">Zdieľať</button>
+    </nav>
+    <div class="acts">
+      <span id="st" class="st"></span>
+      <a id="viewlink" class="btn ghost" target="_blank" rel="noopener">Otvoriť ↗</a>
+      <button type="button" id="save" class="btn main">Uložiť</button>
+      <button type="button" id="out" class="btn ghost">Odhlásiť</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-obsah" class="tab on">
+      <div class="split">
+        <div id="forms" class="forms"></div>
+        <div class="prev" id="prev">
+          <div class="prevbar"><span>Náhľad</span><button type="button" class="btn small ghost" id="pvclose">Zavrieť</button></div>
+          <div class="phone"><iframe id="pv" src="/nahlad" title="Náhľad stránky"></iframe></div>
+        </div>
+      </div>
+      <button type="button" id="pvbtn" class="pvbtn btn main">Náhľad</button>
+    </section>
+    <section id="tab-hostia" class="tab" aria-live="polite"></section>
+    <section id="tab-zdielat" class="tab"></section>
+  </main>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="mbox">
+      <h2 id="mt">Stránka je uložená</h2>
+      <p>Tento odkaz môžete poslať hosťom:</p>
+      <div class="linkrow"><input id="mlink" readonly aria-label="Odkaz na stránku"><button type="button" class="btn main" id="mcopy">Kopírovať</button></div>
+      <div class="mact"><button type="button" class="btn main" id="mpub">Zverejniť stránku</button><button type="button" class="btn ghost" id="mshare">Ďalšie možnosti zdieľania</button><button type="button" class="btn ghost" id="mclose">Pokračovať v úpravách</button></div>
+    </div>
+  </div>
+</div>`;
+
+export async function editorPage(app, { id }) {
+  app.innerHTML = `<div class="page-loading"><span class="loader"></span></div>`;
+  const user = await st.user();
+  if (!user) return navigate('/prihlasenie', { replace: true });
+  const row = await st.load(id).catch(() => null);
+  if (!row) return navigate('/admin', { replace: true });
+
+  app.innerHTML = TEMPLATE;
+  const root = app.querySelector('.ed');
+  const $ = s => root.querySelector(s);
+  const ac = new AbortController(); const sig = { signal: ac.signal };
   const MON = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
-  let W = { id: null, slug: '', data: null };
+  let W = { id: row.id, slug: row.slug, data: fill(row.data || {}, defaults()), published: row.is_published };
   let dirty = false, rsvps = [], fid = 0, openKeys = new Set(['zaklad']);
 
   const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
-  const linkFor = slug => new URL('index.html?w=' + encodeURIComponent(slug), location.href).href;
+  const linkFor = slug => `${location.origin}/${slug}`;
   const autoSlug = () => slugify(`${W.data.names.a}-${W.data.names.b}`) || 'svadba';
 
   function h(tag, attrs = {}, ...kids) {
@@ -25,11 +81,11 @@
   /* ---------- stav a náhľad ---------- */
   function setSt(t, cls = '') { const s = $('#st'); s.textContent = t; s.className = 'st ' + cls; }
   const pv = $('#pv');
-  const post = () => { if (!W.data) return; try { pv.contentWindow.postMessage({ type: 'sv-data', data: W.data }, '*'); } catch (e) { } };
-  addEventListener('message', e => { if (e.data && e.data.type === 'sv-ready') post(); });
+  const post = () => { if (!W.data) return; try { pv.contentWindow.postMessage({ type: 'sv-data', data: W.data }, location.origin); } catch (e) { } };
+  addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.type === 'sv-ready') post(); }, sig);
   let pt;
   function changed() { dirty = true; setSt('Neuložené zmeny', 'warn'); clearTimeout(pt); pt = setTimeout(post, 250); }
-  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }, sig);
 
   /* ---------- polia formulára ---------- */
   function field(obj, key, label, type = 'text', extra = {}) {
@@ -115,13 +171,14 @@
 
     F.append(
       P('zaklad', 'Základné údaje',
+        themeField(),
         h('div', { class: 'row2' }, field(d.names, 'a', 'Prvé meno'), field(d.names, 'b', 'Druhé meno')),
         field(d, 'invite', 'Text pod menami', 'textarea', { rows: 2 }),
         h('div', { class: 'row2' }, field(d, 'date', 'Dátum svadby', 'date', { after: updDate }), field(d, 'time', 'Čas obradu', 'time', { after: updDate })),
         datePreview,
         h('div', { class: 'row2' }, field(d, 'placeLabel', 'Nadpis nad miestom'), field(d, 'place', 'Miesto')),
         field(d, 'heroPhoto', 'Úvodná fotka (ideálne na výšku)', 'photo'),
-        field(d, 'bw', 'Zobrazovať fotky čiernobielo', 'checkbox')),
+        d.theme === 'noir' ? field(d, 'bw', 'Zobrazovať fotky čiernobielo', 'checkbox') : null),
 
       P('pribeh', 'Náš príbeh',
         field(d.story, 'hidden', 'Skryť túto sekciu', 'checkbox'),
@@ -187,9 +244,20 @@
     return el;
   }
 
+  function themeField() {
+    const d = W.data;
+    const box = h('div', { class: 'themes', role: 'radiogroup', 'aria-label': 'Motív' });
+    for (const [k, t] of Object.entries(THEMES)) {
+      const i = h('input', { type: 'radio', name: 'theme', value: k, checked: d.theme === k });
+      i.addEventListener('change', () => { d.theme = k; changed(); buildForms(); });
+      box.append(h('label', { title: t.tagline }, i, h('i', { class: 'sw-' + k }), t.name));
+    }
+    return h('div', { class: 'fld' }, h('span', {}, 'Motív'), box);
+  }
+
   function slugField() {
     const id = 'f' + (++fid);
-    const base = linkFor('').replace(/=$/, '=');
+    const base = location.host + '/';
     const inp = h('input', { id, value: W.slug || autoSlug(), autocomplete: 'off', spellcheck: 'false' });
     const note = h('p', { class: 'hint2' }, 'Iba malé písmená bez diakritiky, číslice a pomlčky. Po zmene adresy prestane fungovať starý odkaz.');
     inp.addEventListener('input', () => { W.slugDraft = inp.value; changed(); });
@@ -205,17 +273,18 @@
     btn.disabled = true; setSt('Ukladám…');
     try {
       const r = await st.save({ id: W.id, slug, data: W.data });
-      const first = !W.id;
-      W.id = r.id; W.slug = r.slug; W.slugDraft = undefined; dirty = false;
+      W.slug = r.slug; W.slugDraft = undefined; dirty = false;
       setSt('Uložené', 'ok');
-      buildShare(); loadGuests();
-      showModal(first || true);
+      buildShare(); loadGuests(); updHead();
+      showModal();
     } catch (e) { setSt(e.message, 'err'); }
     finally { btn.disabled = false; }
   }
 
   function showModal() {
-    const m = $('#modal'); $('#mlink').value = linkFor(W.slug); m.hidden = false; $('#mcopy').focus();
+    const m = $('#modal'); $('#mlink').value = linkFor(W.slug);
+    $('#mpub').hidden = W.published;
+    m.hidden = false; $('#mcopy').focus();
   }
   const closeModal = () => { $('#modal').hidden = true; };
   async function copy(text, btn) {
@@ -246,11 +315,36 @@
           h('a', { class: 'btn', href: 'https://wa.me/?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'Poslať cez WhatsApp'),
           h('a', { class: 'btn', href: `mailto:?subject=${encodeURIComponent('Pozvánka na svadbu ' + d.names.a + ' a ' + d.names.b)}&body=${encodeURIComponent(msg)}` }, 'Poslať e-mailom'),
           tbtn),
-        st.mode === 'local' ? h('p', { class: 'hint2' }, 'Ukážkový režim: odkaz zatiaľ funguje iba v tomto prehliadači. Po napojení Supabase bude fungovať pre všetkých hostí.') : null),
+        W.published ? null : h('p', { class: 'hint2' }, 'Stránka zatiaľ nie je zverejnená. Kým ju nezverejníte, hostia ju neuvidia a nemôžu odpovedať.')),
       h('div', { class: 'qr' }, h('h3', {}, 'QR kód na pozvánky'), qr, dl)));
+
+    const pub = h('button', { type: 'button', class: W.published ? 'btn ghost' : 'btn main' }, W.published ? 'Skryť stránku' : 'Zverejniť stránku');
+    pub.onclick = async () => {
+      if (dirty) { setSt('Najprv uložte zmeny.', 'warn'); return; }
+      pub.disabled = true;
+      try { await st.setPublished(W.id, !W.published); W.published = !W.published; setSt(W.published ? 'Stránka je zverejnená' : 'Stránka je skrytá', 'ok'); buildShare(); updHead(); }
+      catch (e) { setSt(e.message, 'err'); pub.disabled = false; }
+    };
+    wrap.append(h('div', { class: 'panel' },
+      h('h3', {}, 'Zverejnenie'),
+      h('p', { class: 'hint2' }, W.published
+        ? 'Stránka je zverejnená. Otvorí ju každý, kto má odkaz, a hostia môžu potvrdzovať účasť.'
+        : 'Stránka je koncept. Vidíte ju iba vy po prihlásení.'),
+      h('div', { class: 'pubrow' }, h('span', { class: 'pill' + (W.published ? ' on' : '') }, W.published ? 'Zverejnená' : 'Koncept'), pub)));
+
+    wrap.append(h('div', { class: 'panel dz' },
+      h('h3', {}, 'Odstrániť pozvánku'),
+      h('p', { class: 'hint2' }, 'Natrvalo odstráni stránku, nahrané fotky a všetky odpovede hostí. Nedá sa to vrátiť.'),
+      h('div', {}, confirmBtn('Odstrániť pozvánku', 'Naozaj natrvalo odstrániť?', 'btn small danger', async () => {
+        try { await st.remove(W.id, W.data); dirty = false; navigate('/admin'); }
+        catch (e) { setSt(e.message, 'err'); }
+      }))));
+
     T.append(wrap);
-    if (window.QRCode) new QRCode(qr, { text: link, width: 400, height: 400, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M });
-    else qr.replaceWith(h('p', { class: 'hint2' }, 'QR kód sa nepodarilo vytvoriť, chýba pripojenie na internet.'));
+    const canvas = h('canvas');
+    qr.append(canvas);
+    QRCode.toCanvas(canvas, link, { width: 400, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } })
+      .catch(() => qr.replaceWith(h('p', { class: 'hint2' }, 'QR kód sa nepodarilo vytvoriť.')));
   }
 
   /* ---------- hostia ---------- */
@@ -319,7 +413,7 @@
         h('td', { class: 'full', 'data-l': 'Poznámka' }, r.note || '–'),
         h('td', { class: 'nowrap', 'data-l': 'Prijaté' }, new Date(r.created_at).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })),
         h('td', { class: 'act' }, confirmBtn('Zmazať', 'Naozaj?', 'btn small ghost', async () => {
-          try { await st.deleteRsvp(W.id, r.id); rsvps = rsvps.filter(x => x.id !== r.id); drawGuests(); } catch (e) { setSt(e.message, 'err'); }
+          try { await st.deleteRsvp(r.id); rsvps = rsvps.filter(x => x.id !== r.id); drawGuests(); } catch (e) { setSt(e.message, 'err'); }
         })))));
     };
     search.oninput = () => { gSearch = search.value; drawRows(); };
@@ -341,71 +435,52 @@
 
   /* ---------- karty ---------- */
   function tab(name) {
-    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + name));
+    root.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+    root.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + name));
+    history.replaceState({}, '', `/admin/${W.id}${name === 'obsah' ? '' : '?tab=' + name}`);
     if (name === 'hostia') loadGuests();
     scrollTo(0, 0);
   }
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
+  root.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
 
-  /* ---------- prihlásenie ---------- */
-  function showLogin() {
-    $('#adm').hidden = true; $('#login').hidden = false;
-    const box = $('#lfields'); box.innerHTML = '';
-    const msg = $('#lmsg');
-    if (st.mode === 'local') {
-      box.append(h('label', { class: 'fld', for: 'lp' }, 'Heslo', h('input', { id: 'lp', type: 'password', autocomplete: 'current-password' })),
-        h('p', { class: 'hint2' }, `Ukážkový režim, heslo je „${(window.SV_CONFIG || {}).DEMO_PASSWORD || 'demo'}“. Všetko sa ukladá iba v tomto prehliadači.`));
-    } else {
-      box.append(h('label', { class: 'fld', for: 'le' }, 'E-mail', h('input', { id: 'le', type: 'email', autocomplete: 'email' })),
-        h('p', { class: 'hint2' }, 'Pošleme Vám odkaz, cez ktorý sa prihlásite bez hesla.'));
-    }
-    $('#lf').onsubmit = async e => {
-      e.preventDefault(); msg.className = 'lmsg'; msg.textContent = '';
-      const btn = $('#lbtn'); btn.disabled = true;
-      try {
-        if (st.mode === 'local') { await st.login({ password: $('#lp').value }); await openEditor(); }
-        else {
-          const email = $('#le').value.trim(); if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Zadajte platný e-mail.');
-          await st.login({ email }); msg.className = 'lmsg ok'; msg.textContent = 'Hotovo. Skontrolujte e-mail a kliknite na odkaz na prihlásenie.';
-        }
-      } catch (err) { msg.className = 'lmsg err'; msg.textContent = err.message; }
-      finally { btn.disabled = false; }
-    };
-    ($('#lp') || $('#le')).focus();
+  /* ---------- hlavička ---------- */
+  function updHead() {
+    const n = `${W.data.names.a} & ${W.data.names.b}`;
+    document.title = `${n} – editor – ÁNO, prídem`;
+    $('#wname').textContent = n;
+    const v = $('#viewlink'); v.href = '/' + W.slug;
   }
 
-  async function openEditor() {
-    const mine = await st.loadMine();
-    W = mine ? { id: mine.id, slug: mine.slug, data: SV.fill(mine.data, SV.defaults()) } : { id: null, slug: '', data: SV.defaults() };
-    $('#login').hidden = true; $('#adm').hidden = false;
-    const mn = $('#modeNote');
-    mn.hidden = st.mode !== 'local';
-    mn.textContent = 'Ukážkový režim: obsah aj odpovede hostí sa ukladajú iba v tomto prehliadači. Ostrý režim zapnete vyplnením údajov Supabase v súbore config.js.';
-    buildForms(); buildShare(); drawGuests(); post();
-    setSt(mine ? 'Uložené' : 'Nová stránka, zatiaľ neuložená', mine ? 'ok' : 'warn');
-    dirty = false;
-    if (mine) loadGuests();
-  }
+  /* ---------- spustenie ---------- */
+  buildForms(); buildShare(); drawGuests(); updHead(); post();
+  setSt(W.published ? 'Uložené' : 'Uložené, zatiaľ nezverejnené', 'ok');
+  loadGuests();
+  const startTab = new URLSearchParams(location.search).get('tab');
+  if (startTab && $('#tab-' + startTab)) tab(startTab);
 
   $('#save').addEventListener('click', save);
   $('#out').addEventListener('click', async () => {
     if (dirty) { setSt('Najprv uložte zmeny, alebo kliknite znova na Odhlásiť.', 'warn'); dirty = false; return; }
-    await st.logout(); showLogin();
+    await supabase.auth.signOut(); navigate('/');
   });
+  $('#back').addEventListener('click', e => {
+    if (dirty && !confirm('Máte neuložené zmeny. Naozaj odísť?')) { e.preventDefault(); e.stopPropagation(); }
+    else dirty = false;
+  }, true);
   addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (!$('#adm').hidden) save(); }
-    if (e.key === 'Escape') { closeModal(); document.body.classList.remove('showpv'); }
-  });
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); }
+    if (e.key === 'Escape') { closeModal(); root.classList.remove('showpv'); }
+  }, sig);
   $('#mcopy').addEventListener('click', e => copy($('#mlink').value, e.currentTarget));
   $('#mclose').addEventListener('click', closeModal);
   $('#mshare').addEventListener('click', () => { closeModal(); tab('zdielat'); });
+  $('#mpub').addEventListener('click', async () => {
+    try { await st.setPublished(W.id, true); W.published = true; closeModal(); buildShare(); updHead(); setSt('Stránka je zverejnená', 'ok'); }
+    catch (e) { setSt(e.message, 'err'); }
+  });
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-  $('#pvbtn').addEventListener('click', () => { document.body.classList.add('showpv'); post(); });
-  $('#pvclose').addEventListener('click', () => document.body.classList.remove('showpv'));
+  $('#pvbtn').addEventListener('click', () => { root.classList.add('showpv'); post(); });
+  $('#pvclose').addEventListener('click', () => root.classList.remove('showpv'));
 
-  (async () => {
-    try { (await st.session()) ? await openEditor() : showLogin(); }
-    catch (e) { showLogin(); $('#lmsg').textContent = e.message; }
-  })();
+  return () => ac.abort();
 }

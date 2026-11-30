@@ -1,6 +1,6 @@
 // Predvolený obsah novej svadobnej stránky. Pár si ho v administrácii prepíše.
-window.SV = window.SV || {};
-SV.defaults = () => ({
+export const defaults = () => ({
+  theme: 'noir',
   names: { a: 'Jozef', b: 'Ivana' },
   invite: 'Pozývame ťa\nna našu svadbu',
   date: '2027-09-18',
@@ -85,10 +85,10 @@ SV.defaults = () => ({
 });
 
 // Doplní chýbajúce kľúče z predvolených hodnôt (pri starších uložených dátach).
-SV.fill = function fill(t, s) {
+export function fill(t, s) {
   for (const k in s) {
     if (t[k] === undefined) t[k] = structuredClone(s[k]);
     else if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k]) && t[k] && typeof t[k] === 'object') fill(t[k], s[k]);
   }
   return t;
-};
+}
