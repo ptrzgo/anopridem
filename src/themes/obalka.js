@@ -171,7 +171,7 @@ ${M.co.footnote ? `<p style="--k:2">${br(M.co.footnote)}</p>` : ''}
     mbtn.classList.toggle('show', p > 0.95);
     void W;
   }
-  R.on(seal, 'click', () => { const top = intro.offsetTop + intro.offsetHeight - innerHeight; scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' }); });
+  R.on(seal, 'click', () => { const top = intro.offsetTop + intro.offsetHeight - innerHeight; R.glide(top, 4800); });
 
   R.countdown(M, (D, H, Mi) => {
     $('cd').innerHTML = `<div><b>${D}</b><span>${plural(D, 'deň', 'dni', 'dní')}</span></div><div><b>${H}</b><span>${plural(H, 'hodina', 'hodiny', 'hodín')}</span></div><div><b>${Mi}</b><span>${plural(Mi, 'minúta', 'minúty', 'minút')}</span></div>`;

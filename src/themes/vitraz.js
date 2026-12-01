@@ -197,7 +197,7 @@ ${M.co.footnote ? `<p class="rv">${br(M.co.footnote)}</p>` : ''}
     cue.style.opacity = 1 - cl(p, 0, 0.06);
     mbtn.classList.toggle('show', p > 0.95);
   }
-  R.on(opener, 'click', () => scrollTo({ top: intro.offsetTop + intro.offsetHeight - innerHeight, behavior: reduce ? 'auto' : 'smooth' }));
+  R.on(opener, 'click', () => R.glide(intro.offsetTop + intro.offsetHeight - innerHeight, 6500));
 
   R.countdown(M, (Dd, Hh, Mi) => {
     $('cd').innerHTML = [[Dd, 'deň', 'dni', 'dní'], [Hh, 'hodina', 'hodiny', 'hodín'], [Mi, 'minúta', 'minúty', 'minút']]

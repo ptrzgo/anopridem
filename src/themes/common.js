@@ -122,6 +122,26 @@ export function runtime(root, opts) {
     every: (fn, ms) => { fn(); timers.push(setInterval(fn, ms)); },
     later: (fn, ms) => timers.push(setTimeout(fn, ms)),
     observe: (o) => { observers.push(o); return o; },
+    // pomalé, plynulé posunutie (napr. po kliknutí na „otvoriť“); zastaví ho koliesko, dotyk alebo klávesa
+    glide(top, ms = 5000) {
+      if (reduce) { scrollTo({ top, behavior: 'instant' }); return; }
+      const from = scrollY, dist = top - from, t0 = performance.now();
+      if (Math.abs(dist) < 2) return;
+      let stop = false;
+      const halt = () => { stop = true; off.abort(); };
+      const off = new AbortController();
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => addEventListener(ev, halt, { passive: true, signal: off.signal }));
+      ac.signal.addEventListener('abort', halt);
+      const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
+      const step = (now) => {
+        if (stop || !alive) return;
+        const t = Math.min(1, (now - t0) / ms);
+        scrollTo({ top: from + dist * ease(t), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(step); else off.abort();
+      };
+      // klik, ktorý animáciu spustil, ju nesmie hneď zastaviť
+      setTimeout(() => requestAnimationFrame(step), 0);
+    },
     loop: (fn) => { const step = () => { if (!alive) return; fn(); requestAnimationFrame(step); }; requestAnimationFrame(step); },
     // posúvanie: zavolá frame pri scrolle a zmene veľkosti
     onScroll(frame) {
