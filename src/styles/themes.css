@@ -38,8 +38,9 @@
 .sw-artdeco {
   background: linear-gradient(100deg, #b8655c 0%, #e9a394 30%, #f6c9bb 45%, #c97a6f 70%, #f6ebe8 70%);
 }
-.sw-balicek {
-  background: linear-gradient(90deg, transparent 43%, #e2cba4 43%, #f3e4c8 50%, #c3a57a 57%, transparent 57%), linear-gradient(135deg, #9fae9a 50%, #f3dcd6 50%);
+.sw-vitraz {
+  background: conic-gradient(from 45deg, #7d3445 0 25%, #4f6f8f 0 50%, #d3a24a 0 75%, #55704b 0);
+  box-shadow: inset 0 0 0 2px #2a2124;
 }
 .sw-obalka {
   background: linear-gradient(135deg, #a9bdd1 50%, #fff 50%);
