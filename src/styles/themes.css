@@ -42,6 +42,10 @@
   background: conic-gradient(from 45deg, #7d3445 0 25%, #4f6f8f 0 50%, #d3a24a 0 75%, #55704b 0);
   box-shadow: inset 0 0 0 2px #2a2124;
 }
+.sw-opona {
+  background: repeating-linear-gradient(90deg, #5e1528 0 4px, #a9435a 4px 7px, #8e2f45 7px 10px);
+  box-shadow: inset 0 -5px 0 #c9a35f;
+}
 .sw-obalka {
   background: linear-gradient(135deg, #a9bdd1 50%, #fff 50%);
 }

@@ -12,6 +12,7 @@ import './styles/smaragd.css';
 import './styles/artdeco.css';
 import './styles/obalka.css';
 import './styles/vitraz.css';
+import './styles/opona.css';
 import './styles/editor.css';
 
 import { defineRoutes, startRouter } from './router.js';
