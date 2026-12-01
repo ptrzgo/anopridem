@@ -135,7 +135,7 @@ ${M.co.footnote ? `<p class="rv">${br(M.co.footnote)}</p>` : ''}
   const face = (cls, w, h, tf) => `<div class="f ${cls}" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:${tf}"></div>`;
   let tissue = [];
   function build() {
-    W = Math.min(innerWidth * 0.62, 300);
+    W = Math.min(innerWidth * 0.56, 290);
     D = W * 0.92; H = W * 0.56; L = H * 0.3;
     const hw = W / 2, hd = D / 2, hh = H / 2;
     body.innerHTML =
@@ -147,7 +147,7 @@ ${M.co.footnote ? `<p class="rv">${br(M.co.footnote)}</p>` : ''}
       face('front', W, H, `translateZ(${hd}px)`);
     const lw = W + 8, ld = D + 8, ly = -hh - L * 0.32;
     lid.innerHTML =
-      face('ltop', lw, ld, `translateY(${ly - L / 2}px) rotateX(90deg)`) +
+      face('ltop', lw + 2, ld + 2, `translateY(${ly - L / 2 + 0.5}px) rotateX(90deg)`) +
       face('lside lback', lw, L, `translateY(${ly}px) translateZ(${-ld / 2}px) rotateY(180deg)`) +
       face('lside lleft', ld, L, `translateY(${ly}px) translateX(${-lw / 2}px) rotateY(-90deg)`) +
       face('lside lright', ld, L, `translateY(${ly}px) translateX(${lw / 2}px) rotateY(90deg)`) +
