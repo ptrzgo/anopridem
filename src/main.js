@@ -11,6 +11,7 @@ import './styles/boho.css';
 import './styles/smaragd.css';
 import './styles/artdeco.css';
 import './styles/obalka.css';
+import './styles/balicek.css';
 import './styles/editor.css';
 
 import { defineRoutes, startRouter } from './router.js';

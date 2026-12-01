@@ -1,0 +1,259 @@
+/* Motív Balíček: šalviová krabica, šampanská saténová mašľa, ružový hodvábny papier. */
+.t-balicek {
+  --bg: #f8f4ec;
+  --bg2: #f1ebe0;
+  --ink: #3e443b;
+  --soft: #7d8377;
+  --sage: #9fae9a;
+  --sage2: #7f907a;
+  --sage3: #63735f;
+  --gold: #cbb085;
+  --gold2: #e2cba4;
+  --blush: #f3dcd6;
+  --blush2: #d8b4aa;
+  background: var(--bg);
+  color: var(--ink);
+  font: 300 16px/1.75 'Jost', system-ui, sans-serif;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+.t-balicek * { box-sizing: border-box; }
+.t-balicek .col { max-width: 640px; margin: 0 auto; padding: 0 24px; position: relative; }
+.t-balicek .c { text-align: center; }
+.t-balicek p { margin: 0; }
+
+/* ---------- úvod: krabica ---------- */
+.t-balicek .bk-intro { position: relative; height: 340svh; }
+.t-balicek .bk-scene {
+  position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(90% 70% at 50% 42%, #fffdf8 0%, var(--bg) 55%, #ece3d4 100%);
+}
+.t-balicek .bk-scene::before {
+  content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(#d9cbb0 0.7px, transparent 0.8px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(70% 60% at 50% 45%, transparent 40%, #000 100%);
+}
+.t-balicek .bk-world {
+  --rib: 1;
+  position: absolute; left: 50%; top: 54%; width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(-30deg);
+}
+.t-balicek .bk-scene { perspective: 1300px; }
+.t-balicek .bk-body, .t-balicek .bk-lid { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.t-balicek .f { position: absolute; left: 0; top: 0; backface-visibility: visible; }
+.t-balicek .f.front { background: linear-gradient(180deg, #a9b8a4, #8fa08a); }
+.t-balicek .f.side { background: linear-gradient(180deg, #93a48e, #7b8c76); }
+.t-balicek .f.right { filter: brightness(.86); }
+.t-balicek .f.back { background: linear-gradient(180deg, #6f806a, #5f6f5b); }
+.t-balicek .f.floor { background: #5b6a57; }
+/* saténová stuha na stenách */
+.t-balicek .f.front::after, .t-balicek .f.side::after, .t-balicek .lside::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 15%; transform: translateX(-50%);
+  background: linear-gradient(90deg, #c3a57a, #f3e4c8 45%, #dcc29a 60%, #b99a6e);
+  opacity: var(--rib); box-shadow: 0 0 6px #00000018;
+}
+.t-balicek .f.ltop { background: linear-gradient(135deg, #c1ceba, #a5b5a0); }
+.t-balicek .f.ltop::before, .t-balicek .f.ltop::after {
+  content: ''; position: absolute; opacity: var(--rib);
+  background: linear-gradient(90deg, #c3a57a, #f3e4c8 45%, #dcc29a 60%, #b99a6e);
+}
+.t-balicek .f.ltop::before { top: 0; bottom: 0; left: 50%; width: 15%; transform: translateX(-50%); }
+.t-balicek .f.ltop::after { left: 0; right: 0; top: 50%; height: 15%; transform: translateY(-50%); background: linear-gradient(180deg, #c3a57a, #f3e4c8 45%, #dcc29a 60%, #b99a6e); }
+.t-balicek .lside { background: linear-gradient(180deg, #b3c2ad, #98a993); }
+.t-balicek .lleft, .t-balicek .lright { filter: brightness(.88); }
+/* hodvábny papier */
+.t-balicek .tis {
+  position: absolute; left: 0; top: 0; transform-origin: 50% 100%;
+  background: linear-gradient(170deg, #fbeeea 0%, #f3dcd6 55%, #e9c8c0 100%);
+  clip-path: polygon(4% 34%, 14% 12%, 26% 26%, 38% 4%, 52% 22%, 64% 2%, 76% 20%, 90% 8%, 97% 30%, 100% 100%, 0 100%);
+  will-change: transform;
+}
+.t-balicek .tis.t2 { background: linear-gradient(190deg, #fff7f4 0%, #f6e3de 60%, #ecd0c9 100%); clip-path: polygon(2% 20%, 16% 4%, 28% 22%, 42% 6%, 56% 26%, 70% 6%, 82% 24%, 96% 10%, 100% 34%, 100% 100%, 0 100%); }
+/* pozvánka v krabici */
+.t-balicek .bk-inv {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  background: #fffdf8; border-radius: 2px;
+  box-shadow: 0 1px 0 #fff inset, 0 18px 40px -22px #3e443b80;
+  display: grid; place-content: center; text-align: center; padding: 14px;
+  will-change: transform; transform-origin: 50% 50%;
+}
+.t-balicek .bk-inv::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--gold2); pointer-events: none; }
+.t-balicek .bk-inv::after { content: ''; position: absolute; inset: 12px; border: 1px solid #efe5d3; pointer-events: none; }
+.t-balicek .bk-inv .i1 { font: 400 8px/1.6 'Jost', sans-serif; letter-spacing: .42em; text-transform: uppercase; color: var(--soft); }
+.t-balicek .bk-inv .i2 { font: 400 clamp(26px, 8vw, 40px)/1.05 'Great Vibes', cursive; color: var(--sage3); margin: 4px 0; }
+.t-balicek .bk-inv .i2 i { font: italic 400 .6em 'Cormorant Garamond', serif; color: var(--gold); }
+.t-balicek .bk-inv .i3 { font: 400 11px 'Marcellus', serif; letter-spacing: .32em; }
+.t-balicek .bk-inv .i4 { font: 300 9px 'Jost', sans-serif; letter-spacing: .16em; color: var(--soft); margin-top: 2px; }
+.t-balicek .bk-inv .tag-hole { display: none; }
+/* mašľa, tieň, visačka */
+.t-balicek .bk-bow {
+  position: absolute; left: 50%; top: 30%; width: min(42vw, 190px); z-index: 4; cursor: pointer;
+  filter: drop-shadow(0 6px 8px #5a4a2a33); will-change: opacity;
+}
+.t-balicek .bk-bow svg { display: block; width: 100%; overflow: visible; }
+.t-balicek .bk-bow g { transform-box: fill-box; transform-origin: 50% 80%; will-change: transform; }
+.t-balicek .bk-shadow {
+  position: absolute; left: 50%; top: calc(54% + min(62vw, 300px) * 0.42); width: min(80vw, 380px); height: 60px; margin-left: calc(min(80vw, 380px) / -2);
+  border-radius: 50%; background: radial-gradient(closest-side, #3e443b40, transparent); filter: blur(8px); z-index: 0;
+}
+.t-balicek .bk-tagbtn {
+  position: absolute; left: calc(50% + min(62vw, 300px) * 0.36); top: calc(54% + min(62vw, 300px) * 0.08); z-index: 5;
+  border: 0; padding: 0; background: none; cursor: pointer; transform: rotate(9deg); transform-origin: 0 0;
+  animation: balicek-swing 4s ease-in-out infinite;
+}
+.t-balicek .bk-tagbtn::before { content: ''; position: absolute; left: 6px; top: -38px; width: 1px; height: 46px; background: #b99a6e; transform: rotate(-24deg); transform-origin: bottom; }
+.t-balicek .tagp {
+  position: relative; display: grid; place-items: center; width: 76px; height: 46px; padding-left: 12px;
+  background: #fffaf0; color: var(--sage3);
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 16% 100%, 0 50%);
+  box-shadow: inset 0 0 0 1px #e7d7b8;
+}
+.t-balicek .tagp::before { content: ''; position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px #c9b28a; }
+.t-balicek .tagp b { font: 400 22px/1 'Great Vibes', cursive; font-weight: 400; }
+.t-balicek .tagp small { font: 400 7px 'Jost', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); margin-top: -4px; }
+.t-balicek .bk-tagbtn:focus-visible { outline: 2px solid var(--sage3); outline-offset: 4px; }
+@keyframes balicek-swing { 50% { transform: rotate(3deg); } }
+.t-balicek .bk-conf { position: absolute; left: 50%; top: 46%; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.t-balicek .bk-conf i { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.t-balicek .bk-cue {
+  position: absolute; bottom: 24px; left: 0; right: 0; display: grid; justify-items: center; gap: 8px;
+  font: 400 11px 'Jost', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--soft);
+}
+.t-balicek .bk-cue i { width: 1px; height: 34px; background: var(--gold); transform-origin: top; animation: balicek-cue 2s infinite; }
+@keyframes balicek-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- menu ---------- */
+.t-balicek .mbtn {
+  position: fixed; z-index: 40; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--gold); background: #fffdf8; cursor: pointer; display: grid; place-items: center;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+.t-balicek .mbtn.show { opacity: 1; pointer-events: auto; }
+.t-balicek .mbtn i, .t-balicek .mbtn i::before { display: block; width: 18px; height: 1px; background: var(--sage3); position: relative; transition: .3s; }
+.t-balicek .mbtn i::before { content: ''; position: absolute; left: 0; top: 6px; }
+.t-balicek .mbtn i { top: -3px; }
+.t-balicek .mbtn[aria-expanded='true'] i { transform: rotate(45deg); top: 0; }
+.t-balicek .mbtn[aria-expanded='true'] i::before { transform: rotate(-90deg); top: 0; }
+.t-balicek .menu {
+  position: fixed; inset: 0; z-index: 39; background: var(--bg); display: grid; place-content: center; text-align: center; gap: 4px;
+  clip-path: circle(0 at calc(100% - 38px) 38px); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1);
+}
+.t-balicek .menu.on { clip-path: circle(150% at calc(100% - 38px) 38px); }
+.t-balicek .menu a { font: 400 clamp(20px, 6vw, 28px)/1.9 'Marcellus', serif; letter-spacing: .08em; color: var(--ink); text-decoration: none; opacity: 0; transition: opacity .5s; }
+.t-balicek .menu.on a { opacity: 1; }
+.t-balicek .menu a:hover { color: var(--sage3); }
+
+/* ---------- obsah ---------- */
+.t-balicek .bk-sec { position: relative; padding: 96px 0; }
+.t-balicek .bk-sec.alt { background: var(--bg2); }
+.t-balicek .bk-sec.alt::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: linear-gradient(90deg, transparent, #e2cba455 20%, #e2cba4aa 50%, #e2cba455 80%, transparent);
+}
+.t-balicek .bk-sprig { display: block; width: 110px; height: 55px; margin: 0 auto 18px; }
+.t-balicek .bk-kick { font: 400 12px/1.8 'Jost', sans-serif; letter-spacing: .36em; text-transform: uppercase; color: var(--soft); }
+.t-balicek .bk-h2 { margin: 0 0 18px; font: 400 clamp(26px, 6.4vw, 36px)/1.15 'Marcellus', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); text-align: center; }
+.t-balicek .bk-h2 .scr { display: block; font: 400 clamp(38px, 10vw, 54px)/1 'Great Vibes', cursive; letter-spacing: 0; text-transform: none; color: var(--gold); margin-bottom: -4px; }
+.t-balicek .lead { color: var(--soft); max-width: 520px; margin: 0 auto; }
+.t-balicek .bk-date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; max-width: 360px; margin: 28px auto 10px; }
+.t-balicek .bk-date span { font: 400 13px 'Jost', sans-serif; letter-spacing: .26em; text-transform: uppercase; padding: 8px 0; border-block: 1px solid var(--gold2); }
+.t-balicek .bk-date b { font: 400 72px/1 'Marcellus', serif; color: var(--sage3); }
+.t-balicek .bk-place { margin-top: 26px; font: 400 20px 'Marcellus', serif; letter-spacing: .06em; }
+.t-balicek .bk-place small { display: block; font: 400 11px 'Jost', sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--soft); }
+
+.t-balicek .bk-story { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 22px; }
+.t-balicek .bk-story li { display: grid; grid-template-columns: 86px 1fr; gap: 20px; align-items: baseline; padding-bottom: 22px; border-bottom: 1px dashed #d9cbb0; }
+.t-balicek .bk-story b { font: 400 26px 'Marcellus', serif; color: var(--sage3); }
+.t-balicek .bk-story p { color: var(--soft); }
+
+/* odpočet ako visačky */
+.t-balicek .bk-cd { display: flex; justify-content: center; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+.t-balicek .tag {
+  position: relative; width: 104px; padding: 26px 8px 16px; background: #fffdf8; text-align: center;
+  clip-path: polygon(0 14%, 50% 0, 100% 14%, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 1px #e7d7b8;
+}
+.t-balicek .tag:nth-child(2) { transform: translateY(10px) rotate(2deg); }
+.t-balicek .tag:nth-child(1) { transform: rotate(-2deg); }
+.t-balicek .tag .tag-hole { position: absolute; left: 50%; top: 10px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px #c9b28a; }
+.t-balicek .tag b { display: block; font: 400 40px/1 'Marcellus', serif; color: var(--sage3); }
+.t-balicek .tag span { font: 400 11px 'Jost', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
+
+/* RSVP */
+.t-balicek .bk-form { position: relative; margin-top: 34px; background: #fffdf8; padding: 46px 26px 32px; box-shadow: 0 24px 50px -36px #3e443b80, inset 0 0 0 1px #efe5d3; overflow: hidden; }
+.t-balicek .bk-form .rib { position: absolute; top: 22px; right: -42px; width: 160px; height: 18px; transform: rotate(45deg); background: linear-gradient(180deg, #c3a57a, #f3e4c8 45%, #dcc29a 60%, #b99a6e); box-shadow: 0 2px 6px #0000001a; }
+.t-balicek .bk-form h3 { margin: 0; text-align: center; font: 400 22px 'Marcellus', serif; letter-spacing: .06em; }
+.t-balicek .bk-form .when { text-align: center; color: var(--soft); margin: 4px 0 24px; font-size: 14px; }
+.t-balicek .fld { display: block; margin-bottom: 18px; }
+.t-balicek .fld span { display: block; font: 400 11px 'Jost', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.t-balicek .inp { width: 100%; font: 300 16px 'Jost', sans-serif; padding: 10px 2px; border: 0; border-bottom: 1px solid #d9cbb0; background: transparent; color: var(--ink); border-radius: 0; }
+.t-balicek .inp:focus { outline: none; border-bottom-color: var(--sage3); }
+.t-balicek textarea.inp { resize: vertical; min-height: 64px; }
+.t-balicek .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 22px; }
+.t-balicek .choice label { position: relative; cursor: pointer; }
+.t-balicek .choice input { position: absolute; opacity: 0; }
+.t-balicek .choice span { display: grid; place-items: center; min-height: 54px; text-align: center; padding: 10px 8px; border: 1px solid #d9cbb0; font: 400 13px 'Jost', sans-serif; letter-spacing: .06em; transition: .3s; }
+.t-balicek .choice input:checked + span { background: var(--sage3); border-color: var(--sage3); color: #fffdf8; }
+.t-balicek .choice input:focus-visible + span, .t-balicek .send:focus-visible, .t-balicek .inp:focus-visible, .t-balicek .gnav button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.t-balicek .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.t-balicek .send { width: 100%; min-height: 54px; border: 0; background: var(--sage3); color: #fffdf8; font: 400 13px 'Jost', sans-serif; letter-spacing: .34em; text-transform: uppercase; cursor: pointer; transition: background .3s; }
+.t-balicek .send:hover { background: #55644f; }
+.t-balicek .msg { min-height: 22px; font-size: 14px; margin-top: 8px; color: #a3483b; text-align: center; }
+.t-balicek .thanks { display: none; text-align: center; }
+.t-balicek .thanks.on { display: block; animation: balicek-fade .9s ease; }
+.t-balicek .thanks .scr { font: 400 48px/1 'Great Vibes', cursive; color: var(--gold); }
+.t-balicek .thanks h3 { margin-top: 6px; }
+@keyframes balicek-fade { from { opacity: 0; transform: translateY(12px); } }
+
+/* harmonogram: stuha so uzlíkmi */
+.t-balicek .bk-tl { position: relative; list-style: none; margin: 34px auto 0; padding: 0 0 0 44px; max-width: 420px; }
+.t-balicek .bk-tl .line { position: absolute; left: 14px; top: 6px; bottom: 6px; width: 6px; background: #ece2cf; border-radius: 3px; }
+.t-balicek .bk-tl .fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 3px; background: linear-gradient(90deg, #c3a57a, #f3e4c8 50%, #b99a6e); }
+.t-balicek .ev { position: relative; padding: 4px 0 30px; display: grid; grid-template-columns: 74px 1fr; align-items: baseline; gap: 12px; }
+.t-balicek .ev .knot { position: absolute; left: -38px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: #fffdf8; box-shadow: inset 0 0 0 1px var(--gold); transition: background .4s, transform .4s; }
+.t-balicek .ev.on .knot { background: var(--sage3); transform: scale(1.1); }
+.t-balicek .ev b { font: 400 24px 'Marcellus', serif; color: var(--sage3); }
+.t-balicek .ev span:last-child { font-size: 16px; }
+.t-balicek.js .ev { opacity: .35; transition: opacity .6s; }
+.t-balicek.js .ev.on { opacity: 1; }
+
+/* karty sekcií */
+.t-balicek .bk-cards { display: grid; gap: 16px; margin-top: 32px; text-align: left; }
+.t-balicek .bk-card { position: relative; background: #fffdf8; padding: 26px 24px 22px; box-shadow: inset 0 0 0 1px #efe5d3; }
+.t-balicek .bk-card::before { content: ''; position: absolute; left: 24px; top: -1px; width: 34px; height: 3px; background: var(--gold); }
+.t-balicek .bk-card h3 { margin: 0; font: 400 19px 'Marcellus', serif; letter-spacing: .06em; }
+.t-balicek .bk-card .k { font: italic 400 17px 'Cormorant Garamond', serif; color: var(--sage3); margin-top: 2px; }
+.t-balicek .bk-card p:last-child { color: var(--soft); margin-top: 8px; font-size: 15px; }
+
+/* galéria */
+.t-balicek .gal { display: grid; grid-auto-flow: column; grid-auto-columns: 64%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 32px -24px 0; padding: 10px 24px 16px; scrollbar-width: none; }
+.t-balicek .gal::-webkit-scrollbar { display: none; }
+.t-balicek .ga { position: relative; aspect-ratio: 3 / 4; scroll-snap-align: center; background: #fff; box-shadow: 0 18px 36px -26px #3e443b80, 0 0 0 8px #fffdf8; overflow: hidden; }
+.t-balicek .ga span { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; background: #fffdf8e6; font: 400 11px 'Jost', sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.t-balicek .gnav { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.t-balicek .gnav button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: transparent; color: var(--sage3); cursor: pointer; font-size: 16px; }
+
+/* pätička */
+.t-balicek .bk-foot { background: var(--sage3); color: #f8f4ec; }
+.t-balicek .bk-foot .bk-h2 .scr { color: var(--gold2); font-size: clamp(44px, 12vw, 64px); }
+.t-balicek .bk-foot p { color: #e9ece4; margin-top: 10px; }
+.t-balicek .bk-foot small { display: block; margin-top: 30px; font-size: 12px; letter-spacing: .14em; color: #d6dcd0; }
+.t-balicek .bk-bowsm { width: 120px; margin: 0 auto 10px; }
+.t-balicek .bk-bowsm svg { display: block; width: 100%; }
+
+/* objavovanie */
+.t-balicek.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+.t-balicek.js .rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 420px) {
+  .t-balicek .choice { grid-template-columns: 1fr; }
+  .t-balicek .tag { width: 92px; }
+  .t-balicek .tag b { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-balicek .bk-intro { height: 100svh; }
+  .t-balicek .bk-tagbtn, .t-balicek .bk-cue i { animation: none; }
+  .t-balicek.js .rv { opacity: 1; transform: none; transition: none; }
+}

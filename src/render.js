@@ -6,6 +6,7 @@ import { renderBoho } from './themes/boho.js';
 import { renderSmaragd } from './themes/smaragd.js';
 import { renderArtdeco } from './themes/artdeco.js';
 import { renderObalka } from './themes/obalka.js';
+import { renderBalicek } from './themes/balicek.js';
 
 export const THEMES = {
   noir: { name: 'Noir', tagline: 'Čiernobiely, veľká fotka, parallax' },
@@ -15,6 +16,7 @@ export const THEMES = {
   smaragd: { name: 'Smaragd', tagline: 'Smaragdová a zlatá, kreslené vetvičky' },
   artdeco: { name: 'Art deco', tagline: 'Ružové zlato, vejáre a oblúky' },
   obalka: { name: 'Obálka', tagline: 'Obálka s pečaťou, ktorá sa otvorí' },
+  balicek: { name: 'Balíček', tagline: 'Darček so saténovou mašľou, ktorý si hostia rozbalia' },
 };
 
 const RENDER = {
@@ -25,6 +27,7 @@ const RENDER = {
   smaragd: renderSmaragd,
   artdeco: renderArtdeco,
   obalka: renderObalka,
+  balicek: renderBalicek,
 };
 
 export function renderWedding(root, data, opts = {}) {
