@@ -46,6 +46,10 @@
   background: repeating-linear-gradient(90deg, #5e1528 0 4px, #a9435a 4px 7px, #8e2f45 7px 10px);
   box-shadow: inset 0 -5px 0 #c9a35f;
 }
+.sw-akvarel {
+  background: radial-gradient(circle at 35% 40%, #f1d6c9 0 22%, transparent 24%), radial-gradient(circle at 70% 65%, #8fa88a 0 20%, transparent 22%), #efede7;
+  box-shadow: inset 0 0 0 1px #8e968d;
+}
 .sw-obalka {
   background: linear-gradient(135deg, #a9bdd1 50%, #fff 50%);
 }

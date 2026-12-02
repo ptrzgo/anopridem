@@ -1,0 +1,207 @@
+/* Motív Akvarel: teplý sivobéžový papier, šalviová zelená, púdrová, tenké dvojité rámy. */
+@property --akb { syntax: '<number>'; inherits: true; initial-value: 1; }
+.t-akvarel {
+  --bg: #efede7;
+  --bg2: #e7e4dc;
+  --paper: #f7f5f0;
+  --ink: #56625a;
+  --soft: #7d877f;
+  --sage: #8fa88a;
+  --leaf: #4d6652;
+  --blush: #d9a48e;
+  --line: #8e968d;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 18px/1.7 'Cormorant Garamond', Georgia, serif;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+.t-akvarel * { box-sizing: border-box; }
+.t-akvarel .col { max-width: 640px; margin: 0 auto; padding: 0 22px; position: relative; }
+.t-akvarel .c { text-align: center; }
+.t-akvarel p { margin: 0; }
+
+/* ---------- akvarelové prvky ---------- */
+.t-akvarel .g {
+  transform-box: view-box;
+  opacity: clamp(0, calc((var(--akb) - var(--k)) * 5), 1);
+  transform: scale(calc(.3 + .7 * clamp(0, calc((var(--akb) - var(--k)) * 3.2), 1)));
+}
+.t-akvarel .ak-bq ellipse, .t-akvarel .ak-corner ellipse { mix-blend-mode: multiply; }
+
+/* ---------- úvod ---------- */
+.t-akvarel .ak-intro { position: relative; height: 330svh; }
+.t-akvarel .ak-scene {
+  --akb: 0; --ln: 0; --w: 0; --sh: .5;
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background:
+    radial-gradient(80% 60% at 50% 45%, #f4f2ec 0%, #ebe8e1 70%, #e2ded5 100%);
+}
+.t-akvarel .ak-scene::before {
+  content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.t-akvarel .ak-shadow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(var(--sh) * .22); pointer-events: none; animation: akvarel-sway 9s ease-in-out infinite alternate; transform-origin: 0 0; }
+@keyframes akvarel-sway { from { transform: rotate(-.8deg) translate(0, 0); } to { transform: rotate(.8deg) translate(8px, 4px); } }
+.t-akvarel .ak-comp {
+  --W: min(96vw, 440px, calc(78svh / 1.3));
+  position: absolute; left: 50%; top: 47%; width: var(--W); height: calc(var(--W) * 1.3);
+  transform: translate(-50%, -50%); will-change: transform;
+}
+.t-akvarel .ak-bq { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.t-akvarel .ak-hex {
+  position: absolute; left: 50%; top: 50%; width: 47.5%; height: 57.7%;
+  transform: translate(-50%, -50%); opacity: .25; will-change: transform, opacity;
+  filter: drop-shadow(0 14px 16px rgba(60, 58, 48, .18)) drop-shadow(0 2px 2px rgba(60, 58, 48, .12));
+}
+.t-akvarel .ak-hex::before {
+  content: ''; position: absolute; inset: 0;
+  clip-path: polygon(50% 0, 100% 15%, 100% 85%, 50% 100%, 0 85%, 0 15%);
+  background: linear-gradient(160deg, #fbfaf6, #efede6);
+}
+.t-akvarel .ak-hex .line { position: absolute; inset: 0; width: 100%; height: 100%; }
+.t-akvarel .ak-hex .line path { fill: none; stroke: #c9c8bd; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--ln)); vector-effect: non-scaling-stroke; }
+.t-akvarel .ak-hex .in { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 8%; }
+.t-akvarel .ak-hex .h1 { font: italic 400 clamp(11px, 3.2vw, 14px) 'Cormorant Garamond', serif; color: var(--soft); opacity: calc(var(--w) * 3); }
+.t-akvarel .ak-hex .h2 { font: 500 clamp(12px, 3.6vw, 16px)/1.6 'Cormorant Garamond', serif; letter-spacing: .38em; text-transform: uppercase; margin: 0 0 6% .38em; opacity: calc(var(--w) * 3); }
+.t-akvarel .ak-hex .nm { font: 400 clamp(30px, 9vw, 44px)/1.05 'Pinyon Script', cursive; color: #5f6e64; }
+.t-akvarel .ak-hex .and { font: italic 400 clamp(13px, 3.6vw, 17px) 'Cormorant Garamond', serif; color: var(--soft); }
+.t-akvarel .ak-hex .w1 { clip-path: inset(-20% calc((1 - clamp(0, var(--w) * 2.4, 1)) * 100%) -20% 0); }
+.t-akvarel .ak-hex .w2 { opacity: clamp(0, calc(var(--w) * 3 - 1.2), 1); }
+.t-akvarel .ak-hex .w3 { clip-path: inset(-20% calc((1 - clamp(0, calc(var(--w) * 2.4 - 1.2), 1)) * 100%) -20% 0); }
+.t-akvarel .ak-hex .dt { margin-top: 9%; font: 500 clamp(10px, 2.8vw, 12px) 'Montserrat', sans-serif; letter-spacing: .32em; color: var(--soft); opacity: clamp(0, calc(var(--w) * 3 - 2), 1); }
+.t-akvarel .ak-open {
+  position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 5; white-space: nowrap;
+  border: 1px solid var(--line); background: rgba(247, 245, 240, .85); color: var(--ink); padding: 11px 24px; cursor: pointer;
+  font: 500 11px 'Montserrat', sans-serif; letter-spacing: .28em; text-transform: uppercase; transition: background .3s;
+}
+.t-akvarel .ak-open:hover { background: #fff; }
+.t-akvarel .ak-open:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+.t-akvarel .ak-cue { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 5; display: grid; justify-items: center; gap: 6px; font: 500 9px 'Montserrat', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); }
+.t-akvarel .ak-cue i { width: 1px; height: 24px; background: var(--line); transform-origin: top; animation: akvarel-cue 2s infinite; }
+@keyframes akvarel-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- menu ---------- */
+.t-akvarel .mbtn { position: fixed; z-index: 40; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); cursor: pointer; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.t-akvarel .mbtn.show { opacity: 1; pointer-events: auto; }
+.t-akvarel .mbtn i, .t-akvarel .mbtn i::before { display: block; width: 18px; height: 1px; background: var(--ink); position: relative; transition: .3s; }
+.t-akvarel .mbtn i::before { content: ''; position: absolute; left: 0; top: 6px; }
+.t-akvarel .mbtn i { top: -3px; }
+.t-akvarel .mbtn[aria-expanded='true'] i { transform: rotate(45deg); top: 0; }
+.t-akvarel .mbtn[aria-expanded='true'] i::before { transform: rotate(-90deg); top: 0; }
+.t-akvarel .menu { position: fixed; inset: 0; z-index: 39; background: var(--paper); display: grid; place-content: center; text-align: center; gap: 2px; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.t-akvarel .menu.on { opacity: 1; pointer-events: auto; }
+.t-akvarel .menu a { font: 400 clamp(26px, 8vw, 34px)/1.5 'Pinyon Script', cursive; color: var(--ink); text-decoration: none; }
+.t-akvarel .menu a:hover { color: var(--blush); }
+
+/* ---------- obsah ---------- */
+.t-akvarel .ak-sec { position: relative; padding: 88px 0; }
+.t-akvarel .ak-sec.alt { background: var(--bg2); }
+.t-akvarel .ak-kick { font: 500 11px/1.9 'Montserrat', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); }
+.t-akvarel .ak-small { font: 500 9px/1.8 'Montserrat', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+.t-akvarel .ak-h2 { margin: 0 0 8px; font: 500 clamp(14px, 3.8vw, 17px)/1.4 'Montserrat', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); text-align: center; }
+.t-akvarel .ak-h2 .scr { display: block; font: 400 clamp(40px, 11vw, 56px)/1.15 'Pinyon Script', cursive; letter-spacing: 0; text-transform: none; color: #5f6e64; }
+.t-akvarel .ak-sprig { display: block; width: 120px; height: 20px; margin: 6px auto 22px; }
+.t-akvarel .lead { color: var(--soft); max-width: 520px; margin: 0 auto; font-size: 19px; }
+
+/* dvojitý rám s rohovými kyticami */
+.t-akvarel .ak-frame { position: relative; background: var(--paper); padding: 30px; box-shadow: 0 20px 40px -30px rgba(60, 58, 48, .35); }
+.t-akvarel .ak-frame::before, .t-akvarel .ak-frame::after { content: ''; position: absolute; border: 1px solid var(--line); pointer-events: none; z-index: 1; }
+.t-akvarel .ak-frame::before { inset: 28px 34px 34px 28px; }
+.t-akvarel .ak-frame::after { inset: 34px 28px 28px 34px; }
+.t-akvarel .ak-corner { position: absolute; width: min(58%, 270px); aspect-ratio: 1; z-index: 2; pointer-events: none; }
+.t-akvarel .ak-corner svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.t-akvarel .ak-corner.tr { right: -4px; top: -4px; }
+.t-akvarel .ak-corner.bl { left: -4px; bottom: -4px; transform: rotate(180deg); }
+.t-akvarel.js .ak-corner.rv { opacity: 1; transform: none; --akb: 0; transition: --akb 2.6s cubic-bezier(.3, .6, .3, 1); }
+.t-akvarel.js .ak-corner.bl.rv { transform: rotate(180deg); }
+.t-akvarel.js .ak-corner.rv.in { --akb: 1; }
+.t-akvarel .ak-body { position: relative; z-index: 3; padding: 70px 18px; }
+.t-akvarel .ak-names { margin: 20px 0 14px; display: grid; justify-items: center; font: 400 clamp(48px, 14vw, 72px)/1 'Pinyon Script', cursive; color: #5f6e64; }
+.t-akvarel .ak-names small { font: italic 400 22px/1.3 'Cormorant Garamond', serif; color: var(--soft); margin: -2px 0 0 -30%; }
+.t-akvarel .ak-names span:last-child { margin-left: 18%; }
+.t-akvarel .ak-date { margin-top: 24px; font: 500 clamp(13px, 3.8vw, 16px) 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.t-akvarel .ak-placeb { margin-top: 18px; font: 500 clamp(13px, 3.6vw, 15px) 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.t-akvarel .ak-follow { margin-top: 24px; font: 400 30px 'Pinyon Script', cursive; color: #5f6e64; }
+
+.t-akvarel .ak-story { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 22px; }
+.t-akvarel .ak-story li { display: grid; grid-template-columns: 74px 1fr; gap: 16px; align-items: baseline; }
+.t-akvarel .ak-story b { font: 400 34px/1 'Pinyon Script', cursive; color: var(--blush); }
+.t-akvarel .ak-story p { color: var(--soft); }
+
+/* odpočet v šesťuholníkoch */
+.t-akvarel .ak-cd { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+.t-akvarel .ak-cd .hx { position: relative; width: 96px; height: 126px; display: grid; place-content: center; text-align: center; filter: drop-shadow(0 10px 12px rgba(60, 58, 48, .14)); }
+.t-akvarel .ak-cd .hx::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(50% 0, 100% 15%, 100% 85%, 50% 100%, 0 85%, 0 15%); }
+.t-akvarel .ak-cd .hx.wide { width: 220px; }
+.t-akvarel .ak-cd b { font: 300 34px/1 'Cormorant Garamond', serif; color: var(--ink); }
+.t-akvarel .ak-cd span { font: 500 9px 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); margin-top: 6px; }
+
+/* RSVP */
+.t-akvarel .ak-formwrap { margin-top: 30px; }
+.t-akvarel .ak-form { position: relative; z-index: 3; padding: 64px 18px 40px; }
+.t-akvarel .ak-form h3 { margin: 0; text-align: center; font: 400 34px/1.15 'Pinyon Script', cursive; color: #5f6e64; }
+.t-akvarel .ak-form .when { text-align: center; color: var(--soft); margin: 6px 0 24px; font: 500 10px 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.t-akvarel .fld { display: block; margin-bottom: 18px; }
+.t-akvarel .fld span { display: block; font: 500 9px 'Montserrat', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+.t-akvarel .inp { width: 100%; font: 400 18px 'Cormorant Garamond', serif; padding: 8px 2px; border: 0; border-bottom: 1px solid #c9cbc2; background: transparent; color: var(--ink); border-radius: 0; }
+.t-akvarel .inp:focus { outline: none; border-bottom-color: var(--leaf); }
+.t-akvarel textarea.inp { resize: vertical; min-height: 64px; }
+.t-akvarel .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 22px; }
+.t-akvarel .choice label { position: relative; cursor: pointer; }
+.t-akvarel .choice input { position: absolute; opacity: 0; }
+.t-akvarel .choice span { display: grid; place-items: center; min-height: 54px; text-align: center; padding: 10px 8px; border: 1px solid #c9cbc2; font: 400 17px 'Cormorant Garamond', serif; transition: .3s; }
+.t-akvarel .choice input:checked + span { background: var(--leaf); border-color: var(--leaf); color: #f7f5f0; }
+.t-akvarel .choice input:focus-visible + span, .t-akvarel .send:focus-visible, .t-akvarel .inp:focus-visible, .t-akvarel .gnav button:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.t-akvarel .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.t-akvarel .send { width: 100%; min-height: 54px; border: 0; background: var(--ink); color: #f7f5f0; font: 500 11px 'Montserrat', sans-serif; letter-spacing: .26em; text-transform: uppercase; cursor: pointer; transition: background .3s; }
+.t-akvarel .send:hover { background: var(--leaf); }
+.t-akvarel .msg { min-height: 22px; font-size: 16px; margin-top: 8px; color: #9b2c1f; text-align: center; }
+.t-akvarel .thanks { display: none; text-align: center; }
+.t-akvarel .thanks.on { display: block; animation: akvarel-fade .9s ease; }
+.t-akvarel .thanks .scr { font: 400 52px/1 'Pinyon Script', cursive; color: #5f6e64; }
+@keyframes akvarel-fade { from { opacity: 0; transform: translateY(12px); } }
+
+/* harmonogram */
+.t-akvarel .ak-tl { list-style: none; margin: 10px auto 0; padding: 0; max-width: 420px; display: grid; gap: 18px; }
+.t-akvarel .ak-tl li { display: grid; justify-items: center; }
+.t-akvarel .ak-tl b { font: 500 13px 'Montserrat', sans-serif; letter-spacing: .26em; color: var(--blush); }
+.t-akvarel .ak-tl span { font-size: 21px; }
+.t-akvarel .ak-tl li + li::before { content: ''; width: 1px; height: 18px; background: var(--line); margin-bottom: 14px; opacity: .6; }
+
+/* karty */
+.t-akvarel .ak-cards { display: grid; gap: 16px; margin-top: 30px; text-align: left; }
+.t-akvarel .ak-card { position: relative; background: var(--paper); padding: 28px 28px 24px; }
+.t-akvarel .ak-card::before { content: ''; position: absolute; inset: 7px; border: 1px solid #cfd1c8; pointer-events: none; }
+.t-akvarel .ak-card h3 { margin: 0; font: 400 30px/1.1 'Pinyon Script', cursive; color: #5f6e64; }
+.t-akvarel .ak-card .k { font: 500 9px 'Montserrat', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-top: 4px; }
+.t-akvarel .ak-card p:last-child { color: var(--soft); margin-top: 8px; }
+
+/* galéria v šesťuholníkoch */
+.t-akvarel .gal { display: grid; grid-auto-flow: column; grid-auto-columns: 58%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 26px -22px 0; padding: 12px 22px 16px; scrollbar-width: none; }
+.t-akvarel .gal::-webkit-scrollbar { display: none; }
+.t-akvarel .ga { position: relative; aspect-ratio: 19 / 30; scroll-snap-align: center; clip-path: polygon(50% 0, 100% 15%, 100% 85%, 50% 100%, 0 85%, 0 15%); }
+.t-akvarel .ga span { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #fff; font: 400 26px 'Pinyon Script', cursive; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.t-akvarel .gnav { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.t-akvarel .gnav button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 16px; }
+
+/* pätička */
+.t-akvarel .ak-foot { padding-bottom: 40px; }
+.t-akvarel .ak-foot .ak-body p { color: var(--soft); margin-top: 10px; }
+.t-akvarel .ak-foot > .col > small { display: block; margin-top: 30px; font-size: 14px; color: var(--soft); }
+
+/* objavovanie */
+.t-akvarel.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+.t-akvarel.js .rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 420px) {
+  .t-akvarel .choice { grid-template-columns: 1fr; }
+  .t-akvarel .ak-cd { gap: 8px; }
+  .t-akvarel .ak-cd .hx { width: 88px; height: 116px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-akvarel .ak-intro { height: 100svh; }
+  .t-akvarel .ak-shadow, .t-akvarel .ak-cue i { animation: none; }
+  .t-akvarel.js .rv { opacity: 1; transform: none; transition: none; }
+  .t-akvarel.js .ak-corner.rv { --akb: 1; }
+}

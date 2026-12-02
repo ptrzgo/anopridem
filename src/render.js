@@ -8,6 +8,7 @@ import { renderArtdeco } from './themes/artdeco.js';
 import { renderObalka } from './themes/obalka.js';
 import { renderVitraz } from './themes/vitraz.js';
 import { renderOpona } from './themes/opona.js';
+import { renderAkvarel } from './themes/akvarel.js';
 
 export const THEMES = {
   noir: { name: 'Noir', tagline: 'Čiernobiely, veľká fotka, parallax' },
@@ -19,6 +20,7 @@ export const THEMES = {
   obalka: { name: 'Obálka', tagline: 'Obálka s pečaťou, ktorá sa otvorí' },
   vitraz: { name: 'Vitráž', tagline: 'Gotické okno z farebného skla, ktoré sa otvorí' },
   opona: { name: 'Opona', tagline: 'Divadelná premiéra so zamatovou oponou, ktorá sa zdvihne' },
+  akvarel: { name: 'Akvarel', tagline: 'Maľované kvety, ktoré rozkvitnú okolo kartičky' },
 };
 
 const RENDER = {
@@ -31,6 +33,7 @@ const RENDER = {
   obalka: renderObalka,
   vitraz: renderVitraz,
   opona: renderOpona,
+  akvarel: renderAkvarel,
 };
 
 export function renderWedding(root, data, opts = {}) {
