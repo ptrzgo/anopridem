@@ -13,6 +13,7 @@ const TEMPLATE = `<div class="ed">
       <button type="button" role="tab" data-tab="obsah" aria-selected="true">Obsah</button>
       <button type="button" role="tab" data-tab="hostia" aria-selected="false">Hostia <span id="gcount" class="badge" hidden></span></button>
       <button type="button" role="tab" data-tab="zdielat" aria-selected="false">Zdieľať</button>
+      <button type="button" role="tab" data-tab="poznamky" aria-selected="false">Poznámky</button>
     </nav>
     <div class="acts">
       <span id="st" class="st"></span>
@@ -35,6 +36,7 @@ const TEMPLATE = `<div class="ed">
     </section>
     <section id="tab-hostia" class="tab" aria-live="polite"></section>
     <section id="tab-zdielat" class="tab"></section>
+    <section id="tab-poznamky" class="tab"></section>
   </main>
 
   <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -433,12 +435,105 @@ export async function editorPage(app, { id }) {
     drawRows();
   }
 
+
+  /* ---------- poznámky (súkromné, ukladajú sa samé) ---------- */
+  let notes = null, nTimer, nSaving = false, nAgain = false, nPending = false;
+  const nid = () => Math.random().toString(36).slice(2, 10);
+  const nStatus = () => $('#nst');
+  function nSet(t, cls = '') { const s = nStatus(); if (s) { s.textContent = t; s.className = 'st ' + cls; } }
+  function nChanged() { nPending = true; nSet('Ukladám…'); clearTimeout(nTimer); nTimer = setTimeout(nSave, 700); }
+  async function nSave() {
+    if (!W.id || !notes) return;
+    if (nSaving) { nAgain = true; return; }
+    nSaving = true; nPending = false;
+    try { await st.saveNotes(W.id, notes); if (!nPending) nSet('Uložené', 'ok'); }
+    catch (e) { nPending = true; nSet('Nepodarilo sa uložiť: ' + e.message, 'err'); }
+    finally { nSaving = false; if (nAgain) { nAgain = false; nSave(); } }
+  }
+  addEventListener('beforeunload', e => { if (nSaving || nPending) { e.preventDefault(); e.returnValue = ''; } }, sig);
+
+  async function loadNotes() {
+    if (notes || !W.id) return drawNotes();
+    try { notes = await st.getNotes(W.id); } catch (e) { notes = null; drawNotes(e.message); return; }
+    drawNotes();
+  }
+
+  function autoGrow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+  function drawNotes(err) {
+    const T = $('#tab-poznamky'); T.innerHTML = '';
+    const wrap = h('div', { class: 'wrapc' }, h('div', { class: 'nhead' }, h('h2', {}, 'Poznámky'), h('span', { id: 'nst', class: 'st' })));
+    T.append(wrap);
+    if (!W.id) { wrap.append(h('div', { class: 'empty' }, 'Po uložení stránky si tu môžete písať poznámky a zoznamy úloh.')); return; }
+    if (err || !notes) { wrap.append(h('div', { class: 'empty' }, 'Poznámky sa nepodarilo načítať. ', h('button', { type: 'button', class: 'btn small', onclick: loadNotes }, 'Skúsiť znova'))); return; }
+    wrap.append(h('p', { class: 'hint2' }, 'Súkromné poznámky iba pre vás. Hostia ich nevidia. Všetko sa ukladá automaticky.'));
+
+    const add = (type) => {
+      notes.unshift({ id: nid(), type, title: '', text: '', items: type === 'list' ? [{ id: nid(), text: '', done: false }] : [] });
+      nChanged(); drawNotes();
+      $('#tab-poznamky .ncard input')?.focus();
+    };
+    wrap.append(h('div', { class: 'nadd' },
+      h('button', { type: 'button', class: 'btn main', onclick: () => add('note') }, '+ Nová poznámka'),
+      h('button', { type: 'button', class: 'btn', onclick: () => add('list') }, '+ Nový zoznam na odškrtávanie')));
+
+    if (!notes.length) { wrap.append(h('div', { class: 'empty' }, 'Zatiaľ tu nič nie je. Pridajte si prvú poznámku alebo zoznam vecí, ktoré treba vybaviť.')); return; }
+
+    const grid = h('div', { class: 'ngrid' });
+    notes.forEach((n, i) => grid.append(noteCard(n, i)));
+    wrap.append(grid);
+  }
+
+  function noteCard(n, i) {
+    const items = n.items || (n.items = []);
+    const title = h('input', { class: 'ntitle', placeholder: n.type === 'list' ? 'Názov zoznamu' : 'Nadpis', 'aria-label': 'Nadpis', value: n.title || '' });
+    title.addEventListener('input', () => { n.title = title.value; nChanged(); });
+    const text = h('textarea', { class: 'ntext', rows: 2, placeholder: n.type === 'list' ? 'Poznámka k zoznamu (nepovinné)' : 'Čo potrebujete…', 'aria-label': 'Text poznámky' });
+    text.value = n.text || '';
+    text.addEventListener('input', () => { n.text = text.value; autoGrow(text); nChanged(); });
+    requestAnimationFrame(() => autoGrow(text));
+
+    const done = items.filter(x => x.done).length;
+    const prog = items.length ? h('div', { class: 'nprog' }, h('div', { class: 'trk' }, h('i', { style: `width:${done / items.length * 100}%` })), h('small', {}, `${done} z ${items.length} vybavené`)) : null;
+
+    const listBox = h('div', { class: 'nlist' });
+    const drawList = () => {
+      listBox.innerHTML = '';
+      items.forEach((it, j) => {
+        const cb = h('input', { type: 'checkbox', checked: !!it.done, 'aria-label': 'Vybavené' });
+        cb.addEventListener('change', () => { it.done = cb.checked; nChanged(); drawNotes(); });
+        const inp = h('input', { class: 'nitem' + (it.done ? ' done' : ''), value: it.text || '', placeholder: 'Čo treba vybaviť', 'aria-label': 'Úloha' });
+        inp.addEventListener('input', () => { it.text = inp.value; nChanged(); });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); items.splice(j + 1, 0, { id: nid(), text: '', done: false }); nChanged(); drawList(); listBox.querySelectorAll('.nitem')[j + 1]?.focus(); }
+          if (e.key === 'Backspace' && !inp.value && items.length > 1) { e.preventDefault(); items.splice(j, 1); nChanged(); drawList(); listBox.querySelectorAll('.nitem')[Math.max(0, j - 1)]?.focus(); }
+        });
+        listBox.append(h('div', { class: 'nrow' }, cb, inp,
+          h('button', { type: 'button', class: 'ic del', title: 'Odstrániť položku', 'aria-label': 'Odstrániť položku', onclick: () => { items.splice(j, 1); nChanged(); drawNotes(); } }, '✕')));
+      });
+      listBox.append(h('button', { type: 'button', class: 'btn small ghost nplus', onclick: () => {
+        items.push({ id: nid(), text: '', done: false }); nChanged(); drawNotes();
+        const c = $('#tab-poznamky').querySelectorAll('.ncard')[i]; const all = c?.querySelectorAll('.nitem'); all?.[all.length - 1]?.focus();
+      } }, '+ Pridať položku na odškrtnutie'));
+    };
+    drawList();
+
+    const tools = h('div', { class: 'tools' },
+      h('button', { type: 'button', class: 'ic', title: 'Posunúť dopredu', 'aria-label': 'Posunúť dopredu', disabled: i === 0, onclick: () => { [notes[i - 1], notes[i]] = [notes[i], notes[i - 1]]; nChanged(); drawNotes(); } }, '←'),
+      h('button', { type: 'button', class: 'ic', title: 'Posunúť dozadu', 'aria-label': 'Posunúť dozadu', disabled: i === notes.length - 1, onclick: () => { [notes[i + 1], notes[i]] = [notes[i], notes[i + 1]]; nChanged(); drawNotes(); } }, '→'),
+      confirmBtn('Zmazať', 'Naozaj?', 'btn small ghost', () => { notes.splice(i, 1); nChanged(); drawNotes(); }));
+
+    return h('div', { class: 'ncard' + (items.length && done === items.length ? ' alldone' : '') },
+      h('div', { class: 'ntop' }, title, tools), text, prog, listBox);
+  }
+
   /* ---------- karty ---------- */
   function tab(name) {
     root.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
     root.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + name));
     history.replaceState({}, '', `/admin/${W.id}${name === 'obsah' ? '' : '?tab=' + name}`);
     if (name === 'hostia') loadGuests();
+    if (name === 'poznamky') loadNotes();
     scrollTo(0, 0);
   }
   root.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));

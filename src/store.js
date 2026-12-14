@@ -83,9 +83,8 @@ export const store = {
   },
 
   async getPublic(slug) {
-    return ok(
-      await supabase.from('weddings').select('id, slug, data, is_published').eq('slug', slug).maybeSingle()
-    );
+    // hosť dostane iba jednu svadbu podľa presnej adresy, zoznam svadieb nie je verejný
+    return ok(await supabase.rpc('get_wedding', { p_slug: slug })) || null;
   },
 
   async addRsvp(weddingId, r) {
@@ -110,6 +109,20 @@ export const store = {
 
   async deleteRsvp(id) {
     ok(await supabase.from('rsvps').delete().eq('id', id));
+  },
+
+  // súkromné poznámky páru (nevidia ich hostia)
+  async getNotes(weddingId) {
+    const row = ok(await supabase.from('wedding_notes').select('items').eq('wedding_id', weddingId).maybeSingle());
+    return Array.isArray(row?.items) ? row.items : [];
+  },
+
+  async saveNotes(weddingId, items) {
+    ok(
+      await supabase
+        .from('wedding_notes')
+        .upsert({ wedding_id: weddingId, items, updated_at: new Date().toISOString() }, { onConflict: 'wedding_id' })
+    );
   },
 
   async uploadPhoto(file) {
