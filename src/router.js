@@ -1,4 +1,5 @@
 // Jednoduchý router nad History API. Každá stránka môže vrátiť cleanup funkciu.
+import { stripBase } from './base.js';
 let cleanup = null;
 let routes = [];
 
@@ -26,7 +27,7 @@ export function navigate(path, { replace = false } = {}) {
 export async function render() {
   if (typeof cleanup === 'function') cleanup();
   cleanup = null;
-  const path = decodeURIComponent(location.pathname);
+  const path = stripBase(decodeURIComponent(location.pathname));
   const app = document.getElementById('app');
   for (const r of routes) {
     const m = path.match(r.re);
@@ -46,7 +47,7 @@ export function startRouter() {
     const a = e.target.closest('a[data-link]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     e.preventDefault();
-    navigate(a.getAttribute('href'));
+    navigate(a.getAttribute('href')); // podpriečinok doplní base.js
   });
   render();
 }

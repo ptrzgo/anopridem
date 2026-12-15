@@ -1,5 +1,6 @@
 import { supabase } from '../supabase.js';
 import { navigate } from '../router.js';
+import { url as appUrl } from '../base.js';
 
 export async function loginPage(app) {
   document.title = 'Prihlásenie – ÁNO, prídem';
@@ -36,7 +37,7 @@ export async function loginPage(app) {
     btn.textContent = 'Posielam…';
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${location.origin}/admin` },
+      options: { emailRedirectTo: appUrl('/admin') },
     });
     if (error) {
       console.error(error);

@@ -5,6 +5,7 @@ import { supabase } from '../supabase.js';
 import { defaults, fill } from '../defaults.js';
 import { THEMES } from '../render.js';
 import { navigate } from '../router.js';
+import { url as appUrl } from '../base.js';
 
 const TEMPLATE = `<div class="ed">
   <header class="top">
@@ -65,7 +66,7 @@ export async function editorPage(app, { id }) {
   let dirty = false, rsvps = [], fid = 0, openKeys = new Set(['zaklad']);
 
   const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
-  const linkFor = slug => `${location.origin}/${slug}`;
+  const linkFor = slug => appUrl('/' + slug);
   const autoSlug = () => slugify(`${W.data.names.a}-${W.data.names.b}`) || 'svadba';
 
   function h(tag, attrs = {}, ...kids) {
@@ -259,7 +260,7 @@ export async function editorPage(app, { id }) {
 
   function slugField() {
     const id = 'f' + (++fid);
-    const base = location.host + '/';
+    const base = location.host + appUrl('/').slice(location.origin.length);
     const inp = h('input', { id, value: W.slug || autoSlug(), autocomplete: 'off', spellcheck: 'false' });
     const note = h('p', { class: 'hint2' }, 'Iba malé písmená bez diakritiky, číslice a pomlčky. Po zmene adresy prestane fungovať starý odkaz.');
     inp.addEventListener('input', () => { W.slugDraft = inp.value; changed(); });

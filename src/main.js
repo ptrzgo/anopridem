@@ -1,3 +1,4 @@
+import './base.js';
 import '@fontsource-variable/bodoni-moda';
 import '@fontsource-variable/jost';
 import './styles/base.css';
