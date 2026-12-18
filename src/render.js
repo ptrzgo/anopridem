@@ -9,7 +9,8 @@ import { renderObalka } from './themes/obalka.js';
 import { renderVitraz } from './themes/vitraz.js';
 import { renderOpona } from './themes/opona.js';
 import { renderAkvarel } from './themes/akvarel.js';
-import { renderAltanok, renderSlavnost } from './themes/popup.js';
+import { renderSlavnost } from './themes/popup.js';
+import { renderModerna } from './themes/moderna.js';
 
 export const THEMES = {
   noir: { name: 'Noir', tagline: 'Čiernobiely, veľká fotka, parallax' },
@@ -22,7 +23,7 @@ export const THEMES = {
   vitraz: { name: 'Vitráž', tagline: 'Gotické okno z farebného skla, ktoré sa otvorí' },
   opona: { name: 'Opona', tagline: 'Divadelná premiéra so zamatovou oponou, ktorá sa zdvihne' },
   akvarel: { name: 'Akvarel', tagline: 'Maľované kvety, ktoré rozkvitnú okolo kartičky' },
-  altanok: { name: 'Altánok', tagline: 'Papierová pop-up karta s altánkom, do ktorej vstúpite' },
+  moderna: { name: 'Moderna', tagline: 'Koláž z papierových tvarov a výrazná typografia' },
   slavnost: { name: 'Slávnosť', tagline: 'Papierové divadlo so stanom, lampášmi a srdiečkami' },
 };
 
@@ -37,7 +38,7 @@ const RENDER = {
   vitraz: renderVitraz,
   opona: renderOpona,
   akvarel: renderAkvarel,
-  altanok: renderAltanok,
+  moderna: renderModerna,
   slavnost: renderSlavnost,
 };
 
