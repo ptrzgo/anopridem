@@ -110,18 +110,69 @@ function altGarden() {
   return svg(s, AV);
 }
 function altCouple() {
-  const s = `<defs><linearGradient id="acg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e8ed"/><stop offset=".5" stop-color="#b1b1b9"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
-<pattern id="acp" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".8"/><circle cx="3.5" cy="3.2" r=".4" fill="#fff" opacity=".6"/></pattern></defs>
-<g transform="translate(200 0) scale(1.12 1) translate(-150 -38)"><g fill="url(#acg)">
-<circle cx="128" cy="296" r="7.5"/><circle cx="121.5" cy="293" r="4.5"/><rect x="125" y="301" width="5" height="9"/>
-<path d="M118 300 C112 312 110 330 104 352 L110 352 C114 332 118 316 121 306Z" opacity=".55"/>
-<path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 88 398 C100 402 140 402 156 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/>
-<path d="M133 318 C140 324 146 328 151 330 L150 334 C143 332 137 328 132 324Z"/>
-<circle cx="167" cy="295" r="8"/><rect x="163.5" y="301" width="6" height="9"/>
-<path d="M156 310 C152 312 151 320 152 330 L154 360 L156 398 L164 398 L166 366 L168 398 L176 398 L178 360 L180 330 C181 320 180 312 176 310Z"/>
-<path d="M157 318 C152 324 150 328 147 331 L150 334 C154 330 158 326 161 322Z"/>
-</g><g fill="url(#acp)"><path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 88 398 C100 402 140 402 156 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/><path d="M156 310 C152 312 151 320 152 330 L154 360 L156 398 L164 398 L166 366 L168 398 L176 398 L178 360 L180 330 C181 320 180 312 176 310Z"/></g>
-<circle cx="146" cy="330" r="4" fill="#f2b7c2"/><circle cx="143" cy="333" r="3" fill="#fff"/><circle cx="149" cy="334" r="2.6" fill="#e05a74"/></g>`;
+  const r = rng(44);
+  let bq = '';
+  for (let i = 0; i < 7; i++) { const a = r() * 6.28, d = r() * 4.5, x = 195 + Math.cos(a) * d, y = 321 + Math.sin(a) * d * 0.8; bq += leaf(x, y, r() * 6.28, 5, 1.8, '#7f9a7a'); }
+  for (const [x, y, c, d] of [[193, 320, '#fbf4ef', '#d9c4bc'], [197, 322, '#f2c9c6', '#c98f8f'], [194, 324, '#efe6dc', '#cbb8a8'], [198, 318, '#fbf4ef', '#d9c4bc'], [191, 323, '#e9c7c0', '#c48e86']]) bq += rose(x, y, 2.4, c, d);
+  bq += `<path d="M196 326 C197 332 196 338 198 344 M194 326 C192 333 193 338 191 343" fill="none" stroke="#7f9a7a" stroke-width=".7"/>`;
+  const s = `<defs>
+<pattern id="lace" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r=".75" fill="none" stroke="#dcd2c8" stroke-width=".3"/><circle cx="0" cy="0" r=".3" fill="#e0d6cd"/></pattern>
+<linearGradient id="gown" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1ebe5"/><stop offset=".55" stop-color="#fdfbf8"/><stop offset="1" stop-color="#ece4dc"/></linearGradient>
+<linearGradient id="suit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#555a66"/><stop offset=".6" stop-color="#454954"/><stop offset="1" stop-color="#3b3f49"/></linearGradient>
+</defs>
+<g>
+<!-- závoj -->
+<path d="M178 276 C168 292 158 332 147 397 L124 399 C138 360 158 312 175 280Z" fill="#fff" opacity=".55"/>
+<path d="M178 276 C168 292 158 332 147 397" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="1 2" opacity=".9"/>
+<!-- nevesta -->
+<path d="M180 323 L191 323 C197 342 205 370 212 398 L132 399 C148 396 159 391 166 380 C172 362 177 340 180 323Z" fill="url(#gown)" stroke="#e6ddd3" stroke-width=".6"/>
+<path d="M180 323 L191 323 C197 342 205 370 212 398 L132 399 C148 396 159 391 166 380 C172 362 177 340 180 323Z" fill="url(#lace)" opacity=".55"/>
+<path d="M184 327 C182 350 176 375 166 396 M188 327 C190 352 194 376 199 397 M186 327 C186 352 185 378 183 397" fill="none" stroke="#e3d8cd" stroke-width=".7"/>
+<path d="M179 297 C182 295 192 295 195 297 L194 310 C193 316 192 320 191 324 L180 324 C179 318 178 310 179 297Z" fill="url(#gown)" stroke="#e6ddd3" stroke-width=".6"/>
+<path d="M179 297 C182 295 192 295 195 297 L194 310 C193 316 192 320 191 324 L180 324 C179 318 178 310 179 297Z" fill="url(#lace)" opacity=".7"/>
+<path d="M180 323 Q186 325 191 323" fill="none" stroke="#d8c6b4" stroke-width="1.1"/>
+<path d="M184.5 289 C185 293 184.5 296 183.5 298 L190 298 C189 296 188.6 293 189 289Z" fill="#efe1d7"/>
+<path d="M193 300 C198 306 202 312 205 318 L203 320 C199 315 195 309 191 304Z" fill="#efe1d7"/>
+<g transform="translate(186 288) scale(.86) translate(-186 -288)"><path d="M180 276 C181 270 187 268 191 271 C194 273 194 277 194 279 L196 282 L194 283 C194 285 193 287 193 287 C193 289 191 291 188 291 C185 291 182 289 181 286 C179 283 179 279 180 276Z" fill="#efe1d7"/>
+<path d="M179 286 C175 280 177 270 185 268 C191 267 194 271 193 274 C189 272 184 273 182 277 C181 281 182 285 179 286Z" fill="#8a6a56"/><circle cx="178" cy="279" r="4.6" fill="#7d5e4b"/>
+<circle cx="181" cy="275" r=".9" fill="#fff"/><circle cx="179" cy="276.5" r=".8" fill="#fff"/><circle cx="177" cy="278.5" r=".8" fill="#fff"/></g>
+${bq}
+<!-- ženích -->
+<path d="M216 338 L240 338 L238 396 L230 396 L228 352 L226 396 L218 396Z" fill="#41454f"/>
+<ellipse cx="221.5" cy="397" rx="4.6" ry="1.8" fill="#2b2d33"/><ellipse cx="234" cy="397" rx="4.6" ry="1.8" fill="#2b2d33"/>
+<path d="M213 293 C218 290 234 290 240 293 C243 300 243 318 242 340 L214 340 C212 320 211 302 213 293Z" fill="url(#suit)"/>
+<path d="M221 292 L227 305 L232 292Z" fill="#fbfaf7"/><path d="M226 294 L228 294 L228.6 304 L227 307 L225.4 304Z" fill="#6b6f7a"/>
+<path d="M219 292 L226 311 L222 297Z M234 292 L228 311 L231.5 297Z" fill="#5f6470"/>
+<circle cx="227" cy="316" r=".8" fill="#2f323a"/><circle cx="227" cy="324" r=".8" fill="#2f323a"/>
+<path d="M214 298 C210 305 207 312 205 318 L207 320 C211 314 215 308 218 302Z" fill="url(#suit)"/>
+<circle cx="205.5" cy="319" r="2.4" fill="#efe1d7"/>
+<path d="M222.5 283 C223 287 222.5 290 221.5 292 L230 292 C229 290 228.6 287 229 283Z" fill="#ead9cd"/>
+<g transform="translate(224 283) scale(.86) translate(-224 -283)"><path d="M232 268 C231 263 224 261 220 264 C217 266 217 270 217 272 L214 275 L216 276 C216 278 217 280 217 281 C217 283 219 285 222 285 C226 286 230 284 231 280 C233 276 233 272 232 268Z" fill="#ead9cd"/>
+<path d="M218 266 C219 260 229 258 233 263 C235 267 234 272 232 274 C231 270 229 266 224 266 C221 266 219 267 218 266Z" fill="#3f3936"/></g>
+${rose(236, 300, 2.1, '#fbf4ef', '#d9c4bc')}${leaf(237, 302, 1.2, 4, 1.4, '#7f9a7a')}
+</g>`;
+  return svg(s, AV);
+}
+// výhľad za párom: jazero, vŕby a teplé svetlo (viditeľné medzi stĺpmi altánku)
+function altVista() {
+  const r = rng(52);
+  let s = `<defs><radialGradient id="vglow" cx="50%" cy="72%" r="42%"><stop offset="0" stop-color="#fff7ea"/><stop offset=".6" stop-color="#fbe7df" stop-opacity=".6"/><stop offset="1" stop-color="#fbe7df" stop-opacity="0"/></radialGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6ec"/><stop offset="1" stop-color="#d9dbe3"/></linearGradient></defs>`;
+  s += `<rect x="120" y="214" width="160" height="186" fill="url(#vglow)"/>`;
+  s += `<path d="M118 304 C140 292 160 300 182 290 C204 282 226 296 250 288 C266 284 276 290 284 292 V330 H118Z" fill="#ddd2d8"/>`;
+  s += `<path d="M118 314 C150 306 176 312 204 304 C232 298 258 310 284 304 V334 H118Z" fill="#d3c8cf"/>`;
+  s += `<rect x="118" y="326" width="166" height="26" fill="url(#lake)"/>`;
+  for (let i = 0; i < 9; i++) s += `<line x1="${f1(150 + r() * 100)}" y1="${f1(330 + r() * 18)}" x2="${f1(160 + r() * 100)}" y2="${f1(330 + r() * 18)}" stroke="#fff" stroke-width=".8" opacity=".7"/>`;
+  s += `<ellipse cx="200" cy="336" rx="18" ry="2" fill="#fff" opacity=".8"/>`;
+  // vŕby
+  for (const [x, dir] of [[138, 1], [262, -1]]) {
+    s += `<path d="M${x} 352 C${x} 330 ${x + dir * 2} 310 ${x + dir * 6} 290" stroke="#9e8f8c" stroke-width="2.4" fill="none"/>`;
+    s += `<ellipse cx="${x + dir * 8}" cy="282" rx="24" ry="14" fill="#b9cbb5"/><ellipse cx="${x + dir * 14}" cy="276" rx="14" ry="9" fill="#c9d7c4"/>`;
+    for (let k = 0; k < 22; k++) { const sx = x + dir * 8 + (r() - 0.5) * 44, sy = 274 + r() * 10, out = sx > x + dir * 8 ? 1 : -1; s += `<path d="M${f1(sx)} ${f1(sy)} C${f1(sx + out * 6)} ${f1(sy + 6)} ${f1(sx + out * 7)} ${f1(sy + 24)} ${f1(sx + out * 6)} ${f1(sy + 34 + r() * 18)}" fill="none" stroke="${['#a9bfa8', '#c3d1bf', '#93ab93'][k % 3]}" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`; }
+  }
+  // tráva a svetlý chodník k jazeru
+  s += `<path d="M118 352 H284 V400 H118Z" fill="#e6d1ca"/><path d="M186 400 L196 352 H204 L214 400Z" fill="#f4e5df"/>`;
+  for (let i = 0; i < 30; i++) { const x = 120 + r() * 160; s += `<path d="M${f1(x)} ${f1(356 + r() * 40)} l${f1((r() - 0.5) * 3)} -5" stroke="#b7c6b2" stroke-width=".8"/>`; }
   return svg(s, AV);
 }
 function altGazebo() {
@@ -428,7 +479,7 @@ function run(root, d, opts, k) {
   const alt = k === 'altanok';
 
   const layers = alt
-    ? [['back', -340, altBack()], ['garden', -290, altGarden()], ['couple', -228, altCouple()], ['gazebo', -200, altGazebo()], ['rail', -130, altRail()], ['urns', -75, altUrns()], ['bushes', -30, altBushes()]]
+    ? [['back', -340, altBack()], ['garden', -290, altGarden()], ['vista', -262, altVista()], ['couple', -228, altCouple()], ['gazebo', -200, altGazebo()], ['rail', -130, altRail()], ['urns', -75, altUrns()], ['bushes', -30, altBushes()]]
     : [['back', -320, slBack()], ['tree', -290, slTree()], ['tent', -230, slTent()], ['arch', -160, slArch()], ['props', -80, slProps()], ['front', 0, slFront()]];
 
   const tentText = alt ? '' : `<div class="pp-door"><p class="dk">Vitajte</p><p class="dn">${esc(M.a)}<small>&amp;</small>${esc(M.b)}</p>${M.dp ? `<p class="dd">${pad(M.dp.d)} · ${pad(M.dp.m)} · ${M.dp.y}</p>` : ''}</div>
