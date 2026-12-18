@@ -52,7 +52,7 @@ export function privacyPage(app) {
 
 <h2>2. Páry (zákazníci)</h2>
 <ul>
-<li><b>Aké údaje:</b> e-mailová adresa na prihlásenie a obsah pozvánky, ktorý do nej sami vložíte (mená, dátum a miesto svadby, príbeh, program, fotografie, kontakty).</li>
+<li><b>Aké údaje:</b> e-mailová adresa na prihlásenie a obsah pozvánky, ktorý do nej sami vložíte (mená, dátum a miesto svadby, príbeh, program, fotografie, kontakty) a súkromné poznámky, ktoré vidíte iba vy.</li>
 <li><b>Prečo:</b> aby sme vám mohli vytvoriť a zobraziť pozvánku a umožniť správu odpovedí hostí.</li>
 <li><b>Právny základ:</b> plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR).</li>
 <li><b>Ako dlho:</b> kým máte pozvánku vytvorenú. Po jej vymazaní sa odstránia aj fotografie a odpovede hostí.</li>
@@ -79,7 +79,7 @@ export function privacyPage(app) {
 <p>Na prevádzku služby využívame overených poskytovateľov, ktorí údaje spracúvajú iba podľa našich pokynov:</p>
 <ul>
 <li><b>Supabase</b> – databáza, prihlasovanie e-mailom a úložisko fotografií. Údaje sú uložené na serveroch v EÚ (Frankfurt, Nemecko).</li>
-<li><b>Netlify</b> – hosting webovej stránky. Pri zobrazení stránky spracúva technické údaje, napríklad IP adresu.</li>
+<li><b>Netlify</b> a <b>GitHub</b> – hosting webovej stránky. Pri zobrazení stránky spracúvajú technické údaje, napríklad IP adresu.</li>
 <li><b>Google Fonts</b> – písma použité v pozvánkach. Pri načítaní písma sa odošle IP adresa prehliadača.</li>
 </ul>
 <p>Ak niektorý z poskytovateľov spracúva údaje mimo EÚ, deje sa tak na základe záruk podľa kapitoly V GDPR (napríklad štandardných zmluvných doložiek Európskej komisie).</p>
@@ -127,7 +127,7 @@ export function termsPage(app) {
 <ul>
 <li>údaje použije iba na zobrazenie odpovedí páru, nie na iný účel;</li>
 <li>zachová o nich mlčanlivosť a primerane ich zabezpečí;</li>
-<li>využíva len poskytovateľov uvedených v <a href="/ochrana-udajov" data-link>zásadách ochrany osobných údajov</a> (Supabase, Netlify) a o zmene páry vopred informuje;</li>
+<li>využíva len poskytovateľov uvedených v <a href="/ochrana-udajov" data-link>zásadách ochrany osobných údajov</a> (Supabase, Netlify, GitHub) a o zmene páry vopred informuje;</li>
 <li>pomôže páru vybaviť žiadosti hostí o prístup, opravu alebo vymazanie údajov;</li>
 <li>bez zbytočného odkladu oznámi páru porušenie ochrany údajov, ak by k nemu došlo;</li>
 <li>údaje vymaže po vymazaní pozvánky, najneskôr 12 mesiacov po dátume svadby.</li>
