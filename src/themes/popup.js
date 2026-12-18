@@ -34,127 +34,202 @@ const svg = (inner, vb = '0 0 300 400', cls = '') => `<svg class="${cls}" viewBo
 function goldDefs(id) {
   return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48a3b"/><stop offset=".45" stop-color="#f1d892"/><stop offset=".7" stop-color="#c39a48"/><stop offset="1" stop-color="#e6c878"/></linearGradient>`;
 }
+const AV = '0 0 400 400';
 function goldBranch(r, x, y, len, dir, gold) {
   // visiaca zlatá vetvička z línií
   let d = `M${x} ${y}`, s = '', px = x, py = y;
   const pts = [];
-  for (let i = 1; i <= 6; i++) {
-    const t = i / 6, nx = x + dir * len * 0.35 * Math.sin(t * 1.7), ny = y + len * t;
+  for (let i = 1; i <= 7; i++) {
+    const t = i / 7, nx = x + dir * len * 0.32 * Math.sin(t * 1.7), ny = y + len * t;
     d += ` Q${f1((px + nx) / 2 + dir * 6)} ${f1((py + ny) / 2)} ${f1(nx)} ${f1(ny)}`;
     pts.push([nx, ny]); px = nx; py = ny;
   }
   s += `<path d="${d}" fill="none" stroke="${gold}" stroke-width="1"/>`;
   pts.forEach(([lx, ly], i) => {
-    s += leaf(lx, ly, (i % 2 ? 0.6 : 2.5) + (r() - 0.5) * 0.5, 13 - i, 4.5 - i * 0.4, 'none', gold, 0.8);
-    if (i % 2 === 0) for (let k = 0; k < 5; k++) s += `<circle cx="${f1(lx + dir * (4 + k * 1.2))}" cy="${f1(ly + 4 + k * 3)}" r="${f1(1.8 - k * 0.25)}" fill="none" stroke="${gold}" stroke-width=".6"/>`;
+    s += leaf(lx, ly, (i % 2 ? 0.6 : 2.5) + (r() - 0.5) * 0.5, 14 - i, 4.6 - i * 0.4, 'none', gold, 0.8);
+    if (i % 2 === 0) for (let k = 0; k < 6; k++) s += `<circle cx="${f1(lx + dir * (4 + k * 1.1))}" cy="${f1(ly + 4 + k * 3)}" r="${f1(1.9 - k * 0.22)}" fill="none" stroke="${gold}" stroke-width=".6"/>`;
   });
   return s;
 }
+// visiaci strapec glycínie
+function wisteria(r, x, y, len, cols) {
+  let s = '';
+  const rows = Math.round(len / 3.2);
+  for (let i = 0; i < rows; i++) {
+    const t = i / rows, w = (1 - t) * 9 + 1.5, n = Math.max(1, Math.round(w / 2.6));
+    for (let k = 0; k < n; k++) {
+      const cx = x + (n === 1 ? 0 : (k / (n - 1) - 0.5) * w * 2) + (r() - 0.5) * 2, cy = y + t * len + (r() - 0.5) * 2;
+      s += `<circle cx="${f1(cx + Math.sin(t * 3) * 2)}" cy="${f1(cy)}" r="${f1(2.1 - t * 0.9)}" fill="${cols[Math.floor(r() * cols.length)]}"/>`;
+    }
+  }
+  return s;
+}
+const WIS = ['#e8b9c3', '#f6dfe3', '#d9a3b4', '#fff6f4', '#cdb7d3'];
+function cypress(x, b, h, c) {
+  return `<path d="M${x} ${b - h} C${x + h * 0.11} ${b - h * 0.7} ${x + h * 0.12} ${b - h * 0.25} ${x + h * 0.06} ${b} L${x - h * 0.06} ${b} C${x - h * 0.12} ${b - h * 0.25} ${x - h * 0.11} ${b - h * 0.7} ${x} ${b - h}Z" fill="${c}"/>`;
+}
 function altBack() {
   const r = rng(3);
-  let s = `<defs>${goldDefs('ag0')}<linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e8e3"/><stop offset=".6" stop-color="#f1dbd4"/><stop offset="1" stop-color="#e9cbc3"/></linearGradient></defs>`;
-  s += `<rect width="300" height="400" rx="2" fill="url(#ab)"/>`;
-  // hmla a stromy v diaľke
-  s += `<path d="M0 300 C20 270 40 285 55 262 C70 245 85 270 100 255 C120 236 140 262 160 250 C180 238 200 262 220 248 C240 236 260 258 280 246 L300 250 V400 H0Z" fill="#e2dbdd" opacity=".85"/>`;
-  s += `<path d="M0 318 C30 300 60 312 90 300 C130 286 170 310 210 296 C250 284 280 300 300 296 V400 H0Z" fill="#ead9d6"/>`;
-  // ružové a sivé lístie (pozadie)
-  for (let i = 0; i < 26; i++) {
-    const left = i < 13, x = left ? 8 + r() * 70 : 222 + r() * 70, y = 20 + r() * 230;
-    s += leaf(x, y, r() * 6.28, 10 + r() * 8, 3 + r() * 2, ['#e5bdb8', '#d8d3d7', '#f0cfca', '#cfc8cc'][i % 4]);
+  let s = `<defs>${goldDefs('ag0')}<linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbefeb"/><stop offset=".55" stop-color="#f3dfd8"/><stop offset="1" stop-color="#ebcdc5"/></linearGradient><radialGradient id="asun" cx="50%" cy="38%" r="45%"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#fffaf3" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<rect width="400" height="400" rx="2" fill="url(#ab)"/><rect width="400" height="400" fill="url(#asun)"/>`;
+  // obláčiky
+  for (const [x, y, w] of [[70, 70, 60], [300, 54, 74], [210, 30, 40]]) s += `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.18}" fill="#fff" opacity=".55"/><ellipse cx="${x + w * 0.3}" cy="${y - 5}" rx="${w * 0.5}" ry="${w * 0.15}" fill="#fff" opacity=".5"/>`;
+  // vzdialená záhrada: cyprusy a hmla
+  for (let i = 0; i < 14; i++) s += cypress(10 + i * 29 + (r() - 0.5) * 10, 262, 60 + r() * 50, i % 2 ? '#d8cdd0' : '#cfc3c7');
+  s += `<path d="M0 270 C40 252 80 266 120 254 C160 242 200 262 240 252 C280 242 320 260 360 250 C380 246 392 250 400 252 V400 H0Z" fill="#e2d6d6" opacity=".9"/>`;
+  s += `<path d="M0 300 C50 284 100 296 150 286 C210 274 260 296 320 284 C360 276 390 286 400 284 V400 H0Z" fill="#ead8d3"/>`;
+  // ružové a sivé lístie
+  for (let i = 0; i < 36; i++) {
+    const left = i % 2 === 0, x = left ? 6 + r() * 90 : 304 + r() * 90, y = 14 + r() * 230;
+    s += leaf(x, y, r() * 6.28, 11 + r() * 9, 3.2 + r() * 2, ['#e5bdb8', '#d8d3d7', '#f0cfca', '#cfc8cc'][i % 4]);
   }
-  s += goldBranch(r, 40, 0, 110, 1, 'url(#ag0)') + goldBranch(r, 70, 0, 80, 1, 'url(#ag0)') + goldBranch(r, 262, 0, 120, -1, 'url(#ag0)') + goldBranch(r, 230, 0, 70, -1, 'url(#ag0)');
+  for (const [x, l, d] of [[40, 130, 1], [78, 90, 1], [112, 60, 1], [362, 140, -1], [322, 96, -1], [288, 62, -1]]) s += goldBranch(r, x, 0, l, d, 'url(#ag0)');
+  for (const [x, l] of [[58, 70], [96, 54], [130, 38], [344, 76], [306, 58], [272, 40]]) s += wisteria(r, x, 6, l, WIS);
   // vtáčiky a zlaté bodky
-  s += `<path d="M236 168 q6 -6 12 0 q-6 -2 -12 0 M248 168 q4 -3 8 -2" fill="none" stroke="#b9b9c0" stroke-width="1.4" stroke-linecap="round"/><path d="M64 128 q5 -5 10 0 q-5 -2 -10 0" fill="none" stroke="#c7a35a" stroke-width="1.2"/>`;
-  for (let i = 0; i < 60; i++) s += `<circle cx="${f1(r() * 300)}" cy="${f1(r() * 250)}" r="${f1(0.5 + r() * 0.9)}" fill="#d0ab5e" opacity="${f1(0.4 + r() * 0.5)}"/>`;
-  return svg(s);
+  s += `<path d="M316 180 q6 -6 12 0 q-6 -2 -12 0 M330 174 q5 -5 10 0 q-5 -2 -10 0" fill="none" stroke="#b9b9c0" stroke-width="1.4" stroke-linecap="round"/><path d="M84 160 q5 -5 10 0 q-5 -2 -10 0" fill="none" stroke="#c7a35a" stroke-width="1.2"/>`;
+  for (let i = 0; i < 90; i++) s += `<circle cx="${f1(r() * 400)}" cy="${f1(r() * 260)}" r="${f1(0.5 + r() * 0.9)}" fill="#d0ab5e" opacity="${f1(0.4 + r() * 0.5)}"/>`;
+  return svg(s, AV);
+}
+// záhradné oblúky s ružami a živý plot
+function trellis(r, cx, w, top) {
+  const x1 = cx - w / 2, x2 = cx + w / 2;
+  let s = `<path d="M${x1} 330 V${top + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x2} ${top + w / 2} V330" fill="none" stroke="#fff" stroke-width="5"/><path d="M${x1 + 6} 330 V${top + w / 2} A${w / 2 - 6} ${w / 2 - 6} 0 0 1 ${x2 - 6} ${top + w / 2} V330" fill="none" stroke="#fff" stroke-width="2"/>`;
+  for (let y = top + w / 2 + 10; y < 326; y += 12) s += `<line x1="${x1}" y1="${y}" x2="${x1 + 6}" y2="${y}" stroke="#fff" stroke-width="1.4"/><line x1="${x2 - 6}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-width="1.4"/>`;
+  s += roseVine(r, x1 + 3, 328, x1 + 3, top + w / 2, 7, 3.6) + roseVine(r, x2 - 3, 328, x2 - 3, top + w / 2, 7, 3.6);
+  for (let i = 0; i <= 8; i++) { const a = Math.PI * (1 + i / 8); s += roseVine(r, cx + Math.cos(a) * (w / 2 - 3), top + w / 2 + Math.sin(a) * (w / 2 - 3), cx + Math.cos(a) * (w / 2 - 3), top + w / 2 + Math.sin(a) * (w / 2 - 3), 1, 3.8); }
+  return s;
+}
+function altGarden() {
+  const r = rng(6);
+  let s = '';
+  s += trellis(r, 58, 64, 190) + trellis(r, 342, 64, 190);
+  // živý plot so zlatým lemom
+  s += `<path d="M0 318 C20 306 40 314 60 306 C80 300 100 312 120 306 L120 336 H0Z M280 306 C300 312 320 300 340 306 C360 314 380 306 400 318 V336 H280Z" fill="#a9bfa8"/>`;
+  for (let i = 0; i < 40; i++) { const left = i % 2, x = left ? r() * 120 : 280 + r() * 120; s += leaf(x, 312 + r() * 20, r() * 6.28, 7, 2.6, ['#8fae91', '#b7ccb4', '#7f9f84'][i % 3]); }
+  s += `<path d="M0 336 H120 M280 336 H400" stroke="#d6b46a" stroke-width="1.2"/>`;
+  return svg(s, AV);
 }
 function altCouple() {
-  const s = `<defs><linearGradient id="acg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e4e9"/><stop offset=".5" stop-color="#b3b3bb"/><stop offset="1" stop-color="#d4d4da"/></linearGradient>
+  const s = `<defs><linearGradient id="acg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e8ed"/><stop offset=".5" stop-color="#b1b1b9"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
 <pattern id="acp" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".8"/><circle cx="3.5" cy="3.2" r=".4" fill="#fff" opacity=".6"/></pattern></defs>
-<g fill="url(#acg)">
+<g transform="translate(200 0) scale(1.12 1) translate(-150 -38)"><g fill="url(#acg)">
 <circle cx="128" cy="296" r="7.5"/><circle cx="121.5" cy="293" r="4.5"/><rect x="125" y="301" width="5" height="9"/>
-<path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 94 398 L154 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/>
+<path d="M118 300 C112 312 110 330 104 352 L110 352 C114 332 118 316 121 306Z" opacity=".55"/>
+<path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 88 398 C100 402 140 402 156 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/>
 <path d="M133 318 C140 324 146 328 151 330 L150 334 C143 332 137 328 132 324Z"/>
 <circle cx="167" cy="295" r="8"/><rect x="163.5" y="301" width="6" height="9"/>
 <path d="M156 310 C152 312 151 320 152 330 L154 360 L156 398 L164 398 L166 366 L168 398 L176 398 L178 360 L180 330 C181 320 180 312 176 310Z"/>
 <path d="M157 318 C152 324 150 328 147 331 L150 334 C154 330 158 326 161 322Z"/>
-</g><g fill="url(#acp)"><path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 94 398 L154 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/><path d="M156 310 C152 312 151 320 152 330 L154 360 L156 398 L164 398 L166 366 L168 398 L176 398 L178 360 L180 330 C181 320 180 312 176 310Z"/></g>`;
-  return svg(s);
+</g><g fill="url(#acp)"><path d="M122 308 C119 312 118 319 120 327 L118 345 C112 366 104 383 88 398 C100 402 140 402 156 398 C149 380 143 362 138 345 L136 327 C137 318 135 311 132 308Z"/><path d="M156 310 C152 312 151 320 152 330 L154 360 L156 398 L164 398 L166 366 L168 398 L176 398 L178 360 L180 330 C181 320 180 312 176 310Z"/></g>
+<circle cx="146" cy="330" r="4" fill="#f2b7c2"/><circle cx="143" cy="333" r="3" fill="#fff"/><circle cx="149" cy="334" r="2.6" fill="#e05a74"/></g>`;
+  return svg(s, AV);
 }
 function altGazebo() {
   const r = rng(8);
-  let s = `<defs>${goldDefs('ag1')}<linearGradient id="acol" x1="0" x2="1"><stop offset="0" stop-color="#f4f2ef"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e7e3e0"/></linearGradient></defs>`;
+  let s = `<defs>${goldDefs('ag1')}<linearGradient id="acol" x1="0" x2="1"><stop offset="0" stop-color="#efebe8"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e4dfdc"/></linearGradient></defs>`;
+  // zadné stĺpy (tenšie, svetlejšie)
+  for (const x of [150, 242]) s += `<rect x="${x}" y="212" width="8" height="140" fill="#f4eeec"/><rect x="${x - 2}" y="212" width="12" height="4" fill="#efe1d9"/>`;
   // kupola
-  s += `<path d="M68 200 C66 130 110 92 150 88 C190 92 234 130 232 200Z" fill="#fff" opacity=".78"/>`;
-  for (let k = -3; k <= 3; k++) s += `<path d="M${150 + k * 24} 200 C${150 + k * 22} 150 ${150 + k * 8} 106 150 90" fill="none" stroke="url(#ag1)" stroke-width="2.4"/>`;
-  s += `<path d="M68 200 C66 130 110 92 150 88 C190 92 234 130 232 200" fill="none" stroke="url(#ag1)" stroke-width="3.6"/>`;
-  s += `<path d="M150 90 C142 78 146 66 156 68 C164 70 160 80 152 78" fill="none" stroke="url(#ag1)" stroke-width="2.6"/><circle cx="150" cy="86" r="3.2" fill="url(#ag1)"/>`;
-  for (let k = 0; k < 7; k++) { const cx = 78 + k * 24; s += `<path d="M${cx} 196 a5 5 0 1 1 6 -4 a3 3 0 1 1 -4 2" fill="none" stroke="url(#ag1)" stroke-width="1.6"/>`; }
-  s += `<path d="M150 150 c-6 -8 -18 -2 -12 8 l12 12 l12 -12 c6 -10 -6 -16 -12 -8z" fill="#c5c5cc"/>`;
-  // kladie
-  s += `<rect x="62" y="198" width="176" height="14" fill="url(#ag1)"/><rect x="66" y="212" width="168" height="6" fill="#fff"/>`;
-  // stĺpy
-  for (const x of [76, 206]) {
-    s += `<rect x="${x}" y="218" width="18" height="160" fill="url(#acol)"/>`;
-    for (let k = 1; k < 5; k++) s += `<line x1="${x + k * 3.6}" y1="224" x2="${x + k * 3.6}" y2="372" stroke="#d9d4cf" stroke-width=".8"/>`;
-    s += `<rect x="${x - 3}" y="218" width="24" height="6" fill="#fff" stroke="url(#ag1)" stroke-width="1.2"/><rect x="${x - 3}" y="372" width="24" height="7" fill="#fff" stroke="url(#ag1)" stroke-width="1.2"/>`;
-    s += roseVine(r, x + 9, 372, x + 9, 225, 9, 4);
+  s += `<path d="M98 194 C96 118 150 74 200 70 C250 74 304 118 302 194Z" fill="#fff" opacity=".8"/>`;
+  for (let k = -4; k <= 4; k++) s += `<path d="M${200 + k * 24} 194 C${200 + k * 22} 140 ${200 + k * 8} 90 200 72" fill="none" stroke="url(#ag1)" stroke-width="2.2"/>`;
+  s += `<path d="M98 194 C96 118 150 74 200 70 C250 74 304 118 302 194" fill="none" stroke="url(#ag1)" stroke-width="3.8"/>`;
+  s += `<path d="M120 140 C150 128 250 128 280 140" fill="none" stroke="url(#ag1)" stroke-width="1.6"/><path d="M108 170 C150 158 250 158 292 170" fill="none" stroke="url(#ag1)" stroke-width="1.6"/>`;
+  // ozdobná špica s vtáčikmi
+  s += `<path d="M200 72 C190 58 196 44 208 48 C216 51 212 62 203 60" fill="none" stroke="url(#ag1)" stroke-width="2.6"/><path d="M200 72 C210 58 204 44 192 48 C184 51 188 62 197 60" fill="none" stroke="url(#ag1)" stroke-width="2.6"/><circle cx="200" cy="68" r="3.4" fill="url(#ag1)"/>${heart(200, 40, 14, 'url(#ag1)')}`;
+  s += `<path d="M86 176 c-8 -4 -10 -14 -2 -16 c6 -1 8 6 3 8 M314 176 c8 -4 10 -14 2 -16 c-6 -1 -8 6 -3 8" fill="none" stroke="url(#ag1)" stroke-width="2"/><path d="M76 168 q6 -6 12 -2 l-2 3 q-5 -2 -10 -1z M324 168 q-6 -6 -12 -2 l2 3 q5 -2 10 -1z" fill="url(#ag1)"/>`;
+  for (let k = 0; k < 9; k++) { const cx = 104 + k * 24; s += `<path d="M${cx} 190 a5 5 0 1 1 6 -4 a3 3 0 1 1 -4 2" fill="none" stroke="url(#ag1)" stroke-width="1.6"/>`; }
+  s += `<path d="M200 116 c-7 -9 -20 -2 -13 9 l13 13 l13 -13 c7 -11 -6 -18 -13 -9z" fill="#c5c5cc"/><path d="M190 112 l3 3 M206 110 l2 4" stroke="#fff" stroke-width="1"/>`;
+  s += roseVine(r, 102, 190, 146, 104, 7, 3.6) + roseVine(r, 298, 190, 254, 104, 7, 3.6);
+  // kladie s krajkou
+  s += `<rect x="90" y="192" width="220" height="15" fill="url(#ag1)"/><rect x="94" y="207" width="212" height="7" fill="#fff"/>`;
+  for (let x = 96; x < 304; x += 8) s += `<path d="M${x} 214 a4 4 0 0 0 8 0" fill="#fff" stroke="#e3d3cc" stroke-width=".7"/><circle cx="${x + 4}" cy="216" r=".9" fill="#d9c2b9"/>`;
+  for (const x of [130, 200, 270]) s += heart(x, 202, 7, '#fff');
+  // girlanda medzi prednými stĺpmi + visiace srdce
+  s += `<path d="M132 222 Q200 262 268 222" fill="none" stroke="#5b8766" stroke-width="1.2"/>`;
+  for (let i = 0; i <= 12; i++) { const t = i / 12, x = 132 + 136 * t, y = 222 + 80 * t * (1 - t) * 0.5 * 2 * 0.5 * 2; const [c, dk] = ROSES[i % 4]; s += leaf(x, y, r() * 6.28, 8, 3, '#5b8766') + rose(x, y + 1, 3.6 + (i % 3) * 0.6, c, dk); }
+  s += `<line x1="200" y1="194" x2="200" y2="242" stroke="#c9a24f" stroke-width=".6"/>${heart(200, 248, 11, '#c5c5cc')}`;
+  // predné stĺpy
+  for (const x of [112, 268]) {
+    s += `<rect x="${x}" y="214" width="20" height="160" fill="url(#acol)"/>`;
+    for (let k = 1; k < 5; k++) s += `<line x1="${x + k * 4}" y1="222" x2="${x + k * 4}" y2="366" stroke="#d9d4cf" stroke-width=".8"/>`;
+    s += `<rect x="${x - 4}" y="214" width="28" height="7" fill="#fff" stroke="url(#ag1)" stroke-width="1.2"/><rect x="${x - 4}" y="366" width="28" height="9" fill="#fff" stroke="url(#ag1)" stroke-width="1.2"/>`;
+    s += roseVine(r, x + 10, 366, x + 10, 222, 11, 4.2);
   }
-  s += roseVine(r, 72, 196, 112, 120, 6, 3.6) + roseVine(r, 228, 196, 188, 120, 6, 3.6);
   // schody
-  s += `<rect x="58" y="379" width="184" height="9" fill="#fff" stroke="url(#ag1)" stroke-width="1"/><rect x="48" y="388" width="204" height="12" fill="#fbf8f6" stroke="url(#ag1)" stroke-width="1"/>`;
-  return svg(s);
+  s += `<rect x="92" y="374" width="216" height="8" fill="#fff" stroke="url(#ag1)" stroke-width="1"/><rect x="82" y="382" width="236" height="8" fill="#fcf9f7" stroke="url(#ag1)" stroke-width="1"/><rect x="70" y="390" width="260" height="10" fill="#f8f2ef" stroke="url(#ag1)" stroke-width="1"/>`;
+  return svg(s, AV);
 }
 function baluster(x, y, h) {
   return `<path d="M${x - 2.5} ${y} h5 c0 4 -2.5 6 -2.5 9 c0 4 3.5 ${h * 0.25} 3.5 ${h * 0.45} c0 ${h * 0.2} -3 ${h * 0.25} -3 ${h * 0.4} h-1 c0 -${h * 0.15} -3 -${h * 0.2} -3 -${h * 0.4} c0 -${h * 0.2} 3.5 -${h * 0.25} 3.5 -${h * 0.45} c0 -3 -2.5 -5 -2.5 -9z" fill="#fff" stroke="#d8cfcb" stroke-width=".6"/>`;
 }
+function smallUrn(x, y, r) {
+  let s = `<path d="M${x - 9} ${y} h18 c0 9 -4 13 -7 15 v4 h-4 v-4 c-3 -2 -7 -6 -7 -15z" fill="#c9c9cf"/>`;
+  for (let i = 0; i < 5; i++) { const [c, d] = ROSES[i % 4]; const ax = x - 7 + i * 3.5, ay = y - 4 - (i % 2) * 4; s += leaf(ax, ay, r() * 6.28, 6, 2.4, '#5b8766') + rose(ax, ay, 3.2, c, d); }
+  return s;
+}
 function altRail() {
   const r = rng(12);
   let s = `<defs>${goldDefs('ag2')}</defs>`;
-  for (let x = 58; x <= 242; x += 11) s += baluster(x, 340, 36);
-  s += `<rect x="40" y="332" width="220" height="9" rx="1" fill="#fff" stroke="#e0d6d2"/><rect x="40" y="376" width="220" height="10" fill="#fff" stroke="#e0d6d2"/><line x1="40" y1="333" x2="260" y2="333" stroke="url(#ag2)" stroke-width="1.4"/>`;
-  for (const x of [34, 248]) {
-    s += `<rect x="${x}" y="300" width="18" height="90" fill="#fff" stroke="#e0d6d2"/>`;
-    for (let k = 0; k < 4; k++) s += `<line x1="${x}" y1="${306 + k * 5}" x2="${x + 18}" y2="${306 + k * 5}" stroke="url(#ag2)" stroke-width="1.2"/>`;
-    s += `<rect x="${x - 3}" y="296" width="24" height="5" fill="url(#ag2)"/>`;
+  for (let x = 74; x <= 326; x += 10) s += baluster(x, 346, 34);
+  s += `<rect x="58" y="338" width="284" height="9" rx="1" fill="#fff" stroke="#e0d6d2"/><rect x="58" y="380" width="284" height="10" fill="#fff" stroke="#e0d6d2"/><line x1="58" y1="339" x2="342" y2="339" stroke="url(#ag2)" stroke-width="1.4"/>`;
+  for (const x of [48, 334, 190]) {
+    const w = x === 190 ? 20 : 18;
+    if (x === 190) continue;
+    s += `<rect x="${x}" y="304" width="${w}" height="92" fill="#fff" stroke="#e0d6d2"/>`;
+    for (let k = 0; k < 4; k++) s += `<line x1="${x}" y1="${310 + k * 5}" x2="${x + w}" y2="${310 + k * 5}" stroke="url(#ag2)" stroke-width="1.2"/>`;
+    s += `<rect x="${x - 3}" y="300" width="${w + 6}" height="5" fill="url(#ag2)"/>` + smallUrn(x + w / 2, 284, r);
   }
-  s += roseVine(r, 120, 334, 180, 334, 6, 4.6);
-  return svg(s);
+  // girlandy na zábradlí
+  for (const [a, b] of [[66, 196], [204, 334]]) {
+    s += `<path d="M${a} 340 Q${(a + b) / 2} 372 ${b} 340" fill="none" stroke="#5b8766" stroke-width="1"/>`;
+    for (let i = 0; i <= 9; i++) { const t = i / 9, x = a + (b - a) * t, y = 340 + 64 * t * (1 - t); const [c, d] = ROSES[(i + 1) % 4]; s += leaf(x, y, r() * 6.28, 7, 2.6, '#6f9a76') + (i % 2 ? rose(x, y, 3.4, c, d) : ''); }
+  }
+  s += roseVine(r, 176, 338, 224, 338, 6, 4.8);
+  return svg(s, AV);
 }
-function urn(x, flip, r) {
-  let s = `<rect x="${x}" y="312" width="46" height="88" fill="#fbf9f8" stroke="url(#ag3)" stroke-width="1.6"/>`;
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) s += `<path d="M${x + 7 + i * 11} ${322 + j * 11} l4 4 l-4 4 l-4 -4z" fill="none" stroke="#cfc8c6" stroke-width=".8"/>`;
-  s += `<path d="M${x + 6} 300 h34 v12 h-34z" fill="#fff" stroke="url(#ag3)" stroke-width="1.2"/>`;
-  s += `<path d="M${x + 4} 262 h38 c0 18 -8 26 -14 30 v8 h-10 v-8 c-6 -4 -14 -12 -14 -30z" fill="#c9c9cf"/><path d="M${x + 4} 262 h38" stroke="#9e9ea6" stroke-width="2"/>`;
-  for (let i = 0; i < 9; i++) {
+function urn(x, r) {
+  let s = `<rect x="${x}" y="300" width="58" height="100" fill="#fbf9f8" stroke="url(#ag3)" stroke-width="1.6"/>`;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 8; j++) s += `<path d="M${x + 7 + i * 11} ${310 + j * 11} l4 4 l-4 4 l-4 -4z" fill="none" stroke="#cfc8c6" stroke-width=".8"/>`;
+  s += `<path d="M${x + 4} 286 h50 v14 h-50z" fill="#fff" stroke="url(#ag3)" stroke-width="1.2"/>${heart(x + 29, 293, 7, '#d9c5bf')}`;
+  s += `<path d="M${x + 4} 240 h50 c0 22 -10 32 -18 37 v9 h-14 v-9 c-8 -5 -18 -15 -18 -37z" fill="#c9c9cf"/><path d="M${x + 4} 240 h50" stroke="#9e9ea6" stroke-width="2.4"/><path d="M${x + 12} 252 c4 10 10 16 18 18" stroke="#e4e4e8" stroke-width="2" fill="none"/>`;
+  for (let i = 0; i < 16; i++) {
     const [c, d] = ROSES[Math.floor(r() * ROSES.length)];
-    const ax = x + 8 + r() * 30, ay = 238 + r() * 22;
-    s += leaf(ax, ay, r() * 6.28, 9, 3.4, '#5b8766') + rose(ax, ay, 5 + r() * 2.5, c, d);
+    const ax = x + 6 + r() * 46, ay = 212 + r() * 28;
+    s += leaf(ax, ay, r() * 6.28, 10, 3.6, '#5b8766') + rose(ax, ay, 5.5 + r() * 3, c, d);
   }
+  // brečtan
+  for (let k = 0; k < 2; k++) { const sx = x + (k ? 48 : 8); for (let i = 0; i < 7; i++) s += leaf(sx + Math.sin(i) * 4, 244 + i * 9, k ? 0.9 : 2.2, 8, 3.2, i % 2 ? '#4f7d5c' : '#7aa283'); }
   return s;
 }
 function altUrns() {
   const r = rng(21);
-  return svg(`<defs>${goldDefs('ag3')}</defs>${urn(6, 0, r)}${urn(248, 1, r)}`);
+  return svg(`<defs>${goldDefs('ag3')}</defs>${urn(0, r)}${urn(342, r)}`, AV);
+}
+function altBushes() {
+  const r = rng(26);
+  let s = '';
+  for (const [cx, dir] of [[36, 1], [364, -1]]) {
+    for (let i = 0; i < 60; i++) { const a = Math.PI + r() * Math.PI, d = Math.sqrt(r()) * 46; s += leaf(cx + Math.cos(a) * d * 1.3, 404 + Math.sin(a) * d, r() * 6.28, 11, 4, ['#4f7d5c', '#6f9a76', '#3f6b4e', '#8fb393'][i % 4]); }
+    for (let i = 0; i < 14; i++) { const a = Math.PI + 0.2 + r() * 2.7, d = 10 + r() * 34; const [c, k] = ROSES[Math.floor(r() * 4)]; s += rose(cx + Math.cos(a) * d * 1.3, 404 + Math.sin(a) * d, 5 + r() * 3, c, k); }
+  }
+  // lupene na chodníku
+  for (let i = 0; i < 26; i++) s += `<ellipse cx="${f1(120 + r() * 160)}" cy="${f1(386 + r() * 12)}" rx="${f1(2 + r() * 1.5)}" ry="1.3" transform="rotate(${f1(r() * 180)} 0 0)" fill="${['#f2b7c2', '#fff', '#e05a74'][i % 3]}" opacity=".9"/>`;
+  return svg(s, AV);
 }
 function altFront() {
   const r = rng(30);
   let s = `<defs>${goldDefs('ag4')}</defs>`;
-  for (const [x, dir] of [[4, 1], [296, -1]]) {
-    // spodná trsovitá vetvička z bieleho a zlatého papiera
-    for (let i = 0; i < 8; i++) {
-      const a = dir > 0 ? -1.45 + i * 0.16 : -Math.PI + 1.45 - i * 0.16;
-      s += leaf(x + dir * 2, 398, a, 34 - Math.abs(i - 3.5) * 3, 6.5, i % 3 === 0 ? 'url(#ag4)' : i % 2 ? '#fff' : '#f3d9d4', '#e2c9c3', 0.6);
-    }
-    s += roseVine(r, x + dir * 10, 392, x + dir * 22, 372, 3, 4.4);
-  }
-  return svg(s);
+  // glycínie a lístie visiace zhora najbližšie ku kamere
+  for (const [x, l] of [[14, 110], [44, 80], [74, 56], [386, 116], [356, 86], [326, 60]]) s += wisteria(r, x, 0, l, WIS);
+  for (let i = 0; i < 22; i++) { const left = i % 2 === 0, x = left ? r() * 100 : 300 + r() * 100; s += leaf(x, r() * 26, r() * 6.28, 14 + r() * 6, 4.6, i % 4 === 0 ? 'url(#ag4)' : ['#7f9a7a', '#a9bfa8', '#f0d3cf'][i % 3], '#e2c9c3', 0.5); }
+  s += `<path d="M0 6 C60 20 120 14 160 2 M400 6 C340 20 280 14 240 2" fill="none" stroke="url(#ag4)" stroke-width="1.4"/>`;
+  return svg(s, AV);
 }
 function altFloor() {
   const r = rng(40);
-  let s = `<defs>${goldDefs('ag5')}</defs><rect width="300" height="300" fill="#efd4cd"/>`;
-  for (let i = 0; i < 10; i++) s += leaf(20 + r() * 260, 20 + r() * 260, r() * 6.28, 16, 5, 'none', 'url(#ag5)', 0.8);
-  return svg(s, '0 0 300 300');
+  let s = `<defs>${goldDefs('ag5')}</defs><rect width="400" height="300" fill="#efd4cd"/><path d="M150 300 L180 0 H220 L250 300Z" fill="#f6e5e0"/>`;
+  for (let i = 0; i < 16; i++) s += leaf(20 + r() * 360, 20 + r() * 260, r() * 6.28, 16, 5, 'none', 'url(#ag5)', 0.8);
+  return svg(s, '0 0 400 300');
 }
 
 // ---------------------------------------------------------------- SLÁVNOSŤ
@@ -353,7 +428,7 @@ function run(root, d, opts, k) {
   const alt = k === 'altanok';
 
   const layers = alt
-    ? [['back', -300, altBack()], ['couple', -232, altCouple()], ['gazebo', -200, altGazebo()], ['rail', -120, altRail()], ['urns', -55, altUrns()], ['front', 0, altFront()]]
+    ? [['back', -340, altBack()], ['garden', -290, altGarden()], ['couple', -228, altCouple()], ['gazebo', -200, altGazebo()], ['rail', -130, altRail()], ['urns', -75, altUrns()], ['bushes', -30, altBushes()]]
     : [['back', -320, slBack()], ['tree', -290, slTree()], ['tent', -230, slTent()], ['arch', -160, slArch()], ['props', -80, slProps()], ['front', 0, slFront()]];
 
   const tentText = alt ? '' : `<div class="pp-door"><p class="dk">Vitajte</p><p class="dn">${esc(M.a)}<small>&amp;</small>${esc(M.b)}</p>${M.dp ? `<p class="dd">${pad(M.dp.d)} · ${pad(M.dp.m)} · ${M.dp.y}</p>` : ''}</div>
@@ -368,7 +443,7 @@ function run(root, d, opts, k) {
 <div class="pp-floor" id="floor">${alt ? altFloor() : slFloor()}</div>
 ${layers.map(([n, z, s]) => `<div class="pp-l pp-${n}" data-z="${z}">${s}${n === 'tent' ? tentText : ''}</div>`).join('')}
 </div></div>
-${alt ? '' : '<div class="pp-hearts" id="hearts" aria-hidden="true"></div>'}
+<div class="pp-hearts" id="hearts" aria-hidden="true"></div>
 <div class="pp-reveal" id="reveal">${alt ? `<div class="pp-paper">${inviteBlock(M)}</div>` : `<div class="pp-glowtext">${inviteBlock(M)}</div>`}</div>
 <button class="pp-open" id="opener" type="button">${alt ? 'Rozložiť pozvánku' : 'Vstúpiť na oslavu'}</button>
 <div class="pp-cue" id="cue" aria-hidden="true">Posuňte nižšie<i></i></div>
@@ -384,7 +459,7 @@ ${mainHtml(M, k)}`;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   const curL = $('cl'), curR = $('cr'), hearts = $('hearts');
 
-  if (hearts) { const r = rng(2); for (let i = 0; i < 22; i++) { const e = document.createElement('i'); e.style.left = (r() * 100).toFixed(1) + '%'; e.style.animationDelay = (-r() * 9).toFixed(1) + 's'; e.style.animationDuration = (7 + r() * 5).toFixed(1) + 's'; e.style.setProperty('--s', (0.6 + r() * 0.8).toFixed(2)); e.style.setProperty('--c', ['#f2c6d2', '#e7a3b5', '#fff'][i % 3]); hearts.appendChild(e); } }
+  if (hearts) { const r = rng(2); for (let i = 0; i < 22; i++) { const e = document.createElement('i'); e.style.left = (r() * 100).toFixed(1) + '%'; e.style.animationDelay = (-r() * 9).toFixed(1) + 's'; e.style.animationDuration = (7 + r() * 5).toFixed(1) + 's'; e.style.setProperty('--s', (0.6 + r() * 0.8).toFixed(2)); e.style.setProperty('--c', alt ? ['#e9cf8c', '#f6e6c0', '#f2b7c2'][i % 3] : ['#f2c6d2', '#e7a3b5', '#fff'][i % 3]); hearts.appendChild(e); } }
 
   // hĺbka, pri ktorej vrstva zmizne skôr, než prejde „cez kameru“
   const fadeAt = P * 0.7;
@@ -395,15 +470,16 @@ ${mainHtml(M, k)}`;
       const u = cl(p, 0, 0.4);
       tilt = 26 * (1 - ease(cl(p, 0, 0.5)));
       L.forEach(({ el, z }, i) => {
-        const s = ease(cl(u, 0.05 + i * 0.1, 0.45 + i * 0.1));
+        const s = ease(cl(u, 0.03 + i * 0.07, 0.4 + i * 0.07));
         el.dataset.rx = (64 * (1 - s)).toFixed(2);
       });
       // 2) kamera prejde dopredu cez vrstvy
-      cam = 470 * ease(cl(p, 0.42, 0.86));
+      cam = 170 + 380 * ease(cl(p, 0.42, 0.86));
       const rv = ease(cl(p, 0.78, 0.97));
       reveal.style.opacity = rv.toFixed(3);
       reveal.style.transform = `translateY(${(1 - rv) * 40}px)`;
       scene.style.setProperty('--dim', (rv * 0.55).toFixed(3));
+      hearts.style.opacity = (cl(p, 0.3, 0.45) * (1 - rv)).toFixed(3);
     } else {
       // 1) vrstvy sa vysunú zdola ako papierové divadlo
       tilt = 10 * (1 - ease(cl(p, 0, 0.4)));

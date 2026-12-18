@@ -49,12 +49,16 @@
 .t-slavnost .pp-cur svg { width: 100%; height: 100%; display: block; }
 
 /* padajúce srdiečka (Slávnosť) */
-.t-slavnost .pp-hearts { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 3; }
-.t-slavnost .pp-hearts i { position: absolute; top: -20px; width: calc(10px * var(--s)); height: calc(10px * var(--s)); background: var(--c); transform: rotate(45deg); animation: slavnost-fall 10s linear infinite; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.pp .pp-hearts { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 3; }
+.pp .pp-hearts i { position: absolute; top: -20px; width: calc(10px * var(--s)); height: calc(10px * var(--s)); background: var(--c); transform: rotate(45deg); animation: pp-fall 10s linear infinite; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
 .t-slavnost .pp-hearts i::before, .t-slavnost .pp-hearts i::after { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: inherit; }
 .t-slavnost .pp-hearts i::before { left: -50%; }
 .t-slavnost .pp-hearts i::after { top: -50%; }
-@keyframes slavnost-fall { from { transform: translate(0, -5vh) rotate(45deg); } to { transform: translate(30px, 105vh) rotate(405deg); } }
+@keyframes pp-fall { from { transform: translate(0, -5vh) rotate(45deg); } to { transform: translate(30px, 105vh) rotate(405deg); } }
+
+.t-altanok .pp-hearts i { width: calc(6px * var(--s)); height: calc(6px * var(--s)); border-radius: 50%; box-shadow: 0 0 6px var(--c); }
+.t-altanok .pp-world { --W: min(100vw, 600px, 72svh); height: var(--W); margin-top: calc(var(--W) / -2); top: 47%; }
+.t-altanok .pp-cam { perspective-origin: 50% 42%; }
 
 /* záverečné odhalenie pozvánky */
 .pp .pp-reveal { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 6vh 22px; opacity: 0; pointer-events: none; }
@@ -196,6 +200,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pp .pp-intro { height: 100svh; }
-  .t-slavnost .pp-hearts i, .pp .pp-cue i { animation: none; }
+  .pp .pp-hearts i, .pp .pp-cue i { animation: none; }
   .pp.js .rv { opacity: 1; transform: none; transition: none; }
 }
