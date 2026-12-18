@@ -1,4 +1,5 @@
 // Motív Noir: poskladá svadobnú stránku z dát a spustí animácie.
+import { gdprNote } from './common.js';
 const MON = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const br = s => esc(s).replace(/\n/g, '<br>');
@@ -97,7 +98,7 @@ ${dp ? `<div class="arch rv"><div class="lab">Odpočet</div><div class="cd"></di
 <div class="${menus.length ? 'two' : ''}"><select class="field" name="pc" aria-label="Počet osôb">${Array.from({ length: maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${pl(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('')}</select>
 ${menus.length ? `<select class="field" name="mn" aria-label="Menu">${menus.map(m => `<option>${esc(m)}</option>`).join('')}</select>` : ''}</div>
 <textarea class="field" name="tx" placeholder="Alergie, odkaz pre nás alebo pesnička, na ktorú si zatancujete" aria-label="Poznámka"></textarea></div>
-<button class="send" type="submit">Odoslať odpoveď</button><div class="msg" role="alert"></div></div></form>
+${gdprNote(d.names?.a, d.names?.b)}<button class="send" type="submit">Odoslať odpoveď</button><div class="msg" role="alert"></div></div></form>
 <div class="thanks" role="status"></div></div></div></section>
 ${blocks.join('\n')}`;
 

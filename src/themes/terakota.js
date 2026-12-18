@@ -1,5 +1,6 @@
 // Motív Terakota: papierové karty, terakotové panely, kresby jednou linkou a tieň lístia.
 import { esc, plural } from '../util.js';
+import { gdprNote } from './common.js';
 
 const MON = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
 const MON_S = ['Jan', 'Feb', 'Mar', 'Apr', 'Máj', 'Jún', 'Júl', 'Aug', 'Sept', 'Okt', 'Nov', 'Dec'];
@@ -228,7 +229,7 @@ ${menus.length ? `<label class="fld"><span>Menu</span><select class="inp" name="
 </div>
 <label class="fld"><span>Alergie, odkaz, pesnička</span><textarea class="inp" name="tx" maxlength="1000"></textarea></label>
 </div>
-<button class="send" type="submit">Odoslať</button>
+${gdprNote(a, b)}<button class="send" type="submit">Odoslať</button>
 <div class="msg" role="alert"></div>
 </form>
 <div class="thanks" role="status"></div>

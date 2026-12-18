@@ -23,12 +23,15 @@ import { loginPage } from './pages/login.js';
 import { dashboardPage } from './pages/dashboard.js';
 import { editorPage } from './pages/editor.js';
 import { weddingPage, demoPage, previewPage } from './pages/wedding.js';
+import { termsPage, privacyPage } from './pages/legal.js';
 
 defineRoutes([
   ['/', landingPage],
   ['/prihlasenie', loginPage],
   ['/admin', dashboardPage],
   ['/admin/:id', editorPage],
+  ['/podmienky', termsPage],
+  ['/ochrana-udajov', privacyPage],
   ['/demo/:theme', demoPage],
   ['/nahlad', previewPage],
   ['/:slug', weddingPage],

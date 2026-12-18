@@ -10,7 +10,7 @@ const fmt = (d) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
   return m ? `${+m[3]}. ${MON[+m[2] - 1]} ${m[1]}` : '';
 };
-const RESERVED = ['admin', 'prihlasenie', 'demo', 'nahlad', 'sablony', 'assets', 'favicon'];
+const RESERVED = ['admin', 'prihlasenie', 'demo', 'nahlad', 'sablony', 'assets', 'favicon', 'podmienky', 'ochrana-udajov'];
 
 export async function dashboardPage(app) {
   document.title = 'Moje pozvánky – ÁNO, prídem';

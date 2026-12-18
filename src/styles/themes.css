@@ -228,3 +228,7 @@
   font-family: 'Allura', cursive;
   font-size: 2rem;
 }
+
+/* informácia o osobných údajoch pod RSVP formulárom (všetky témy) */
+.rsvp-gdpr.rsvp-gdpr { margin: 2px 0 16px; font-size: 13px; line-height: 1.5; opacity: .72; text-align: center; letter-spacing: normal; text-transform: none; }
+.rsvp-gdpr a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

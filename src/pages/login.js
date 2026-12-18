@@ -18,6 +18,7 @@ export async function loginPage(app) {
         <p class="form-error" hidden></p>
         <button class="btn" type="submit">Poslať prihlasovací odkaz</button>
       </form>
+      <p class="muted auth-legal">Prihlásením súhlasíte s <a href="/podmienky" data-link>podmienkami používania</a> a beriete na vedomie <a href="/ochrana-udajov" data-link>zásady ochrany osobných údajov</a>.</p>
     </div>
   </main>`;
 

@@ -1,6 +1,7 @@
 import { supabase } from '../supabase.js';
 import { esc } from '../util.js';
 import { THEMES } from '../render.js';
+import { legalFooter } from './legal.js';
 
 export function landingPage(app) {
   document.title = 'ÁNO, prídem – digitálne svadobné pozvánky';
@@ -71,13 +72,11 @@ export function landingPage(app) {
         <label>Správa<textarea name="message" rows="4" maxlength="3000"></textarea></label>
         <p class="form-error" hidden></p>
         <button class="btn" type="submit">Odoslať dopyt</button>
+        <p class="lp-form-note">Vaše meno a e-mail použijeme iba na odpoveď na dopyt. Viac v <a href="/ochrana-udajov" data-link>zásadách ochrany osobných údajov</a>.</p>
       </form>
     </section>
 
-    <footer class="lp-footer">
-      <span>ÁNO, <em>prídem</em></span>
-      <span>Digitálne svadobné pozvánky · Peter Zigo</span>
-    </footer>
+    ${legalFooter()}
   </div>`;
 
   const form = app.querySelector('.lp-form');

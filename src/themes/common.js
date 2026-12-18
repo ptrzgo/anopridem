@@ -80,6 +80,12 @@ export function model(d) {
 }
 
 // Polia RSVP formulára (rovnaké vo všetkých šablónach)
+// krátka informácia o osobných údajoch pod formulárom
+export function gdprNote(a, b) {
+  const who = a && b ? `${esc(a)} a ${esc(b)}` : esc(a || b || 'snúbenci');
+  return `<p class="rsvp-gdpr">Vašu odpoveď uvidia iba ${who}. Viac v <a href="/ochrana-udajov" target="_blank" rel="noopener">zásadách ochrany osobných údajov</a>.</p>`;
+}
+
 export function rsvpFields(M, noteLabel = 'Alergie, odkaz alebo pesnička') {
   const opts = Array.from({ length: M.maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${plural(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('');
   return `<label class="fld"><span>Vaše meno</span><input class="inp" id="nm" autocomplete="name" maxlength="120"></label>
@@ -93,7 +99,8 @@ export function rsvpFields(M, noteLabel = 'Alergie, odkaz alebo pesnička') {
 ${M.menus.length ? `<label class="fld"><span>Menu</span><select class="inp" id="mn">${M.menus.map((m) => `<option>${esc(m)}</option>`).join('')}</select></label>` : ''}
 </div>
 <label class="fld"><span>${esc(noteLabel)}</span><textarea class="inp" id="tx" maxlength="1000"></textarea></label>
-</div>`;
+</div>
+${gdprNote(M.a, M.b)}`;
 }
 
 // Fotka v galérii: skutočný obrázok, alebo vzorová ilustrácia v farbách motívu
