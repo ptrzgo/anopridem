@@ -61,7 +61,7 @@ export function privacyPage(app) {
 <h2>3. Hostia, ktorí odpovedajú na pozvánku</h2>
 <ul>
 <li><b>Aké údaje:</b> meno, či sa zúčastníte, počet osôb, výber menu a voliteľná poznámka.</li>
-<li><b>Kto ich vidí:</b> iba pár, ktorý pozvánku vytvoril. Údaje nikomu nepredávame a nepoužívame ich na reklamu.</li>
+<li><b>Kto ich vidí:</b> iba pár, ktorý pozvánku vytvoril. Kópiu odpovede dostane pár aj e-mailom ako zálohu. Údaje nikomu nepredávame a nepoužívame ich na reklamu.</li>
 <li><b>Prečo:</b> aby pár vedel, kto príde, a mohol pripraviť svadbu. O tom, aké otázky sa vo formulári objavia a čo sa s odpoveďami stane, rozhoduje pár. My údaje uchovávame v jeho mene ako sprostredkovateľ (čl. 28 GDPR).</li>
 <li><b>Ako dlho:</b> kým odpoveď nevymaže pár alebo kým nevymaže pozvánku, najneskôr 12 mesiacov po dátume svadby.</li>
 <li><b>Zmena alebo vymazanie odpovede:</b> obráťte sa na pár, alebo napíšte nám a vybavíme to.</li>
@@ -80,12 +80,12 @@ export function privacyPage(app) {
 <ul>
 <li><b>Supabase</b> – databáza, prihlasovanie e-mailom a úložisko fotografií. Údaje sú uložené na serveroch v EÚ (Frankfurt, Nemecko).</li>
 <li><b>Netlify</b> a <b>GitHub</b> – hosting webovej stránky. Pri zobrazení stránky spracúvajú technické údaje, napríklad IP adresu.</li>
-<li><b>Google Fonts</b> – písma použité v pozvánkach. Pri načítaní písma sa odošle IP adresa prehliadača.</li>
+<li><b>Resend</b> – odosielanie e-mailov s kópiou odpovede hosťa páru.</li>
 </ul>
 <p>Ak niektorý z poskytovateľov spracúva údaje mimo EÚ, deje sa tak na základe záruk podľa kapitoly V GDPR (napríklad štandardných zmluvných doložiek Európskej komisie).</p>
 
 <h2>6. Cookies</h2>
-<p>Nepoužívame analytické ani reklamné cookies. Prehliadač si ukladá iba technický údaj o prihlásení páru do administrácie, bez ktorého by prihlásenie nefungovalo.</p>
+<p>Nepoužívame analytické, reklamné ani žiadne iné cookies tretích strán. Prehliadač si ukladá iba technický údaj o prihlásení páru do administrácie, bez ktorého by prihlásenie nefungovalo. Na takéto nevyhnutné ukladanie sa podľa § 109 ods. 8 zákona č. 452/2021 Z. z. o elektronických komunikáciách súhlas nevyžaduje, preto web nezobrazuje lištu so súhlasom s cookies. Písma sú uložené priamo na našom webe, takže sa pri ich načítaní neodosielajú údaje tretím stranám.</p>
 
 <h2>7. Vaše práva</h2>
 <p>Máte právo požiadať o prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania a prenos, a namietať proti spracúvaniu. Stačí nám napísať e-mail. Ak si myslíte, že s vašimi údajmi nenarábame správne, môžete podať návrh na Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava, <a href="https://dataprotection.gov.sk" target="_blank" rel="noopener">dataprotection.gov.sk</a>.</p>
@@ -127,7 +127,7 @@ export function termsPage(app) {
 <ul>
 <li>údaje použije iba na zobrazenie odpovedí páru, nie na iný účel;</li>
 <li>zachová o nich mlčanlivosť a primerane ich zabezpečí;</li>
-<li>využíva len poskytovateľov uvedených v <a href="/ochrana-udajov" data-link>zásadách ochrany osobných údajov</a> (Supabase, Netlify, GitHub) a o zmene páry vopred informuje;</li>
+<li>využíva len poskytovateľov uvedených v <a href="/ochrana-udajov" data-link>zásadách ochrany osobných údajov</a> (Supabase, Netlify, GitHub, Resend) a o zmene páry vopred informuje;</li>
 <li>pomôže páru vybaviť žiadosti hostí o prístup, opravu alebo vymazanie údajov;</li>
 <li>bez zbytočného odkladu oznámi páru porušenie ochrany údajov, ak by k nemu došlo;</li>
 <li>údaje vymaže po vymazaní pozvánky, najneskôr 12 mesiacov po dátume svadby.</li>
