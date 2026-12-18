@@ -50,6 +50,14 @@
   background: radial-gradient(circle at 35% 40%, #f1d6c9 0 22%, transparent 24%), radial-gradient(circle at 70% 65%, #8fa88a 0 20%, transparent 22%), #efede7;
   box-shadow: inset 0 0 0 1px #8e968d;
 }
+.sw-altanok {
+  background: radial-gradient(circle at 50% 45%, #fff 0 18%, transparent 20%), linear-gradient(#f1dbd4, #e6c9c1);
+  box-shadow: inset 0 0 0 2px #c9a24f;
+}
+.sw-slavnost {
+  background: linear-gradient(135deg, transparent 45%, #fff 46% 54%, transparent 55%), linear-gradient(225deg, transparent 45%, #fff 46% 54%, transparent 55%), #d5dbe0;
+  box-shadow: inset 0 0 0 2px #d9789a;
+}
 .sw-obalka {
   background: linear-gradient(135deg, #a9bdd1 50%, #fff 50%);
 }

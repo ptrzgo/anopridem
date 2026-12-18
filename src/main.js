@@ -16,6 +16,7 @@ import './styles/obalka.css';
 import './styles/vitraz.css';
 import './styles/opona.css';
 import './styles/akvarel.css';
+import './styles/popup.css';
 import './styles/editor.css';
 
 import { defineRoutes, startRouter } from './router.js';
