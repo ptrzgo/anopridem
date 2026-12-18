@@ -25,6 +25,7 @@ export const defaults = () => ({
     question: 'Zúčastníte sa našej svadby?',
     yes: 'S radosťou sa zúčastním',
     no: 'Žiaľ, nebudem sa môcť zúčastniť',
+    hideCount: false,
     maxGuests: 4,
     menus: [{ name: 'Klasické menu' }, { name: 'Vegetariánske' }, { name: 'Bezlepkové' }, { name: 'Detské' }]
   },

@@ -223,8 +223,8 @@ ${dp ? `<p class="lead">${DAY_L[wed.getDay()]} ${fmt(d.date)}</p>` : ''}
 <label><input type="radio" name="c" value="nie"><span>${esc(rv.no)}</span></label>
 </div>
 <div class="more">
-<div class="${menus.length ? 'two' : ''}">
-<label class="fld"><span>Počet osôb</span><select class="inp" name="pc">${Array.from({ length: maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${plural(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('')}</select></label>
+<div class="${menus.length && !rv.hideCount ? 'two' : ''}">
+${rv.hideCount ? '' : `<label class="fld"><span>Počet osôb</span><select class="inp" name="pc">${Array.from({ length: maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${plural(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('')}</select></label>`}
 ${menus.length ? `<label class="fld"><span>Menu</span><select class="inp" name="mn">${menus.map((m) => `<option>${esc(m)}</option>`).join('')}</select></label>` : ''}
 </div>
 <label class="fld"><span>Alergie, odkaz, pesnička</span><textarea class="inp" name="tx" maxlength="1000"></textarea></label>
@@ -361,7 +361,7 @@ ${co.footnote ? `<p class="rv d1">${br(co.footnote)}</p>` : ''}
     if (!name) { msg.textContent = 'Prosíme, napíšte svoje meno.'; el.nm.focus(); return; }
     if (!c) { msg.textContent = 'Vyberte jednu z možností.'; return; }
     const att = c.value === 'ano';
-    const r = { name: name.slice(0, 120), attending: att, guests: att ? +el.pc.value : 0, menu: att && el.mn ? el.mn.value : '', note: att ? el.tx.value.trim().slice(0, 1000) : '' };
+    const r = { name: name.slice(0, 120), attending: att, guests: att ? (el.pc ? +el.pc.value : 1) : 0, menu: att && el.mn ? el.mn.value : '', note: att ? el.tx.value.trim().slice(0, 1000) : '' };
     const btn = f.querySelector('.send');
     btn.disabled = true; btn.textContent = 'Odosielam…'; msg.textContent = '';
     try {

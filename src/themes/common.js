@@ -64,6 +64,7 @@ export function model(d) {
     rv, deadline: fmt(rv.deadline), rsvpOpen: !rv.deadline || new Date(rv.deadline + 'T23:59:59') >= new Date(),
     menus: (rv.menus || []).map((x) => x.name).filter(Boolean),
     maxG: Math.max(1, Math.min(20, +rv.maxGuests || 1)),
+    askCount: !rv.hideCount,
     sections, ga, photos, showGallery: !ga.hidden && photos.length > 0,
     co,
   };
@@ -94,8 +95,8 @@ export function rsvpFields(M, noteLabel = 'Alergie, odkaz alebo pesnička') {
 <label><input type="radio" name="c" value="nie"><span>${esc(M.rv.no || 'Žiaľ, neprídem')}</span></label>
 </div>
 <div id="more">
-<div class="${M.menus.length ? 'two' : ''}">
-<label class="fld"><span>Počet osôb</span><select class="inp" id="pc">${opts}</select></label>
+<div class="${M.menus.length && M.askCount ? 'two' : ''}">
+${M.askCount ? `<label class="fld"><span>Počet osôb</span><select class="inp" id="pc">${opts}</select></label>` : ''}
 ${M.menus.length ? `<label class="fld"><span>Menu</span><select class="inp" id="mn">${M.menus.map((m) => `<option>${esc(m)}</option>`).join('')}</select></label>` : ''}
 </div>
 <label class="fld"><span>${esc(noteLabel)}</span><textarea class="inp" id="tx" maxlength="1000"></textarea></label>
@@ -202,7 +203,7 @@ export function runtime(root, opts) {
         if (!n) { msg.textContent = 'Prosíme, napíšte svoje meno.'; $('nm').focus(); return; }
         if (!c) { msg.textContent = 'Vyberte jednu z možností.'; return; }
         const yes = c.value === 'ano';
-        const r = { name: n.slice(0, 120), attending: yes, guests: yes ? +$('pc').value : 0, menu: yes && $('mn') ? $('mn').value : '', note: yes ? $('tx').value.trim().slice(0, 1000) : '' };
+        const r = { name: n.slice(0, 120), attending: yes, guests: yes ? ($('pc') ? +$('pc').value : 1) : 0, menu: yes && $('mn') ? $('mn').value : '', note: yes ? $('tx').value.trim().slice(0, 1000) : '' };
         const btn = f.querySelector('[type=submit]');
         msg.textContent = '';
         btn.disabled = true;

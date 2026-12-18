@@ -95,7 +95,7 @@ ${dp ? `<div class="arch rv"><div class="lab">Odpočet</div><div class="cd"></di
 <label><input type="radio" name="c" value="ano"><span>${esc(rv.yes)}</span></label>
 <label><input type="radio" name="c" value="nie"><span>${esc(rv.no)}</span></label></div>
 <div class="more" style="margin-top:12px">
-<div class="${menus.length ? 'two' : ''}"><select class="field" name="pc" aria-label="Počet osôb">${Array.from({ length: maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${pl(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('')}</select>
+<div class="${menus.length && !rv.hideCount ? 'two' : ''}">${rv.hideCount ? '' : `<select class="field" name="pc" aria-label="Počet osôb">${Array.from({ length: maxG }, (_, i) => `<option value="${i + 1}">${i + 1} ${pl(i + 1, 'osoba', 'osoby', 'osôb')}</option>`).join('')}</select>`}
 ${menus.length ? `<select class="field" name="mn" aria-label="Menu">${menus.map(m => `<option>${esc(m)}</option>`).join('')}</select>` : ''}</div>
 <textarea class="field" name="tx" placeholder="Alergie, odkaz pre nás alebo pesnička, na ktorú si zatancujete" aria-label="Poznámka"></textarea></div>
 ${gdprNote(d.names?.a, d.names?.b)}<button class="send" type="submit">Odoslať odpoveď</button><div class="msg" role="alert"></div></div></form>
@@ -158,7 +158,7 @@ ${blocks.join('\n')}`;
     if (!name) { msg.textContent = 'Prosíme, napíšte svoje meno.'; el.nm.focus(); return; }
     if (!c) { msg.textContent = 'Vyberte jednu z možností.'; return; }
     const att = c.value === 'ano';
-    const r = { name: name.slice(0, 120), attending: att, guests: att ? +el.pc.value : 0, menu: att && el.mn ? el.mn.value : '', note: att ? el.tx.value.trim().slice(0, 1000) : '' };
+    const r = { name: name.slice(0, 120), attending: att, guests: att ? (el.pc ? +el.pc.value : 1) : 0, menu: att && el.mn ? el.mn.value : '', note: att ? el.tx.value.trim().slice(0, 1000) : '' };
     const btn = f.querySelector('.send'); btn.disabled = true; btn.textContent = 'Odosielam…'; msg.textContent = '';
     try {
       if (opts.onRsvp) await opts.onRsvp(r);

@@ -194,6 +194,7 @@ export async function editorPage(app, { id }) {
         field(d.rsvp, 'deadline', 'Potvrdiť do', 'date'),
         field(d.rsvp, 'question', 'Otázka'),
         h('div', { class: 'row2' }, field(d.rsvp, 'yes', 'Text tlačidla Áno'), field(d.rsvp, 'no', 'Text tlačidla Nie')),
+        field(d.rsvp, 'hideCount', 'Nepýtať sa hostí na počet osôb (každá odpoveď = 1 osoba)', 'checkbox'),
         field(d.rsvp, 'maxGuests', 'Najviac osôb v jednej odpovedi', 'number', { attrs: { min: 1, max: 20 } }),
         h('h4', {}, 'Možnosti menu'),
         h('p', { class: 'hint2' }, 'Ak zoznam vymažete, výber menu sa vo formulári nezobrazí.'),
